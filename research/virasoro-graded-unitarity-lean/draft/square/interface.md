@@ -13,7 +13,7 @@
 | `f a b c` | `VOA.AffineVOA.fabc a b c` | $[X_a,X_b]=\sum_c f_{ab}^c X_c$ |
 | `z a b m` | $(m:\mathbb C) k\,\kappa(a,b)$ | 中心项，只有 $m+n=0$ 时出现 |
 
-[对偶基](../Atlas28/Projected.lean) 的 `DualColours s d f` 要求 $s^2=1$ 和 $d_b f_{a,s(b)}^{s(c)}=-f_{a,c}^b d_c$。这是普通基与对偶基的关系。正交归一 Hermitian 基可取 $s=1,d_a=1$，此时仅需后两指标反对称。令
+[对偶基](../../output/Atlas28/Projected.lean) 的 `DualColours s d f` 要求 $s^2=1$ 和 $d_b f_{a,s(b)}^{s(c)}=-f_{a,c}^b d_c$。这是普通基与对偶基的关系。正交归一 Hermitian 基可取 $s=1,d_a=1$，此时仅需后两指标反对称。令
 
 $$
 J_a(n)=M_a(n),\qquad N_a(n)=d_a M_{s(a)}(-n).
@@ -29,13 +29,13 @@ $$
 
 [分层传递](../Atlas28/Affine.lean) 的 `StepProjection.signed` 允许同一投影用于乘入符号的 $G$。`upper_mem` 和 `lower_mem` 分别给出第 $p+1$ 层和第 $p$ 层的归属。`F_mem` 先在权 $h-n-\ell$ 证明双流像的归属，`X_mem` 用升权负流时，作用对象只在权 $h-\ell$。`upper_pos`、`lower_pos` 和 `pair_nonneg` 均只要求严格低权的分层符号。
 
-[投影对易式](../Atlas28/Projected.lean) 使用 $A=QJ$、$D=J$、$B=PJ$、$E=QN$。在实际输入上 $D$ 的参数始终已落入前一步，故此处可直接使用 $J$。$E$ 已吸收 $d$，后续不得再乘一次。定义
+[投影对易式](../../output/Atlas28/Projected.lean) 使用 $A=QJ$、$D=J$、$B=PJ$、$E=QN$。在实际输入上 $D$ 的参数始终已落入前一步，故此处可直接使用 $J$。$E$ 已吸收 $d$，后续不得再乘一次。定义
 
 $$
 X=\sum_u E_u B_u,\qquad U=\sum_u N_u J_u.
 $$
 
-分别是 `X (lower P J) (upper P N) h` 和 `X J N h`。后者等于原稿式 (3) 的右侧。前者限制到顶层后才是 [最低权定号](../Atlas28/Projected.lean) 的 `LayerSign` 所用的 $X$ 参数。对嵌入 `inc`，下式按定义成立。
+分别是 `X (lower P J) (upper P N) h` 和 `X J N h`。后者等于原稿式 (3) 的右侧。前者限制到顶层后才是 [最低权定号](../../output/Atlas28/Projected.lean) 的 `LayerSign` 所用的 $X$ 参数。对嵌入 `inc`，下式按定义成立。
 
 ```lean
 Atlas28.Lowest.weightedEnergy h d S inc L v w =
@@ -53,12 +53,12 @@ Atlas28.Lowest.weightedEnergy h d S inc L v w =
 | (4) 至 (5) | `sum_correction`、`contraction` | 换元 $\ell=n+r$，交换两颜色，得到 $\sum_u E_uF_{iu}v=A_iXv$。中心项与零模在 $Q$ 下消失。 |
 | (5) | `square_identity`、`projected_nonneg` | 前者在实部给出精确等式。后者使用低权 $-\operatorname{Re}G(F_{iu}v,F_{iu}v)\ge0$，推出 $-\operatorname{Re}a(Xv,v)\ge0$。 |
 | (6) | `Pairing.split_energy`、`Pairing.lower_energy` | $a(v,w)-b(v,w)=G(Uv,w)$，以及当 $Pw=0$ 时 $G(Xv,w)=-b(v,w)$。 |
-| 最低权 | [水平伴随](../Atlas28/Projected.lean) 的 `Covariant.X_comm`、`CurrentLaw.energy_adj` | 水平作用对普通基与对偶基的矩阵互为负转置。若 $Py=0$，则 $a+b$ 在 $x,y$ 上具有所需的零模伴随。 |
+| 最低权 | [水平伴随](../../output/Atlas28/Projected.lean) 的 `Covariant.X_comm`、`CurrentLaw.energy_adj` | 水平作用对普通基与对偶基的矩阵互为负转置。若 $Py=0$，则 $a+b$ 在 $x,y$ 上具有所需的零模伴随。 |
 
-[流模定号](../Atlas28/Projected.lean) 将 `DualColours` 的有限检验和 Casimir 的最低权计算专用于 Chevalley 基。实际简单商仍需给出 `CurrentLaw`、逐权的过滤和伴随性质、Sugawara、低权的归纳起点，以及奇异向量和余核两个分支。平方和与单投影结果只在明确输入下成立。
+[流模定号](../../output/Atlas28/Projected.lean) 将 `DualColours` 的有限检验和 Casimir 的最低权计算专用于 Chevalley 基。实际简单商仍需给出 `CurrentLaw`、逐权的过滤和伴随性质、Sugawara、低权的归纳起点，以及奇异向量和余核两个分支。平方和与单投影结果只在明确输入下成立。
 
 ## 接续点
 
-完整依赖顺序为 [Square](../../output/Atlas28/Square.lean) 和 [Lowest](../../output/Atlas28/Lowest.lean)，再至[投影后的局部定号](../Atlas28/Projected.lean)，最后至[未投影的流系统与逐权归纳](../Atlas28/Affine.lean)。局部计算与归纳分别为可单独核验的模块，便于区分物理输入和有限维线性代数。每个模块都保留了上游署名与本地推导的边界。
+完整依赖顺序为 [Square](../../output/Atlas28/Square.lean) 和 [Lowest](../../output/Atlas28/Lowest.lean)，再至[投影后的局部定号](../../output/Atlas28/Projected.lean)，最后至[未投影的流系统与逐权归纳](../Atlas28/Affine.lean)。局部计算与归纳分别为可单独核验的模块，便于区分物理输入和有限维线性代数。每个模块都保留了上游署名与本地推导的边界。
 
 当前进度和公理检查见[核验记录](../../work/STATE.md)。局部定号单独成立时仍须检查分层参数和实际模型的所有输入。

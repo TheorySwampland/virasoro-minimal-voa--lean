@@ -1,0 +1,10 @@
+@Atlas28.Lowest.ProjectedCurrent.positive : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {M : Fin 3 → ℤ → Module.End ℂ V} {z : Fin 3 → Fin 3 → ℤ → ℂ} {m h : ℕ} {U : Submodule ℂ V} {P : Module.End ℂ V}
+  {G : V → V → ℂ},
+  Atlas28.Lowest.ProjectedCurrent m h U M P G z →
+    ∀ [FiniteDimensional ℂ ↥U], 0 < h → ∀ x ∈ U, x ≠ 0 → ∃ r, 0 < r ∧ G x x = ↑r
+'Atlas28.Square.CurrentAt.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Square.projected_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Square.CurrentLaw.energy_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Lowest.LayerSign.positive_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Lowest.ProjectedCurrent.positive' depends on axioms: [propext, Classical.choice, Quot.sound]

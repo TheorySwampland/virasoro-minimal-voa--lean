@@ -32,3 +32,7 @@
 * [联合审计](verification/Audit.txt)实际运行于 04:21:21 UTC，[审计源](Audit.lean)直接导入已生成的 9 个证明模块所需的 4 个顶层模块。Lean 退出状态 0，输出 14 条签名、6 个定义或结构与 29 条传递公理列表。29 条列表逐项只有 `propext`、`Classical.choice`、`Quot.sound`。初版解析器漏识别显式宇宙参数 `.{u}`，修正后对原输出重检，并以含额外公理的字符串验证拒绝路径。没有重编。实际 7.82 秒，含排队 200.59 秒，最大驻留 1,883,209,728 字节。
 * [增量记录](verification/build.tsv)自首个 Lake 构建之后开始，`status` 是 Lean 所在外部命令的退出码。时间单位为秒，`queued_and_run_s` 包含排队，`real_s` 只含实际调用，内存单位为字节。`SquareProjection` 行的 -15 是排队中撤回。失败轮次仅供追踪。没有将共享的账号消耗计入本任务。
 * 找到 [jcguu95 的 4.37 分叉](../input/port/NOTICE.md)。已执行 `work/restore.py two --port` 和 `work/restore.py solution --port` 的纯源码恢复，均成功匹配 1,302 个原文件 SHA-256 及 1,302 个分叉 Git blob。两个入口分别需要 7/114 与 100/1300 个正文差分。分叉的 mathlib 为 `9a422c5b`，本端仍锁 `31ce06ea`。未替换已有 olean，未启动这两套移植树的构建。
+
+## 04:23 UTC 接续
+
+[Projected](../output/Atlas28/Projected.lean) 已由单模块 Lean 核验通过，1,075 行，实际 13.03 秒，含排队 107.19 秒，最大驻留 1,268,563,968 字节。见[实际类型和五条公理报告](verification/Projected.txt)。旧 `if_*` 名称和三个未用的有限性实例产生警告，未造成证明错误。结果为投影后单层正性，要求 `ProjectedCurrent` 中的投影、分离性、低权符号、奇异符号和零模像等条件。本轮没有假设实际仿射商已满足这些条件，未主张原题通过。
