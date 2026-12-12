@@ -65,3 +65,7 @@
 原稿接口式 (7) 另有一条独立验算。[Mobius](../output/Atlas28/Mobius.lean) 的 `translated_top` 从 $[L_1,L_{-1}]=2L_0$ 推出平面各项在 $\ker E^{k+1}/\ker E^k$ 上的系数非负。第零项给一。由 $k=h$ 降至零，得到每步上 `plane_kernel` 和 `plane_surjective`，不使用正负号结论。
 
 [Tests](../output/Atlas28/Tests.lean) 的 `testVector` 直接在第二个代表的系数上取共轭。`plane_iff_radial_tests` 在每步给出全部右测试的等价，第一槽可任意。字长至多 $\lfloor h/2\rfloor$，故 `plane_iff_null` 从这一步起即给出与全体同权径向根的等价。这里仍有规范化真空表示和 $L_{-1}\Omega=0$ 的前提。
+
+[非零真空](../output/Atlas28/Cyclic.lean)经 `Cyclic.to_vacuum` 给出所需数据。取所有产生字所张的循环子空间 $U$，及在真空上为一、在非零 $L_0$ 特征空间上为零的线性泛函 $f$。在 $U\oplus U^*$ 上令模作用为 $(x,g)\mapsto(L_m x,g\circ L_{-m})$，配对取 $g(y)$，真空取 $(\Omega,f)$。取 [Lld](../output/VOA/Examples/VirasoroFock.lean) 和 [exists_lam](../output/VOA/Examples/VirasoroNonvanishing.lean) 的具体作用即可消去真空存在性条件。这一辅助空间只用于解释原题标量矩阵，原题中的 `NullAt` 未变。
+
+[Exhaustive](../output/Atlas28/Exhaustive.lean) 中的 `plane_iff_radial_tests`、`plane_iff_radial_earlier` 都是对任意参数、权和步成立的等价式。后者在零步核对严格测试只有零向量。`plane_iff_null` 在 $p\ge\lfloor h/2\rfloor$ 时成立。当 $p>\lfloor h/2\rfloor$ 时全体同权字已在严格前步，故 `graded_unitary_stabilized` 给出两个原题结论。当 $p=\lfloor h/2\rfloor$ 时不能援用这最后一步。

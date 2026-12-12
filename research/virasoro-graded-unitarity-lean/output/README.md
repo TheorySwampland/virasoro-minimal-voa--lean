@@ -7,6 +7,7 @@
 | 模块 | 结论与检验 |
 | --- | --- |
 | [OneMoment](Atlas28/OneMoment.lean) | [原题两项测试](../work/verification/OneMoment.txt)已覆盖全部 $q\ge5$ 的 $p\le1$ 和 $h\le3$ 两个范围的并集。 |
+| [Exhaustive](Atlas28/Exhaustive.lean) | [任意参数的零测试等价](../work/verification/Exhaustive.txt)。$p\ge\lfloor h/2\rfloor$ 时给出原题第一条，$p>\lfloor h/2\rfloor$ 时给出两条。该独立入口另用 LeanVOA 的 14 个原文件。 |
 | [Bridge](Atlas28/Bridge.lean) | [联合审计](../work/verification/Audit.txt)给出 `RealVacuum.of_radial` 的全部参数，含表示、真空、双线性型、共轭与径向分层符号。 |
 | [Projected](Atlas28/Projected.lean) | [单层定号](../work/verification/Projected.txt)从投影流代数、低权符号与两个特殊分支的条件得到正性。 |
 | [Affine](Atlas28/Affine.lean) | [逐权归纳](../work/verification/Affine.txt)列出 `CurrentData` 的所有字段，证明每个整数权上的每步分离性与每层符号。 |

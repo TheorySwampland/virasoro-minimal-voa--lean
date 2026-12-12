@@ -1,0 +1,57 @@
+Atlas28.plane_iff_radial_tests : ∀ (q h p : ℕ) (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+  (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+      ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b →
+        ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+            (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h) a b =
+          0) ↔
+    ∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+      ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b →
+        ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+            (fun u v => ResearchAtlas.Atlas0028VirasoroGradedUnitarity.matrixElement q u [] v) a b =
+          0
+Atlas28.plane_iff_radial_earlier : ∀ (q h p : ℕ) (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+  (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+      (∀ u ∈ b.support, ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+        ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+            (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h) a b =
+          0) ↔
+    ∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+      (∀ u ∈ b.support, ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+        ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+            (fun u v => ResearchAtlas.Atlas0028VirasoroGradedUnitarity.matrixElement q u [] v) a b =
+          0
+Atlas28.plane_iff_null : ∀ (q h p : ℕ),
+  h / 2 ≤ p →
+    ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+      (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b →
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+                (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h) a b =
+              0) ↔
+        ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a
+Atlas28.graded_unitary_stabilized : ∀ (q h p : ℕ),
+  h / 2 < p →
+    have B :=
+      ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+        (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+    (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+        ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+          (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → B a b = 0) →
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+      ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+        ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+          ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+            (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                (∀ u ∈ b.support, ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                  B a b = 0) →
+              0 < (-1) ^ p * (B a a).re
+'VOA.Lld_virasoro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.Lld_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.exists_lam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.fock_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.plane_iff_radial_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.plane_iff_radial_earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.plane_iff_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.null_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.graded_unitary_stabilized' depends on axioms: [propext, Classical.choice, Quot.sound]
