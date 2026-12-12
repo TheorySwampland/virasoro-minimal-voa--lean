@@ -1,4 +1,4 @@
-import Atlas28.Factor
+import Atlas28.Coset
 import Atlas28.Spectrum
 import VOA.Examples.TwoSeriesHodgeBG
 
@@ -19,23 +19,22 @@ open VOA VOA.TwoSeries
 /-- The current modes are literally the descended modes on the same quotient. -/
 theorem actual_modes (L : CosetLevels) :
     SimpleAffine.current L.kA L.aNoncritical = aMode L := by
-  exact Factor.modes_eq L
+  exact Transport.modes L
 
 theorem rank_input (t : ℕ) : Link.Rank t :=
-  Factor.rank t (actual_rank t)
+  Transport.rank t (actual_spectrum t)
 
 theorem to_upstream (L : CosetLevels) (hs : Link.Source L) :
     GradedUnitary (affineForm L) (affineRealStructure L) (affineFlag L) :=
-  Factor.source L (affineRealStructure L) (aMode_rho L) hs
+  (Coset.source_iff L).mp hs
 
 theorem affine_input (t : ℕ) :
     let L := twoSeriesLevels (t+1)
     GradedUnitary (affineForm L) (affineRealStructure L) (affineFlag L) :=
-  to_upstream (twoSeriesLevels (t+1)) (Link.source_of_rank t (rank_input t))
+  (Coset.from_rank t (rank_input t)).1
 
 theorem transfer_input (t : ℕ) : Link.Transfer t :=
-  fun hs => twoSeries_gradedUnitary_of_socleSpectrum (t+1)
-    (to_upstream (twoSeriesLevels (t+1)) hs) (actual_spectrum t)
+  Transport.transfer t (actual_spectrum t)
 
 end Atlas28
 

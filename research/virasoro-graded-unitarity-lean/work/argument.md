@@ -147,3 +147,9 @@ The resulting rank bound gives the opposite inequality in [Count.refined_iff](ve
 ## Identifying the first coset factor
 
 [Factor](verification/Factor.txt) uses the translated action on the first factor of the BRST complex. The quotient defining the factor is the quotient by the maximal graded ideal of the noncritical universal affine VOA. The current state is the image of $J^a_{-1}\mathbf{1}$. At every coset level, its mode in the purely even super vertex algebra is definitionally the same endomorphism as the one used in the rank argument. The compact conjugation formula therefore holds on the factor itself, including the sign and the permutation interchanging the two root colours. This identifies the current action before taking the quotient of consecutive filtration pieces.
+
+## The two real structures in the transfer
+
+[Coset](verification/Coset.txt) verifies four definitional identities. The canonical form, the corrected current-and-stress flag and the compact involution on the actual simple affine factor agree with the three objects in the local induction. On the target the partition-basis real structure is precisely the one used to compare the plane form to the original pairing. The two implications are identified for the same successor index.
+
+The auxiliary factor is a universal vacuum representation at a real level strictly below $-2$. The ordinary flag on this separate factor has graded unitarity by the unconditional below-critical theorem. The argument for this auxiliary representation does not provide the rank estimate needed at the boundary level of the simple factor.

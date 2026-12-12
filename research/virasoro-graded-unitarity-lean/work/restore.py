@@ -14,6 +14,11 @@ def source(name):
 def digest(data):
     return sha256(data).hexdigest()
 
+def entry_file(name):
+    matches=[p for p in [OUT/name,DRAFT/name] if p.is_file()]
+    if len(matches)!=1:raise ValueError((name,matches))
+    return matches[0]
+
 def check_files():
     for line in (SRC/'SHA256').read_text().splitlines():
         h,n = line.split('  ',1)
@@ -33,7 +38,7 @@ def check_files():
     def signature(file):
         text=file.read_text()
         return text[text.index('theorem graded_unitary '):text.index(':= by',text.index('theorem graded_unitary '))]
-    if signature(DRAFT/'Solution.lean')!=signature(SRC/'comparator/Challenge.lean'):
+    if signature(entry_file('Solution.lean'))!=signature(SRC/'comparator/Challenge.lean'):
         raise ValueError('final declaration text changed')
     return cmp
 
@@ -178,7 +183,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
     pins=check_files()
     lib=upstream()
     count=len(lib)
-    shared=stage in ("link","arrangement","jet","gordon","count","factor","determinant","dimension")
+    shared=stage in ("link","arrangement","jet","gordon","count","factor","coset","transport","determinant","dimension")
     if shared or stage in ('current','conjugation','zero','creation'):
         # These stages have exactly the module variants of the reduced
         # transfer. They do not depend on its special boundary ideal proof.
@@ -197,7 +202,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
             if __package__: from .partition import split
             else: from partition import split
             lib.update(split(original,lib))
-        if stage in ('current','conjugation','link','count','factor','dimension','solution'):
+        if stage in ('current','conjugation','link','count','factor','coset','transport','dimension','solution'):
             if __package__: from .current_word import NAME,extract
             else: from current_word import NAME,extract
             selection=extract(lib)
@@ -233,7 +238,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
            'top':['Atlas28.SixScalar'],'six':['Atlas28.Six'],
            'exhaustive':['Atlas28.Descent'],'connection':['Atlas28.Boundary'],'model':['Atlas28.Realization'],
            'affine':['Atlas28.Affine','Atlas28.Symbol','Atlas28.SugawaraSum'],
-           'zero':['Atlas28.Wakimoto'],'creation':['Atlas28.Creation','Atlas28.PrimarySource'],'current':['Atlas28.Rank'], 'conjugation':['Atlas28.Conjugation'], 'link':['Atlas28.Link'], 'arrangement':['Atlas28.Arrangement'], 'jet':['Atlas28.Poincare'], 'gordon':['Atlas28.Gordon'], 'count':['Atlas28.Count'], 'factor':['Atlas28.Factor'], 'determinant':['Atlas28.Determinant'], 'dimension':['Atlas28.ExactCount'],
+           'zero':['Atlas28.Wakimoto'],'creation':['Atlas28.Creation','Atlas28.PrimarySource'],'current':['Atlas28.Rank'], 'conjugation':['Atlas28.Conjugation'], 'link':['Atlas28.Link'], 'arrangement':['Atlas28.Arrangement'], 'jet':['Atlas28.Poincare'], 'gordon':['Atlas28.Gordon'], 'count':['Atlas28.Count'], 'factor':['Atlas28.Factor'], 'coset':['Atlas28.Coset'], 'transport':['Atlas28.Transport'], 'determinant':['Atlas28.Determinant'], 'dimension':['Atlas28.ExactCount'],
            'solution':['Solution']}[stage]
     files={}
     active=set()
@@ -264,7 +269,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
         if __package__: from .primary import NAME as primary_name,extract as primary
         else: from primary import NAME as primary_name,extract as primary
         if files[primary_name]!=primary(lib): raise ValueError('changed primary source')
-    if stage in ('current','conjugation','link','count','factor','dimension','solution'):
+    if stage in ('current','conjugation','link','count','factor','coset','transport','dimension','solution'):
         if not port:
             if __package__: from .current_word import NAME,extract
             else: from current_word import NAME,extract
@@ -292,6 +297,13 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
         (dest/f).write_bytes(data)
     for n in ('lakefile.toml','lake-manifest.json','lean-toolchain'):
         shutil.copyfile(OUT/n,dest/n)
+    # A promoted full solution may also be the checkout's default library.
+    # Restore a single independent library entry for smaller stages.
+    lake=dest/'lakefile.toml'
+    cfg=lake.read_text().split('\n[[lean_lib]]\nname = "Solution"')[0]
+    cfg=cfg.replace('defaultTargets = ["Solution"]','defaultTargets = ["Atlas28"]')
+    cfg=cfg.replace('allowNonModules = true\nweakLeanArgs = ["-DmaxHeartbeats=2000000"]\n','')
+    lake.write_text(cfg.rstrip()+'\n')
     (dest/'VOA').mkdir(exist_ok=True)
     for n in ('LICENSE','NOTICE.md'):
         shutil.copyfile(OUT/'VOA'/n,dest/'VOA'/n)
@@ -309,7 +321,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
         else:
             (dest/source(TARGET+'Challenge')).write_bytes((SRC/'comparator/Challenge.lean').read_bytes())
             shutil.copyfile(ROOT/'work/comparator.json',dest/'comparator.json')
-            shutil.copyfile(DRAFT/'Audit.lean',dest/'Audit.lean')
+            shutil.copyfile(entry_file('Audit.lean'),dest/'Audit.lean')
             lakefile=dest/'lakefile.toml'
             lakefile.write_text(lakefile.read_text().replace('defaultTargets = ["Atlas28"]',
                 'defaultTargets = ["Solution"]')+'\n[[lean_lib]]\nname = "Solution"\nleanOptions.autoImplicit = false\nleanOptions.relaxedAutoImplicit = false\n')
@@ -337,7 +349,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','model','two','through','virasoro','comparison','residual','top','six','bottom','separation','compact','zero','creation','current','conjugation','link','arrangement','jet','gordon','count','factor','determinant','dimension','solution'])
+    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','model','two','through','virasoro','comparison','residual','top','six','bottom','separation','compact','zero','creation','current','conjugation','link','arrangement','jet','gordon','count','factor','coset','transport','determinant','dimension','solution'])
     parser.add_argument('--directory',help='new directory name under work/cache')
     parser.add_argument('--overrides',type=Path,help='optional existing package-overrides.json')
     parser.add_argument('--port',action='store_true',help='apply the checked source diff from the Lean 4.37 fork')

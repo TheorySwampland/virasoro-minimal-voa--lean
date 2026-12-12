@@ -1,6 +1,6 @@
 # 上游声明索引
 
-各节名对应本单元的 Lean 模块。链接逐条指向 Fedor K. Popov 与 Leonardo Rastelli 的 [LeanVOA v1.1 固定源码](https://github.com/Fedor-Popov/Lean_VOA/tree/faedf8eb9e3fe275d3ac09e645aac694e496e965)，行号按原文件计算。共 281 个声明位置，包括目标定义、证明使用的引理及需要核对的上游数据。当前是否编译过相应声明，请查[模块范围](verification/scope.tsv)及[状态](STATE.md)。源码中有开放问题的旧注释，实际使用的前提以定理类型为准。
+各节名对应本单元的 Lean 模块。链接逐条指向 Fedor K. Popov 与 Leonardo Rastelli 的 [LeanVOA v1.1 固定源码](https://github.com/Fedor-Popov/Lean_VOA/tree/faedf8eb9e3fe275d3ac09e645aac694e496e965)，行号按原文件计算。共 295 个声明位置，包括目标定义、证明使用的引理及需要核对的上游数据。当前是否编译过相应声明，请查[模块范围](verification/scope.tsv)及[状态](STATE.md)。源码中有开放问题的旧注释，实际使用的前提以定理类型为准。
 
 * [输入与归属](../input/README.md)记录原版及兼容分叉的区别、许可和具体源码差分。
 * [本地证明对照](transition.md)说明每组声明的用途，特别是实际单商的秩界不需要仿射幺正性，最终转移则需要。
@@ -180,6 +180,19 @@
 * `TwoSeriesLevels` 的 [`twoSeriesLevels_kA`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesLevels.lean#L219)、[`twoSeriesLevels_c`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesLevels.lean#L229)
 * `TwoSeriesAffine` 的 [`targetRealStructure`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesAffine.lean#L164)
 * `TwoSeriesGenIncl` 的 [`twoSeries_gradedUnitary_of_affine_final`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesGenIncl.lean#L301)
+
+## Coset
+
+* `TwoSeriesAffine` 的 [`affineForm`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesAffine.lean#L35)、[`affineFlag`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesAffine.lean#L38)、[`affineRealStructure`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesAffine.lean#L99)、[`auxiliaryGradedUnitary`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesAffine.lean#L148)、[`targetRealStructure`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesAffine.lean#L164)
+* `AffineSl2ScreeningSingular` 的 [`exists_nonzero_screening_highest`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2ScreeningSingular.lean#L61)
+* `AffineSl2VacuumDeterminantOrder` 的 [`vacuum_determinant_order`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2VacuumDeterminantOrder.lean#L272)
+* `AffineSl2BelowCriticalNoWall` 的 [`layerNondegenerate_of_lower`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2BelowCriticalNoWall.lean#L295)
+* `AffineSl2BelowCriticalAnchor` 的 [`universal_gradedUnitary_belowCritical_unconditional`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2BelowCriticalAnchor.lean#L214)
+
+## Transport
+
+* `TwoSeriesSocleDual` 的 [`TwoSeriesSocleSpectrum`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesSocleDual.lean#L145)、[`twoSeries_gradedUnitary_of_socleSpectrum`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesSocleDual.lean#L186)
+* `TwoSeriesKoszulGr` 的 [`grKer`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesKoszulGr.lean#L64)、[`grRho`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesKoszulGr.lean#L79)、[`grDeg`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesKoszulGr.lean#L87)
 
 ## Factor
 

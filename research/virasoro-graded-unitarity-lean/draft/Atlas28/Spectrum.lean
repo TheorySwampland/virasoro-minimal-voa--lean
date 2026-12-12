@@ -4,7 +4,7 @@ VOA/Examples/TwoSeriesSocleDualCore.lean, lines 338–346.
 Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license in output/VOA/LICENSE.
 -/
-import Atlas28.Rank
+import Atlas28.Transport
 import Atlas28.Poincare
 import VOA.Examples.TwoSeriesArakawaUnconditional
 
@@ -41,9 +41,8 @@ the full filtration kernel, the descended action, the conformal subspace
 and the singular subspace are the respective upstream constructions. -/
 theorem actual_rank (t : ℕ) :
     let L := twoSeriesLevels (t+1)
-    SimpleAffine.RankBound L.kA L.aNoncritical (aMode L) (aMode_aFil L) (t+1) := by
-  intro L p d c
-  exact (actual_spectrum t).rank_le (p+1) d c
+    SimpleAffine.RankBound L.kA L.aNoncritical (aMode L) (aMode_aFil L) (t+1) :=
+  Transport.bound t (actual_spectrum t)
 
 /-- A representative of the new step whose positive currents all drop a
 step has nonzero singular class. The charge is not assumed integral. -/

@@ -1,0 +1,38 @@
+Atlas28.Coset.real_eq : ∀ (L : VOA.TwoSeries.CosetLevels),
+  Atlas28.SimpleAffine.compact L.kA ⋯ ⋯ = VOA.TwoSeries.affineRealStructure L
+Atlas28.Coset.source_iff : ∀ (L : VOA.TwoSeries.CosetLevels),
+  Atlas28.Link.Source L ↔
+    VOA.GradedUnitary (VOA.TwoSeries.affineForm L) (VOA.TwoSeries.affineRealStructure L) (VOA.TwoSeries.affineFlag L)
+Atlas28.Coset.transfer_iff : ∀ (t : ℕ),
+  Atlas28.Link.Transfer t ↔
+    have A := VOA.TwoSeries.twoSeriesLevels (t + 1);
+    VOA.GradedUnitary (VOA.TwoSeries.affineForm A) (VOA.TwoSeries.affineRealStructure A) (VOA.TwoSeries.affineFlag A) →
+      VOA.VirGradedUnitarity.VirGradedUnitary A.c (VOA.TwoSeries.targetRealStructure A)
+Atlas28.Coset.from_rank : ∀ (t : ℕ),
+  Atlas28.Link.Rank t →
+    have A := VOA.TwoSeries.twoSeriesLevels (t + 1);
+    VOA.GradedUnitary (VOA.TwoSeries.affineForm A) (VOA.TwoSeries.affineRealStructure A) (VOA.TwoSeries.affineFlag A) ∧
+      VOA.GradedUnitary (VOA.TwoSeries.auxiliaryForm A) (VOA.TwoSeries.auxiliaryRealStructure A)
+        (VOA.TwoSeries.auxiliaryFlag A)
+VOA.TwoSeries.auxiliaryGradedUnitary : ∀ (L : VOA.TwoSeries.CosetLevels),
+  VOA.GradedUnitary (VOA.TwoSeries.auxiliaryForm L) (VOA.TwoSeries.auxiliaryRealStructure L)
+    (VOA.TwoSeries.auxiliaryFlag L)
+VOA.AffineSl2BelowCritical.universal_gradedUnitary_belowCritical_unconditional : ∀ (k : ℝ) (hk : k < -2),
+  VOA.GradedUnitary (VOA.AffineSl2GeneralRigidity.universalForm ↑k ⋯)
+    (VOA.AffineSl2BelowCritical.compactRealFamily k hk) (VOA.AffineSl2BelowCritical.ordinaryFlag ↑k ⋯)
+'VOA.Wak.Screening.exists_nonzero_screening_highest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.Wak.Charged.vacuum_determinant_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.BelowCriticalNoWall.CurrentSystem.layerNondegenerate_of_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VOA.AffineSl2BelowCritical.universal_gradedUnitary_belowCritical_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VOA.TwoSeries.auxiliaryGradedUnitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Coset.form_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Coset.flag_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Coset.real_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Coset.target_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Coset.source_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Coset.transfer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Coset.from_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

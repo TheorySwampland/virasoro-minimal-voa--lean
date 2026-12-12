@@ -6,6 +6,7 @@
 
 | 模块 | 结论与检验 |
 | --- | --- |
+| [Coset](Atlas28/Coset.lean) | [陪集转移两端的定义相等](../work/verification/Coset.txt)，包括紧实结构、两套滤过和辅助因子的无条件分级幺正性。 |
 | [Factor](Atlas28/Factor.lean) | [陪集的第一因子](../work/verification/Factor.txt)。全部整数流模与原仿射商的流模按定义相等，实结构相容。 |
 | [Link](Atlas28/Link.lean) | [从两项上游输入到原结论](../work/verification/Link.txt)，固定 `twoSeriesLevels (t+1)`，包含指标一。尚需证成秩界与陪集转移。 |
 | [ExactCount](Atlas28/ExactCount.lean) | [精确的滤过维数](../work/verification/ExactCount.txt)，所有奇数 $q\ge5$ 及全部 $h,p$，在题面同权径向根所定义的商上。 |

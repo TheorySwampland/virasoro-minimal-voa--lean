@@ -20,6 +20,9 @@ if __package__:
     from .filtration import filtration_files
     from .boundary import boundary_files
     from .tensor import tensor_files
+    from .matrix import matrix_files
+    from .squeeze import squeeze_files
+    from .compat import local_changes
 else:
     from partition import split
     from levels import split_levels
@@ -34,6 +37,9 @@ else:
     from filtration import filtration_files
     from boundary import boundary_files
     from tensor import tensor_files
+    from matrix import matrix_files
+    from squeeze import squeeze_files
+    from compat import local_changes
 
 VOA=Path('VOA')
 EXAMPLES=VOA/'Examples'
@@ -139,6 +145,9 @@ def adapt(original,ported,out):
         files[path]=change(ported[path].decode()).encode()
     files.update(boundary_files(files))
     files.update(tensor_files(ported))
+    files.update(matrix_files(files))
+    files.update(squeeze_files(files))
+    files.update(local_changes(files))
     for file in (out/'VOA').rglob('*.lean'):
         path=file.relative_to(out)
         if files[path]!=file.read_bytes(): raise ValueError(f'short source differs: {path}')
@@ -159,7 +168,7 @@ application and the transfers conditional on the narrower Poincaré
 statement are omitted. The uniform slice argument uses the charge part
 of TwoSeriesArakawaBottom and the original maximal-ideal proof.
 VirasoroSingularRadical holds the six initial radical statements of
-VirasoroSingularGram. Determinant applications import the full file.
+VirasoroSingularGram. The slice argument uses only the radical part.
 TwoSeriesCharacterAGFormal and TwoSeriesSocleCountIdentity hold the pure
 coefficient and word-count arguments moved from the transfer. Their
 source declarations and proofs are unchanged.
@@ -167,6 +176,11 @@ AffineSl2BoundaryMainTheorems retains the character namespace only. The
 AffineSl2BoundaryMaximalIdeal existence proof uses Atlas28.Bottom in place
 of the Zhu-module construction. The latter argument adapts the least-grade
 selection in Fedor K. Popov's ZhuPolynomialSimplicity under Apache-2.0.
-Classification/COne/Inputs retains vacuumSeries, eulerSeries and IVirasoro
-verbatim. These are definitions. None is assumed to hold.
+The Verma and Kac argument uses the original screening proof and the
+general Feigin–Fuchs calculation without the classification at c=1.
+The separate Lee–Yang applications are omitted. The uniform argument
+compares the orders of the two determinant factors at every index.
+The current and tensor branches retain the general affine and BRST
+identities, removing modularity and lattice applications. The strictness
+comparison needs only the coefficient upper bound on the affine character.
 """

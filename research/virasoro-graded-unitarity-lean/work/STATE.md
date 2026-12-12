@@ -7,6 +7,7 @@
 * 固定题面和全题候选见 [ENTRY](../ENTRY.md) 与 [Solution](../draft/Solution.lean)。锁定工具链上已经证明所有奇数 $q\ge5$ 的 [任意权的两步和稳定步](verification/ThroughTwo.txt) 以及 [权至七的所有步](verification/Six.txt)。另由 [Gordon](verification/Gordon.txt) 证明如下统一范围。令 $q=2n+3$，若某个 $s\ge0$ 满足 $2p(s+1)>h+ns(s+1)$，则两条结论都成立。仅需第一条时可将此判别中的 $p$ 换为 $p+1$。全题尚余的范围满足 $h\ge8$、$3\le p\le\lfloor h/2\rfloor$ 且 $p(p+n)\le nh$。
 * [原题中心荷的 Kac 公式](verification/Determinant.txt)和[逐权逐步精确维数](verification/ExactCount.txt)均已无条件通过。精确维数用于陪集转移中的 PBW 计数。它不能代替奇异子空间的秩界或正性。
 * [双向等价](verification/Comparison.txt)把全题与 LeanVOA 的 `VirGradedUnitary` 真正等同。[实准初级判据](verification/Residual.txt)给出等价的符号条件。两者都是归约。
+* [陪集的两端](verification/Coset.txt) 已实际核对。第一因子采用最大分次理想商上的修正滤过，辅助因子采用低于临界等级的普遍模和普通滤过，后者的分级幺正性无附加假设。
 * [第一因子的作用](verification/Factor.txt) 已在陪集使用的实际超顶点代数上核验。剩余的两个输入见 [Spectrum](../draft/Atlas28/Spectrum.lean) 与 [Actual](../draft/Atlas28/Actual.lean)。实际谱中的秩界和横截性分别供仿射正性与陪集转移使用。
 * [实际仿射商](verification/Conjugation.txt) 已完成紧共轭、商上的流作用和由[奇异秩界](verification/Rank.txt)到所有整数权、所有修正滤过步的分级幺正性。仍需实际取得该秩界并接入上游转移。[恢复说明](README.md)中的 `conjugation`、`current`、`comparison`、`residual`、`six` 使用已逐项核验的源码。[Link](verification/Link.txt) 已通过，恰有秩和转移两项待接。全称转移按最新窗口限额逐项继续，整套重放暂缓。未运行 Comparator。
 
@@ -163,3 +164,9 @@
 * [Factor](verification/Factor.txt) 于 08:07:14 通过，66 行，1.87 秒，八项公理检查仅含标准三项。第一因子的实际电流态和所有整数流模与本端构造定义相等。核对了实际 BRST 微分和上同调真空非零。仍须给出该作用下的奇异秩界、横截性以及陪集正性转移。
 * 07:54 至此新增 123 件上游文件、45,238 行。125 次命令实耗 413.51 秒，含队列 415.60 秒，成功合计 407.52 秒，最大驻留 2,326,560,768 字节，最高 footprint 653,009,480 字节。两次失败涉及无关的内自同构应用和复合幂的旧引理，分别通过删除该应用与展开幂解决。累计已验上游 370 件、123,613 行，本地 53 件、9,924 行，扣除三件抽取得 50 件、9,095 行。
 * 实际切出单独的滤过引理、通用边界候选和张量引理后，全称候选的静态上游闭包由 995 件减到 906 件，其中 368 件与已验主线相同，待验 538 件。这里只报告 08:07 节点。实际恢复 `factor` 为 259 个上游文件。后续从 `TwoSeriesAffine` 的真实闭包继续。
+
+## 08:22 UTC 接续
+
+* [Coset](verification/Coset.txt) 于 08:22:37 通过。69 行，1.80 秒，四条定义相等及两项双向对照均已核验。12 项传递公理检查只见标准三项，含筛选最高向量、仿射真空行列式的消失阶、无墙引理、低于临界等级的普遍模分级幺正性以及实际辅助因子。
+* 自 08:07 节点新增 137 件上游文件、21,810 行，142 次命令实耗 350.08 秒，含排队 352.28 秒，成功合计 337.12 秒，最大驻留 2,306,703,360 字节，最高 footprint 621,213,440 字节。补回双数求值、复数有理代数、两件多元多项式减法和实部求和的直接依赖。累计上游 507 件、145,423 行，本地 54 件、9,993 行，扣除抽取为 51 件、9,164 行。
+* [矩阵支线](matrix.py) 只需通用行列式引理。[严格性支线](squeeze.py) 按维数比较的实际方向，仅需上界。前者的仿射部分已核验，后者及切片调用待验。缩减候选静态闭包 874 件，已核验其中 504 件。其余三个上游文件服务于既有低权或短入口。完整核验仍需 [Transport](../draft/Atlas28/Transport.lean) 和 [Spectrum](../draft/Atlas28/Spectrum.lean)。
