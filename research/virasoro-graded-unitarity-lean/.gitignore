@@ -1,0 +1,8 @@
+work/cache/
+**/.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+.DS_Store
+work/__pycache__/
