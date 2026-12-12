@@ -6,7 +6,7 @@
 
 * 固定题面和全题候选见 [ENTRY](../ENTRY.md) 与 [Solution](../draft/Solution.lean)。锁定工具链上已经证明所有奇数 $q\ge5$ 的 [任意权的两步和稳定步](verification/ThroughTwo.txt) 以及 [权至七的所有步](verification/Six.txt)。两条同时未覆盖的范围为 $h\ge8$ 且 $3\le p\le\lfloor h/2\rfloor$。第一条另已覆盖 $p=\lfloor h/2\rfloor$。
 * [双向等价](verification/Comparison.txt)把全题与 LeanVOA 的 `VirGradedUnitary` 真正等同。[实准初级判据](verification/Residual.txt)给出等价的符号条件。两者都是归约。
-* [实际仿射商](verification/AffineStep.txt) 已完成从边界等级、紧共轭的流作用和新层奇异符号界到所有整数权、所有修正滤过步的分级幺正性。还需接入这些边界数据与上游转移。[恢复说明](README.md)中的 `current`、`comparison`、`residual`、`six` 是已验收的独立入口。完整转移及整套重放暂缓。未运行 Comparator。
+* [实际仿射商](verification/Conjugation.txt) 已完成紧共轭、商上的流作用和由[奇异秩界](verification/Rank.txt)到所有整数权、所有修正滤过步的分级幺正性。仍需实际取得该秩界并接入上游转移。[恢复说明](README.md)中的 `conjugation`、`current`、`comparison`、`residual`、`six` 使用已逐项核验的源码。完整转移及整套重放暂缓。未运行 Comparator。
 
 ## 2026-12-12 UTC
 
@@ -122,3 +122,9 @@
 * [奇权](verification/OddTop.txt)、[实层](verification/RealLayer.txt)、[实际剩余符号](verification/Residual.txt)和[逐权转移](verification/Top.txt)都已通过。`Model.through_odd_of_even` 从任意正长度 $p$ 的权 $2p$ 径向符号得到该步所有 $h\le 2p+1$ 的两条原结论。没有把越过该权的情况归入已证明范围。
 * 另做直接影响权六结论的一项独立核验。原版 `VirasoroGram56` 的两项依赖均有缓存，单文件 816 行，16.51 秒，驻留峰值 2,041,069,568 字节。[标量证书](verification/SixScalar.txt) 和 [权至七](verification/Six.txt) 的公理列表均只含三项标准公理。06:37:15 后者重验通过，7.02 秒，首轮类型类推断未找到商模，用显式齐次映射修正。
 * 本地目录已验 42 个 Lean 模块，共 8,489 行，其中两份上游声明抽取文件 299 行，净计 40 个本地模块、8,190 行。另有 142 个 VOA 模块、57,091 行。统计不含单独原定义、汇总入口、恢复代码、草稿和未构建的源码。各树均未全量重放。共享账号的额度变化未计成本任务用量。
+
+## 06:50 UTC 接续
+
+* 06:41:44 [Rank](verification/Rank.txt) 的六条公理报告合格，148 行，实耗 2.69 秒。只在 $r=p+1$ 调用 `rank_le`。保留两个实例写法的风格提示。当前 [Spectrum](../draft/Atlas28/Spectrum.lean) 中真正取得该不等式的调用尚未编译。
+* 原版真空泛性质和流实现两项共 426 行，直接依赖均已有对象，分别实跑 2.40、3.41 秒。[上游抽取](verification/ConjugationSource.txt) 首轮缺少零分布化简，增加局部等式后 06:45:48 通过，7.46 秒。06:49:33 [商上的紧共轭和唯一性](verification/Conjugation.txt) 通过，130 行，3.25 秒，最大驻留 1,954,480,128 字节。两件共十一项公理查询只含三项标准公理。
+* 已从固化源码和分叉重建 `conjugation` 的源码树，其中 82 个上游模块。总计本地已验 45 个模块、9,297 行，扣除三件抽取的 829 行得 42 个本地模块、8,468 行。另有 144 个上游模块、57,517 行。缩减转移的静态净余 953 个上游文件，未构建。

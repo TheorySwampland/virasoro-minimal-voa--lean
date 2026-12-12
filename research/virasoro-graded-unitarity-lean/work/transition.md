@@ -121,3 +121,9 @@ $$
 z=-6(10c+13)a-3(42c+67)b+93c'+(70c+29)t.
 $$
 前三个字与 $z$ 正交。记 $d=70c+29$，$\ell=3c(2c-1)(5c+22)(7c+68)/4$，则 $\beta(z,t)=\ell$。对非零实层向量 $x$，泛函 $\ell\beta(x,-)-\beta(x,t)\beta(z,-)$ 在四个字上为零，故在 $x$ 上为零。因此 $\ell\beta(x,x)=d\beta(x,t)^2$。同权分离性给出 $\beta(x,t)\ne0$。[SixScalar](../output/Atlas28/SixScalar.lean) 在所有边界值证明 $d<0$ 和 $\ell\ge0$，所以对角值为负。$\ell=0$ 时这样的非零 $x$ 不存在。用 [Top](../output/Atlas28/Top.lean) 的逐权结论得到权七。标量候选曾用本地 SymPy 展开选择，Lean 中逐式证明，未引入计算公理。
+
+## 奇异秩与紧共轭
+
+[Rank](verification/Rank.txt) 对应[接口](../input/atlas/attempt/20261211-filtered-sign/interface.md)中“只用已知范围内的层”和“最低权简化”。令 $r=p+1$，$F_i$ 为修正滤过第 $i$ 步在所有整数权的上确界。先作 $F_r/(F_p\cap F_r)$，再把第 $d$ 权映入其中。分次独立保证齐次向量落入全权前步等价于落入同权前步。故新层代表元给出非零类，正流进入前步等价于在商上被正流消去。由商像的有限维性，奇异秩上界给出同度同电荷的标号，进而得主稿的严格间隙。此处不需要横截性。
+
+[ConjugationSource](verification/ConjugationSource.txt) 复用真空模泛性质、Chevalley 对合与共轭表示。对于真空模上的紧共轭 $C$ 和最大分次理想 $I$，$C^{-1}I$ 是不含真空的理想，故 $C^{-1}I\subseteq I$。由 $C^2=1$ 得 $C(I)\subseteq I$，从而 [Conjugation](verification/Conjugation.txt) 中的半线性商映射存在。它固定真空与共形向量，对三个流作 $(-F,-E,-H)$ 的变换。负流生成性给出加性映射的唯一性。边界等级时，`compact_of_rank` 的唯一表示论输入为上述奇异秩界。

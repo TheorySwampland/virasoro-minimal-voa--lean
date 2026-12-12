@@ -1,0 +1,26 @@
+def Atlas28.SimpleAffine.RankBound : (k : ℂ) →
+  (hk : k + 2 ≠ 0) →
+    (N : Fin 3 → ℤ → Module.End ℂ (Atlas28.SimpleAffine.Space k hk)) →
+      Atlas28.SimpleAffine.Preserves k hk N → ℕ → Prop :=
+fun k hk N st m =>
+  ∀ (p : ℕ) (d : ℤ) (c : ℂ),
+    Module.finrank ℂ
+        ↥(Atlas28.Socle.singular (Atlas28.SimpleAffine.action k hk N st p) (Atlas28.SimpleAffine.atWeight k hk p) d c) ≤
+      Nat.card { i // ↑(Atlas28.Socle.socleDegree ↑i.snd) = d ∧ c = -(2 * ↑↑i.fst) }
+Atlas28.SimpleAffine.of_rank : ∀ (k : ℂ) (hk : k + 2 ≠ 0)
+  (N : Fin 3 → ℤ → Module.End ℂ (Atlas28.SimpleAffine.Space k hk)) (st : Atlas28.SimpleAffine.Preserves k hk N),
+  Atlas28.SimpleAffine.current k hk = N →
+    ∀ (R : VOA.RealStructure (Atlas28.SimpleAffine.W k hk)),
+      (∀ (a : Fin 3) (n : ℤ) (x : Atlas28.SimpleAffine.Space k hk),
+          R.rho ((N a n) x) = -(N (Atlas28.Lowest.adjointColour a) n) (R.rho x)) →
+        ∀ (m : ℕ),
+          1 ≤ m →
+            k + 2 = 2 / ↑(2 * m + 1) →
+              Atlas28.SimpleAffine.RankBound k hk N st m →
+                VOA.GradedUnitary (Atlas28.SimpleAffine.form k hk) R (Atlas28.SimpleAffine.flag k hk)
+'Atlas28.SimpleAffine.current_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.strict_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.atWeight_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.action_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.gap_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

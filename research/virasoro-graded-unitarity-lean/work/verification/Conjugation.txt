@@ -1,0 +1,19 @@
+Atlas28.SimpleAffine.compact : (k : ℂ) →
+  (hk : k + 2 ≠ 0) → (starRingEnd ℂ) k = k → VOA.RealStructure (Atlas28.SimpleAffine.W k hk)
+Atlas28.SimpleAffine.compact_unique : ∀ (k : ℂ) (hk : k + 2 ≠ 0) (hr : (starRingEnd ℂ) k = k)
+  (R : VOA.RealStructure (Atlas28.SimpleAffine.W k hk)),
+  (∀ (a : Fin 3) (n : ℤ) (x : Atlas28.SimpleAffine.Space k hk),
+      R.rho ((Atlas28.SimpleAffine.current k hk a n) x) =
+        -(Atlas28.SimpleAffine.current k hk (Atlas28.Lowest.adjointColour a) n) (R.rho x)) →
+    R.rho = (Atlas28.SimpleAffine.compact k hk hr).rho
+Atlas28.SimpleAffine.compact_of_rank : ∀ (k : ℂ) (hk : k + 2 ≠ 0) (hr : (starRingEnd ℂ) k = k) (m : ℕ),
+  1 ≤ m →
+    k + 2 = 2 / ↑(2 * m + 1) →
+      Atlas28.SimpleAffine.RankBound k hk (Atlas28.SimpleAffine.current k hk) ⋯ m →
+        VOA.GradedUnitary (Atlas28.SimpleAffine.form k hk) (Atlas28.SimpleAffine.compact k hk hr)
+          (Atlas28.SimpleAffine.flag k hk)
+'Atlas28.SimpleAffine.ideal_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.compact_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.compact_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.compact_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

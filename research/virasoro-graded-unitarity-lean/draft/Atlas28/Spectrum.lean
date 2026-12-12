@@ -4,7 +4,7 @@ VOA/Examples/TwoSeriesSocleDualCore.lean, lines 338–346.
 Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license in output/VOA/LICENSE.
 -/
-import Atlas28.Symbol
+import Atlas28.Rank
 import VOA.Examples.TwoSeriesGenIncl
 
 /-!
@@ -38,6 +38,15 @@ theorem actual_spectrum (t : ℕ) : TwoSeriesSocleSpectrum (t+1) := by
   exact twoSeriesSocleModel_of_strict hn hd (twoSeriesModelCharacter_all _ hn) p
     (modelSocleSpectrum_of_membership (modelSocleMembership_of_jetPoincare hn hh p))
 
+/-- The rank slot on the actual simple quotient. At the successor index,
+the full filtration kernel, the descended action, the conformal subspace
+and the singular subspace are the respective upstream constructions. -/
+theorem actual_rank (t : ℕ) :
+    let L := twoSeriesLevels (t+1)
+    SimpleAffine.RankBound L.kA L.aNoncritical (aMode L) (aMode_aFil L) (t+1) := by
+  intro L p d c
+  exact (actual_spectrum t).rank_le (p+1) d c
+
 /-- A representative of the new step whose positive currents all drop a
 step has nonzero singular class. The charge is not assumed integral. -/
 theorem gap_on_representative (t p h : ℕ) (hh : 0 < h)
@@ -51,17 +60,13 @@ theorem gap_on_representative (t p h : ℕ) (hh : 0 < h)
     ∃ j : ℕ, c = -(2 * (j : ℂ)) ∧
       2 * (h : ℝ) < (2 * ((t+1 : ℕ) : ℝ) + 1) * (j * ((j : ℝ) + 1)) := by
   let L := twoSeriesLevels (t+1)
-  exact Socle.gap_on_class (p := p) hh (Nat.succ_pos t)
-    (affineFlag L).piece (aMode L) (aFil L (p+1)) (aFil L p)
-    (piece_le_aFil' L (p+1) h) (piece_le_aFil' L p)
-    (fun _ hv => mem_piece_of_mem_aFilL L ((affineFlag L).le_grading (p+1) h hv))
-    (grRho L (p+1)) (fun a n => aMode_aFil L a n (p+1)) (grRho_mk L (p+1))
-    (grDeg_finiteDimensional L (p+1) h)
-    (fun i : SocleIndex (t+1) (p+1) => i.1.val) (fun i => i.2.val)
-    (sing (grRho L (p+1)) (grDeg L (p+1)) h) (fun _ _ => Iff.rfl)
-    ((actual_spectrum t).rank_le (p+1) h) x hx hn c hf hc hkill
+  exact SimpleAffine.gap_of_rank L.kA L.aNoncritical (aMode L) (aMode_aFil L)
+    (t+1) (Nat.succ_pos t) (actual_rank t) p h hh x hx hn c hf hc hkill
 
 end Atlas28
 
+#check @Atlas28.actual_spectrum
+#check @Atlas28.actual_rank
 #print axioms Atlas28.actual_spectrum
+#print axioms Atlas28.actual_rank
 #print axioms Atlas28.gap_on_representative

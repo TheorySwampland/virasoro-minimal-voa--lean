@@ -1,4 +1,4 @@
-import Atlas28.AffineStep
+import Atlas28.Rank
 import Atlas28.Spectrum
 import Atlas28.Transfer
 import VOA.Examples.TwoSeriesHodgeBG
@@ -32,15 +32,8 @@ theorem affine_input (t : ℕ) : AffineInput t := by
     unfold L
     rw [twoSeriesLevels_kA, VOA.TwoSeries.level_eq]
     ring
-  have hr : ∀ a n x, (affineRealStructure L).rho
-      (SimpleAffine.current L.kA L.aNoncritical a n x) =
-      -SimpleAffine.current L.kA L.aNoncritical (Lowest.adjointColour a) n
-        ((affineRealStructure L).rho x) := by
-    rw [actual_modes]
-    exact aMode_rho L
-  refine SimpleAffine.of_gap L.kA L.aNoncritical (affineRealStructure L) hr (t+1) hl ?_
-  rw [actual_modes]
-  exact gap_on_representative t
+  exact SimpleAffine.of_rank L.kA L.aNoncritical (aMode L) (aMode_aFil L) (actual_modes L)
+    (affineRealStructure L) (aMode_rho L) (t+1) (Nat.succ_pos t) hl (actual_rank t)
 
 end Atlas28
 

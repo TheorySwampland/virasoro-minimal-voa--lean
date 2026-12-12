@@ -1,0 +1,12 @@
+@Atlas28.ConjugationSource.compactRealStructure : {k : ℂ} →
+  (starRingEnd ℂ) k = k → (hk : k + 2 ≠ 0) → VOA.RealStructure (Atlas28.ConjugationSource.universal k hk)
+@Atlas28.ConjugationSource.compactRho_J : ∀ {k : ℂ} (hreal : (starRingEnd ℂ) k = k) (a : Fin 3) (n : ℤ)
+  (v : VOA.AffineVOA.WakModule k),
+  (Atlas28.ConjugationSource.compactRho hreal) ((VOA.AffineVOA.J k a n) v) =
+    -(VOA.AffineVOA.J k (Atlas28.ConjugationSource.adjointColour a) n) ((Atlas28.ConjugationSource.compactRho hreal) v)
+'VOA.AffineVOA.VacuumCurrentRealization.eval_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.AffineVOA.AffineCurrentData.toVacuumCurrentRealization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.ConjugationSource.vacuumChevalley_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.ConjugationSource.compactRho_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.ConjugationSource.compactRho_compactRho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.ConjugationSource.compactRealStructure' depends on axioms: [propext, Classical.choice, Quot.sound]

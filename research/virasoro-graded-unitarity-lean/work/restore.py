@@ -178,25 +178,25 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
     pins=check_files()
     lib=upstream()
     count=len(lib)
-    if stage in ('current','zero','creation'):
+    if stage in ('current','conjugation','zero','creation'):
         # These stages have exactly the module variants of the reduced
         # transfer. They do not depend on its special boundary ideal proof.
         port=True
     if narrow and (not port or stage!='solution'):
         raise ValueError('narrow requires solution --port')
     if port:
-        if stage not in ('two','solution','zero','creation','current'): raise ValueError('port requires an upstream stage')
+        if stage not in ('two','solution','zero','creation','current','conjugation'): raise ValueError('port requires an upstream stage')
         original=lib
         lib,edits=port_snapshot(original)
         if narrow:
             if __package__: from .narrow import adapt,NOTICE
             else: from narrow import adapt,NOTICE
             lib=adapt(original,lib,OUT)
-        if stage in ('zero','creation','current'):
+        if stage in ('zero','creation','current','conjugation'):
             if __package__: from .partition import split
             else: from partition import split
             lib.update(split(original,lib))
-        if stage in ('current','solution'):
+        if stage in ('current','conjugation','solution'):
             if __package__: from .current_word import NAME,extract
             else: from current_word import NAME,extract
             selection=extract(lib)
@@ -232,7 +232,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
            'top':['Atlas28.SixScalar'],'six':['Atlas28.Six'],
            'exhaustive':['Atlas28.Descent'],'connection':['Atlas28.Boundary'],'model':['Atlas28.Realization'],
            'affine':['Atlas28.Affine','Atlas28.Symbol','Atlas28.SugawaraSum'],
-           'zero':['Atlas28.Wakimoto'],'creation':['Atlas28.Creation','Atlas28.PrimarySource'],'current':['Atlas28.AffineStep'],
+           'zero':['Atlas28.Wakimoto'],'creation':['Atlas28.Creation','Atlas28.PrimarySource'],'current':['Atlas28.Rank'], 'conjugation':['Atlas28.Conjugation'],
            'solution':['Solution']}[stage]
     files={}
     active=set()
@@ -258,7 +258,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
         if __package__: from .primary import NAME as primary_name,extract as primary
         else: from primary import NAME as primary_name,extract as primary
         if files[primary_name]!=primary(lib): raise ValueError('changed primary source')
-    if stage in ('current','solution'):
+    if stage in ('current','conjugation','solution'):
         if not port:
             if __package__: from .current_word import NAME,extract
             else: from current_word import NAME,extract
@@ -267,6 +267,10 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
         else: from primary import NAME as primary_name,extract as primary
         if files[primary_name]!=primary(lib): raise ValueError('changed primary source')
         if files[NAME]!=selection: raise ValueError('changed corrected-word source')
+    if source('Atlas28.ConjugationSource') in files:
+        if __package__: from .conjugation import NAME as real_name,extract as real_source
+        else: from conjugation import NAME as real_name,extract as real_source
+        if files[real_name]!=real_source(lib): raise ValueError('changed conjugation source')
     if any(re.search(r'\b(?:sorry|sorryAx|admit|axiom|native_decide|implemented_by)\b',
                      without_comment(x.decode())) for x in files.values()):
         raise ValueError('inspect proof source')
@@ -327,7 +331,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','model','two','through','virasoro','comparison','residual','top','six','bottom','separation','compact','zero','creation','current','solution'])
+    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','model','two','through','virasoro','comparison','residual','top','six','bottom','separation','compact','zero','creation','current','conjugation','solution'])
     parser.add_argument('--directory',help='new directory name under work/cache')
     parser.add_argument('--overrides',type=Path,help='optional existing package-overrides.json')
     parser.add_argument('--port',action='store_true',help='apply the checked source diff from the Lean 4.37 fork')

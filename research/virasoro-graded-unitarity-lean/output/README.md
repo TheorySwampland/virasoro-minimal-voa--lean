@@ -9,6 +9,8 @@
 | [Six](Atlas28/Six.lean) | [权至七的原结论](../work/verification/Six.txt)覆盖所有奇数 $q\ge5$、任意步，含行列式为零的两个边界值。 |
 | [Residual](Atlas28/Residual.lean) | [全题的实准初级判据](../work/verification/Residual.txt)排除重复步与奇数顶层，给出与原题的双向等价。 |
 | [Top](Atlas28/Top.lean) | [局部平面转移与顶层公式](../work/verification/Top.txt)适用于每个正长度。 |
+| [Conjugation](Atlas28/Conjugation.lean) | [商上的实结构与唯一性](../work/verification/Conjugation.txt)适用于每个实非临界等级。在正边界指标，只需奇异秩界便得到仿射分级幺正性。 |
+| [Rank](Atlas28/Rank.lean) | [分次商与秩界](../work/verification/Rank.txt)从实际奇异子空间的秩上界推出严格高度不等式。 |
 | [AffineStep](Atlas28/AffineStep.lean) | [实际仿射商的定号](../work/verification/AffineStep.txt)列明等级、共轭、奇异符号三个输入。[SimpleAffine](Atlas28/SimpleAffine.lean) 通过 [九项公理检查](../work/verification/SimpleAffine.txt)。 |
 | [ThroughTwo](Atlas28/ThroughTwo.lean) | [两条原结论及商上版本](../work/verification/ThroughTwo.txt)已在全部奇数 $q\ge5$、所有权的 $p\le2$ 或 $\lfloor h/2\rfloor<p$ 上通过，特别包括 $h\le5$ 的所有步。使用 115 个上游文件。 |
 | [Comparison](Atlas28/Comparison.lean) | [双向比较](../work/verification/Comparison.txt)证明 LeanVOA 的全参数 `VirGradedUnitary` 恰等价于所有权和滤过步的两项原题结论。 |

@@ -1,5 +1,6 @@
 import Solution
 
+#check @Atlas28.SimpleAffine.of_rank
 #check @Atlas28.SimpleAffine.of_gap
 #check @Atlas28.CurrentData.all_weights
 #check @Atlas28.affine_input
@@ -7,7 +8,9 @@ import Solution
 #check @ResearchAtlas.Atlas0028VirasoroGradedUnitarity.graded_unitary
 
 #print axioms VOA.TwoSeries.JetPoincareTwo.twoSeries_gradedUnitary_of_affine_final
+#print axioms Atlas28.SimpleAffine.of_rank
 #print axioms Atlas28.actual_spectrum
+#print axioms Atlas28.actual_rank
 #print axioms Atlas28.Socle.gap_on_class
 #print axioms Atlas28.gap_on_representative
 #print axioms Atlas28.SimpleAffine.joint
