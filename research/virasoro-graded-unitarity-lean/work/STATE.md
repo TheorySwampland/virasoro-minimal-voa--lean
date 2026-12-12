@@ -176,3 +176,8 @@
 * 08:26:27 与 08:26:35 在独立目录中分别编译、导出 72201c4 的原题，见[验收过程](verification/judge.json)。原题定义和声明与该提交逐字节一致。题面的占位只在独立题面编译时出现，解答的查找路径不含题面对象。导出量 29,586,642 字节。尚未比较解答。
 * 08:32:54 已完成 `TwoSeriesHodge`。从 08:22 节点新增 73 件、17,102 行。73 次全部成功，实耗 316.74 秒，含排队 317.93 秒，最大驻留 2,442,149,888 字节，最高 footprint 599,399,736 字节。最慢一件 `TwoSeriesCoset` 52.08 秒。已核验 580 件上游文件、162,525 行，其中原版 477 件、分叉 35 件、本端整理 60 件、拆分 8 件。主线 874 件中已核验 577 件，待验 297 件。
 * 当时共享机内存压力升为 2，已停新增，所有运行中的检查均已自然结束。恢复后依次检查 `TwoSeriesHodgeBG`、`TwoSeriesSocleDual`、[Transport](../draft/Atlas28/Transport.lean)、`TwoSeriesArakawaUnconditional`，再验 [Spectrum](../draft/Atlas28/Spectrum.lean)、[Actual](../draft/Atlas28/Actual.lean) 和总入口。上游用 [forward.py](forward.py) 在每件前重查系统压力与队列。
+
+## 08:39 UTC 内存压力恢复点
+
+* 在压力恢复正常后，先单独完成 `TwoSeriesAssembly`，再按段完成实际流模实结构的 `TwoSeriesHodgeBG` 及鬼系统共轭到 `BRSTConjIdentityRhoD`。08:39:22 后检查发现压力又升为 2，暂停新增。下一件 `BRSTConjIdentityCubic`，对应 `TwoSeriesHodgeInputs` 的 15 件剩余依赖。
+* 34 次上游检查全部通过，净增 9,976 行，实耗 160.97 秒，含队列 165.12 秒，最大驻留 2,444,197,888 字节，最高 footprint 499,999,952 字节。共验 614 件上游源码，其中 510 件为原版字节、36 件为兼容分叉、60 件为本端整理、8 件为拆分。主线 874 件已验 611 件，余 263 件。08:35 重查两个公开仓的 HEAD 均未变。所有 215 个直接 mathlib 导入均有 4.37.0-rc1 缓存。
