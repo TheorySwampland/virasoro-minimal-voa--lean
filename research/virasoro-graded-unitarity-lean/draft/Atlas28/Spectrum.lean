@@ -5,7 +5,8 @@ Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license in output/VOA/LICENSE.
 -/
 import Atlas28.Rank
-import VOA.Examples.TwoSeriesGenIncl
+import Atlas28.Poincare
+import VOA.Examples.TwoSeriesArakawaUnconditional
 
 /-!
 # Socle input without affine positivity
@@ -20,8 +21,8 @@ noncomputable section
 namespace Atlas28
 
 open VOA VOA.TwoSeries VOA.TwoSeries.StrictModel VOA.TwoSeries.DSSlice
-open VOA.TwoSeries.SliceMap VOA.TwoSeries.ModelChar VOA.TwoSeries.StrictModel.HighDegSucc
-open VOA.TwoSeries.StrictModel.HighEndpoint VOA.TwoSeries.StrictModel.PoincareZero
+open VOA.TwoSeries.SliceMap VOA.TwoSeries.ModelChar
+open VOA.TwoSeries.StrictModel.HighEndpoint
 open VOA.SocleEval VOA.SocleDual VOA.KoszulConcrete VOA.ConcreteHodge
 open VOA.GradedUnitaryCohomology VOA.Sl2CosetConcrete
 
@@ -29,10 +30,7 @@ theorem actual_spectrum (t : ℕ) : TwoSeriesSocleSpectrum (t+1) := by
   have hn : 1 ≤ t+1 := Nat.succ_pos _
   have hd : TwoSeriesModelDetects (t+1) :=
     twoSeriesModelDetects_of_dsSlice t (dsSliceMap _ _) (twoSeries_sliceArakawa t)
-  have hj := ArrangementSym.jetPoincareCoreT0_of_symArrangement hn
-    (GenIncl.symArrangementInclusion hn)
-  have hh := jetPoincareHigh_of_two hn
-    (jetPoincareHigh2_of_core (jetPoincareCore_of_T0 hj))
+  have hh : JetPoincareHigh (t+1) := fun N k E _ _ => Jet.poincare hn N k E
   apply twoSeriesSocleSpectrum_of_models
   intro p
   exact twoSeriesSocleModel_of_strict hn hd (twoSeriesModelCharacter_all _ hn) p

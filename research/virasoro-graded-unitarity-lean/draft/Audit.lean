@@ -7,7 +7,9 @@ import Solution
 #check @Atlas28.Link.from_rank
 #check @ResearchAtlas.Atlas0028VirasoroGradedUnitarity.graded_unitary
 
-#print axioms VOA.TwoSeries.JetPoincareTwo.twoSeries_gradedUnitary_of_affine_final
+#print axioms VOA.TwoSeries.twoSeries_gradedUnitary_of_socleSpectrum
+#print axioms Atlas28.Jet.poincare
+#print axioms VOA.TwoSeries.SliceMap.twoSeries_sliceArakawa
 #print axioms Atlas28.SimpleAffine.of_rank
 #print axioms Atlas28.actual_spectrum
 #print axioms Atlas28.actual_rank

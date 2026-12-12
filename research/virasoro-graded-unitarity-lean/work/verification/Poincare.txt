@@ -1,0 +1,30 @@
+def VOA.TwoSeries.StrictModel.jetIdealT : ℕ → Ideal VOA.TwoSeries.StrictModel.TPoly :=
+fun n => Ideal.span (Set.range fun j => (PowerSeries.coeff j) (VOA.TwoSeries.StrictModel.tSer ^ n))
+def VOA.TwoSeries.StrictModel.tMonW : (R : Type) →
+  [inst : CommRing R] → [inst_1 : Algebra ℂ R] → (ℕ → R) → ℕ → ℤ → Submodule ℂ R :=
+fun R [CommRing R] [Algebra ℂ R] t k e =>
+  Submodule.span ℂ {x | ∃ l, l.length = k ∧ ↑(List.map (fun m => m + 1) l).sum = e ∧ (List.map t l).prod = x}
+def VOA.TwoSeries.StrictModel.boxW : {R : Type} →
+  [inst : CommRing R] → [inst_1 : Algebra ℂ R] → (ℕ → R) → ℕ → ℕ → ℤ → Submodule ℂ R :=
+fun {R} [CommRing R] [Algebra ℂ R] t N k e =>
+  Submodule.span ℂ
+    {x | ∃ l, l.length = k ∧ ↑(List.map (fun m => m + 1) l).sum = e ∧ (∀ m ∈ l, m < N) ∧ (List.map t l).prod = x}
+def VOA.TwoSeries.StrictModel.HighJet.JetPoincare : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun n N k E =>
+  ∀ F ∈ VOA.TwoSeries.StrictModel.tMonW VOA.TwoSeries.StrictModel.TPoly MvPolynomial.X k ↑E,
+    (∀ (M : ℕ), N ≤ M → (MvPolynomial.pderiv M) F ∈ VOA.TwoSeries.StrictModel.jetIdealT n) →
+      (Ideal.Quotient.mk (VOA.TwoSeries.StrictModel.jetIdealT n)) F ∈
+        VOA.TwoSeries.StrictModel.boxW (VOA.TwoSeries.StrictModel.tn n) N k ↑E
+@Atlas28.Jet.poincare : ∀ {n : ℕ}, 1 ≤ n → ∀ (N k E : ℕ), VOA.TwoSeries.StrictModel.HighJet.JetPoincare n N k E
+@Atlas28.Jet.in_box : ∀ {n N k E : ℕ},
+  1 ≤ n →
+    ∀ {F : VOA.TwoSeries.StrictModel.TPoly},
+      F ∈ VOA.TwoSeries.StrictModel.tMonW VOA.TwoSeries.StrictModel.TPoly MvPolynomial.X k ↑E →
+        (∀ (M : ℕ), N ≤ M → (MvPolynomial.pderiv M) F ∈ VOA.TwoSeries.StrictModel.jetIdealT n) →
+          (Ideal.Quotient.mk (VOA.TwoSeries.StrictModel.jetIdealT n)) F ∈
+            VOA.TwoSeries.StrictModel.boxW (VOA.TwoSeries.StrictModel.tn n) N k ↑E
+'VOA.TwoSeries.JetPoincareDual.pol_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.JetPoincareArr.dot_pol_jet_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.JetPoincareArr.jetPoincare_of_arrangement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Jet.poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Jet.in_box' depends on axioms: [propext, Classical.choice, Quot.sound]

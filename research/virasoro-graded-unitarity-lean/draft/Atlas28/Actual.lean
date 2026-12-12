@@ -39,8 +39,8 @@ theorem affine_input (t : ℕ) :
   to_upstream (twoSeriesLevels (t+1)) (Link.source_of_rank t (rank_input t))
 
 theorem transfer_input (t : ℕ) : Link.Transfer t :=
-  fun hs => JetPoincareTwo.twoSeries_gradedUnitary_of_affine_final t
-    (to_upstream (twoSeriesLevels (t+1)) hs)
+  fun hs => twoSeries_gradedUnitary_of_socleSpectrum (t+1)
+    (to_upstream (twoSeriesLevels (t+1)) hs) (actual_spectrum t)
 
 end Atlas28
 

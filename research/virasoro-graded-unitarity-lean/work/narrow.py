@@ -10,10 +10,12 @@ if __package__:
     from .partition import split
     from .levels import split_levels
     from .arrangement import split_arrangement
+    from .jet import split_jet,slice_only
 else:
     from partition import split
     from levels import split_levels
     from arrangement import split_arrangement
+    from jet import split_jet,slice_only
 
 VOA=Path('VOA')
 EXAMPLES=VOA/'Examples'
@@ -106,6 +108,8 @@ def adapt(original,ported,out):
     files.update(direct(ported))
     files.update(split_levels(ported))
     files.update(split_arrangement(ported))
+    files.update(split_jet(ported))
+    files.update(slice_only(ported))
     for path,change in [(SELF,selfdual),(ARITH,arithmetic),(MAIN,character),(MAXIMAL,currents),(INPUTS,vir_input)]:
         files[path]=change(ported[path].decode()).encode()
     for file in (out/'VOA').rglob('*.lean'):
@@ -122,6 +126,11 @@ TwoSeriesArrangementGen contains the two arrangement definitions from
 TwoSeriesJetPoincareArr and TwoSeriesArrangementSym and omits the
 separate index-two example. TwoSeriesGenInclPolynomial contains the
 polynomial proof from TwoSeriesGenIncl under its original namespace.
+TwoSeriesJetGrading collects the pure polynomial declarations used by the
+Poincaré proof, with their original statements and proofs. The index-two
+application and the transfers conditional on the narrower Poincaré
+statement are omitted. The uniform slice argument uses the charge part
+of TwoSeriesArakawaBottom and the original maximal-ideal proof.
 AffineSl2BoundaryMainTheorems retains the character namespace only. The
 AffineSl2BoundaryMaximalIdeal existence proof uses Atlas28.Bottom in place
 of the Zhu-module construction. The latter argument adapts the least-grade

@@ -178,7 +178,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
     pins=check_files()
     lib=upstream()
     count=len(lib)
-    shared=stage in ("link","arrangement")
+    shared=stage in ("link","arrangement","jet")
     if shared or stage in ('current','conjugation','zero','creation'):
         # These stages have exactly the module variants of the reduced
         # transfer. They do not depend on its special boundary ideal proof.
@@ -233,7 +233,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
            'top':['Atlas28.SixScalar'],'six':['Atlas28.Six'],
            'exhaustive':['Atlas28.Descent'],'connection':['Atlas28.Boundary'],'model':['Atlas28.Realization'],
            'affine':['Atlas28.Affine','Atlas28.Symbol','Atlas28.SugawaraSum'],
-           'zero':['Atlas28.Wakimoto'],'creation':['Atlas28.Creation','Atlas28.PrimarySource'],'current':['Atlas28.Rank'], 'conjugation':['Atlas28.Conjugation'], 'link':['Atlas28.Link'], 'arrangement':['Atlas28.Arrangement'],
+           'zero':['Atlas28.Wakimoto'],'creation':['Atlas28.Creation','Atlas28.PrimarySource'],'current':['Atlas28.Rank'], 'conjugation':['Atlas28.Conjugation'], 'link':['Atlas28.Link'], 'arrangement':['Atlas28.Arrangement'], 'jet':['Atlas28.Poincare'],
            'solution':['Solution']}[stage]
     files={}
     active=set()
@@ -249,6 +249,11 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
             options=[d/f for d in (OUT,DRAFT) if (d/f).exists()]
             if len(options)!=1: raise ValueError((name,options))
             data=options[0].read_bytes()
+            # In the full upstream topology the same declarations belong
+            # to GenIncl. Only the module line differs in this one file.
+            if stage=='solution' and not narrow and name=='Atlas28.Arrangement':
+                data=data.replace(b'import VOA.Examples.TwoSeriesGenInclPolynomial\n',
+                    b'import VOA.Examples.TwoSeriesGenIncl\n')
             if stage=='checked' and DRAFT in options[0].parents: raise ValueError('draft in checked tree')
         text=data.decode()
         for dep in imports(text): visit(dep)
@@ -332,7 +337,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','model','two','through','virasoro','comparison','residual','top','six','bottom','separation','compact','zero','creation','current','conjugation','link','arrangement','solution'])
+    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','model','two','through','virasoro','comparison','residual','top','six','bottom','separation','compact','zero','creation','current','conjugation','link','arrangement','jet','solution'])
     parser.add_argument('--directory',help='new directory name under work/cache')
     parser.add_argument('--overrides',type=Path,help='optional existing package-overrides.json')
     parser.add_argument('--port',action='store_true',help='apply the checked source diff from the Lean 4.37 fork')

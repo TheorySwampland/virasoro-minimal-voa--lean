@@ -133,3 +133,9 @@ $$
 [Link](verification/Link.txt) 对应[上游对照表](../input/atlas/attempt/20261211-filtered-sign/upstream.md)。取 $m=t+1$，仿射分母为 $2m+1$，目标奇参数为 $2m+3$。沿用上游在 $m=1$ 对两个仿射等级表示的处理。流的交织给出算子相等，紧共轭的唯一性给出两种写法在整个商上的映射相等。由此搬移带符号对角值，权和步不变。两个外部接口 `Rank` 与 `Transfer` 各自按所有 $t$ 量化。
 
 [Arrangement](verification/Arrangement.txt) 在 $n\ge2$ 使用现成的全次数包含定理。若 $n=1$ 且变量数为正，任取一个单点集，沿该集塌缩变量是恒等映射，故消失条件即多项式为零。若无变量，截断幂生成的理想由空集生成，结论仍成立。这给出原上游对称窗口以外的全次数版本，可直接用于 `jetPoincare_of_arrangement`。
+
+## 射流 Poincaré 引理与两次用谱
+
+[已验的射流结论](verification/Poincare.txt)中，$J_n$ 由 $(\sum_{i\ge0}T_i z^i)^n$ 的全部系数生成。固定次数 $k$ 和权 $E$，每个 $T_i$ 的权为 $i+1$。若所有 $i\ge N$ 的偏导属于 $J_n$，则 $F$ 在商环中等于同次数同权且全部下标小于 $N$ 的单项式的线性组合。这里 $n\ge1$，而 $N,k,E$ 可以为零。直接调用 Popov 的极化引理，配合 [Jet.all](verification/Arrangement.txt)，无需拆分次数范围。
+
+[谱构造稿](../draft/Atlas28/Spectrum.lean) 将此结果限制至模型所需的范围，尚需严格模型、特征标和切片检测。[仿射入口](../draft/Atlas28/Actual.lean) 在 `rank_input` 中只使用奇异秩不等式，`transfer_input` 则把同一份完整谱和实结构已校准的仿射结论交给 `twoSeries_gradedUnitary_of_socleSpectrum`。这个转移仍需要谱中的横截性。
