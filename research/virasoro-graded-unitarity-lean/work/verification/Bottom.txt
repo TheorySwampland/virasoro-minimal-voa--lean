@@ -1,0 +1,12 @@
+@Atlas28.bottom_grade : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (W : VOA.VertexOperatorAlgebra V)
+  (Q : Submodule ℂ V), VOA.QuotVOA.IsGradedIdeal W Q → Q ≠ ⊥ → ∃ n, Q ⊓ W.grading n ≠ ⊥ ∧ ∀ m < n, Q ⊓ W.grading m = ⊥
+@Atlas28.current_bottom : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {ι : Type u_2}
+  (W : VOA.VertexOperatorAlgebra V) (Q : Submodule ℂ V),
+  VOA.QuotVOA.IsGradedIdeal W Q →
+    Q ≠ ⊥ →
+      ∀ (u : ι → V),
+        (∀ (a : ι), u a ∈ W.grading 1) →
+          (∀ (a : ι) (m : ℤ), ∀ x ∈ Q, W.smul (u a) m x ∈ Q) →
+            ∃ v ∈ Q, v ≠ 0 ∧ ∀ (a : ι) (m : ℤ), 1 ≤ m → W.smul (u a) m v = 0
+'Atlas28.bottom_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.current_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]

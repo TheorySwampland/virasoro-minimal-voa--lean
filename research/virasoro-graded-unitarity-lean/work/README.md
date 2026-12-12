@@ -13,6 +13,7 @@
 | `exhaustive` | [Descent](../output/Atlas28/Descent.lean) 和 [Exhaustive](../output/Atlas28/Exhaustive.lean) | 14 个原版模块，Fock 真空表示 |
 | `connection` | [Boundary](../output/Atlas28/Boundary.lean) 和 [Connection](../output/Atlas28/Connection.lean) | 11 个模块，包含单独拆出的分次型和完整的分级幺正性定义 |
 | `model` | [Realization](../output/Atlas28/Realization.lean) | 19 个上游模块，给出从原始商到上游权空间的等价和两条转移的合成 |
+| `bottom` | [Bottom](../output/Atlas28/Bottom.lean) | 24 个原文件。不经过 Zhu 代数选择最低权 |
 | `through` | [ThroughTwo](../draft/Atlas28/ThroughTwo.lean) | 与本机当前小段验收一致。115 个模块，含分次型拆分、七份兼容改动与自对偶删节 |
 | `two` | [ThroughTwo](../draft/Atlas28/ThroughTwo.lean) | 单元内 114 个模块，沿用删节的 `VirasoroSelfDual` |
 | `solution` | [Solution](../draft/Solution.lean) | 单元内原版 1,300 个模块，包括原版 `VirasoroSelfDual`。排除只为长度二独立验收而加的两个模块 |
@@ -24,6 +25,17 @@
 原目录用 [lean-toolchain](../output/lean-toolchain)、[lakefile.toml](../output/lakefile.toml) 与 [lake-manifest.json](../output/lake-manifest.json) 固定构建。保留 `mathlib` 及其所有依赖，删除未被 #28 导入的 `constructive_qft_comparator` 依赖。脚本从未把 Lean 4.35 的 olean 注入 4.37。LeanVOA 原版及其许可证在 [input](../input/README.md) 内。工程无需访问私仓才能恢复源码。
 
 `work/prepare.py`、`work/trim.py` 和 `work/pack.py` 记录初次上游筛选、裁剪和归档过程。日常恢复只需 `work/restore.py`。若要重查原始归档，只在新的副本中复现初次过程，以免覆盖后续移植。
+
+## 全题的缩减候选
+
+在 `solution --port` 后加 `--narrow`，由 [narrow.py](narrow.py) 对通过原件哈希校验的源文件作以下操作，保留全题原声明和六个本地转接文件的原文。各项都要经过实际 Lean 编译。只恢复源码时，不能据此认定移植完成。
+
+* 保留短入口的分次型拆分和 `VirasoroSelfDual` 的两个引理，复用共同部分。长度二专用的两个文件不在全题调用路径中。
+* `AffineSl2BoundaryMainTheorems` 只取第一命名空间，保留上下界和全部特征标等式，直接导入它们使用的 `AffineSl2BoundaryVacuumCharacter`。略去后面的泊松等价。
+* `AffineSl2BoundaryMaximalIdeal` 中的 `exists_positiveCurrentSingular_of_currentStable` 原声明和商中的权一证明不变。改用已编译的 [current_bottom](verification/Bottom.txt) 选最低权，免除通过普通模与 Zhu 代数的构造。具体调用未验收。
+* `Classification/COne/Inputs` 保留 `vacuumSeries`、`eulerSeries`、`IVirasoro` 三个定义的全文及其必需的权与特征标定义，略去格点和模数据分类分支。`IVirasoro` 仍是命题的定义，未把其成立加入前提。
+
+`uv run --no-project python work/reuse.py` 逐项核对短入口与兼容版全题的源码及其传递导入。以 `--narrow` 切换到缩减候选，`--record` 写出[基线](verification/reuse.tsv)和[缩减版](verification/reuse-narrow.tsv)对应的表。兼容版 1,300 项、370,291 行，短入口中 94 项字节和依赖相同。缩减候选 1,095 项、308,981 行，短入口中 113 项字节和依赖相同，另需 982 项。此数是源文件级静态比较结果。实际对象还须逐个检查来源、工具链、选项、依赖和本机编译记录。两种全题入口均暂缓编译。
 
 ## 编译
 

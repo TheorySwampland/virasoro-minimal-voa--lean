@@ -172,12 +172,20 @@ def write_readme(dest,stage,roots,total,port):
         docs.extend(['This is an independent component of the proof. The all-parameter Atlas theorem is outside this entry.',''])
     (dest/'README.md').write_text('\n'.join(docs))
 
-def project(stage, directory=None, overrides=None, port=False):
+def project(stage, directory=None, overrides=None, port=False, narrow=False):
     pins=check_files()
     lib=upstream()
+    count=len(lib)
+    if narrow and (not port or stage!='solution'):
+        raise ValueError('narrow requires solution --port')
     if port:
         if stage not in ('two','solution'): raise ValueError('port requires an upstream stage')
-        lib,edits=port_snapshot(lib)
+        original=lib
+        lib,edits=port_snapshot(original)
+        if narrow:
+            if __package__: from .narrow import adapt,NOTICE
+            else: from narrow import adapt,NOTICE
+            lib=adapt(original,lib,OUT)
     if stage in ('connection','model','through'):
         if __package__: from .partition import split
         else: from partition import split
@@ -193,11 +201,11 @@ def project(stage, directory=None, overrides=None, port=False):
             if (OUT/n).read_bytes()!=data: raise ValueError(f'changed core partition {n}')
             lib[n]=data
     if stage in ('two','through'):
-        # Only here is the self-duality import pruned. Use the original for
-        # all other upstream users, in particular the full transfer.
-        path=Path('VOA/Examples/VirasoroSelfDual.lean')
-        lib[path]=(OUT/path).read_bytes()
-    roots={'checked':['Atlas28'], 'two':['Atlas28.ThroughTwo'],'through':['Atlas28.ThroughTwo'],
+        if __package__: from .narrow import selfdual,SELF
+        else: from narrow import selfdual,SELF
+        lib[SELF]=selfdual(lib[SELF].decode()).encode()
+        if lib[SELF]!=(OUT/SELF).read_bytes(): raise ValueError(SELF)
+    roots={'checked':['Atlas28'],'bottom':['Atlas28.Bottom'], 'two':['Atlas28.ThroughTwo'],'through':['Atlas28.ThroughTwo'],
            'exhaustive':['Atlas28.Descent'],'connection':['Atlas28.Boundary'],'model':['Atlas28.Realization'],
            'affine':['Atlas28.Affine','Atlas28.Symbol','Atlas28.SugawaraSum'],
            'solution':['Solution']}[stage]
@@ -225,7 +233,7 @@ def project(stage, directory=None, overrides=None, port=False):
                      without_comment(x.decode())) for x in files.values()):
         raise ValueError('inspect proof source')
     total=sum(f.parts[0]=='VOA' for f in files)
-    print(stage,'local',len(files)-total,'LeanVOA',total,'upstream digest checks',len(lib)-(stage in ('connection','model','through')))
+    print(stage,'local',len(files)-total,'LeanVOA',total,'upstream digest checks',count)
     if port: print('ported in this closure',len(edits.keys()&files.keys()))
     if directory is None: return files
     dest=(ROOT/'work/cache'/directory).resolve()
@@ -257,6 +265,8 @@ def project(stage, directory=None, overrides=None, port=False):
             lakefile=dest/'lakefile.toml'
             lakefile.write_text(lakefile.read_text().replace('defaultTargets = ["Atlas28"]',
                 'defaultTargets = ["Solution"]')+'\n[[lean_lib]]\nname = "Solution"\nleanOptions.autoImplicit = false\nleanOptions.relaxedAutoImplicit = false\n')
+    if narrow:
+        with (dest/'VOA/NOTICE.md').open('a') as f: f.write(NOTICE)
     if stage!='solution':
         (dest/'Audit.lean').write_text(audit_source(files))
     write_readme(dest,stage,roots,total,port or stage in ('connection','model','through'))
@@ -279,9 +289,10 @@ def project(stage, directory=None, overrides=None, port=False):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','model','two','through','solution'])
+    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','model','two','through','bottom','solution'])
     parser.add_argument('--directory',help='new directory name under work/cache')
     parser.add_argument('--overrides',type=Path,help='optional existing package-overrides.json')
     parser.add_argument('--port',action='store_true',help='apply the checked source diff from the Lean 4.37 fork')
+    parser.add_argument('--narrow',action='store_true',help='reduce solution --port at the character, current and COne imports')
     args=parser.parse_args()
-    project(args.stage,args.directory,args.overrides,args.port)
+    project(args.stage,args.directory,args.overrides,args.port,args.narrow)
