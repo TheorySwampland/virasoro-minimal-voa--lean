@@ -49,3 +49,13 @@ The required [symbol result](../draft/Atlas28/Spectrum.lean) is built without as
 ## Attribution and limit
 
 The upstream library is [LeanVOA v1.1](https://github.com/Fedor-Popov/Lean_VOA/tree/faedf8eb9e3fe275d3ac09e645aac694e496e965) by Fedor K. Popov and Leonardo Rastelli, under [Apache-2.0](../input/leanvoa/LICENSE). Its [paper](https://arxiv.org/abs/2611.06616v5) states the affine-to-Virasoro implication. The additional argument comes from the [fixed filtered-sign manuscript](../input/atlas/attempt/20261211-filtered-sign/proof.md) and its [independent review](../input/review/virasoro-proof.md). The distinction between these sources and the proven Lean statements is material. A proof of the implication alone leaves its premise open.
+
+## An independent proof about the plane tests
+
+[Mobius](../output/Atlas28/Mobius.lean) proves surjectivity on each step before any sign statement. It uses the tower identity from [LeanVOA](../output/VOA/Core/InvariantFormCanonicalVir.lean), proved here for the mode relations alone. For an eigenvector of $H=L_0$ of weight $w$ one has
+$$
+E^{r+1}D x = D E^{r+1}x + (r+1)(2w-r) E^r x.
+$$
+If $E^{r+1}x=0$ and $0\le r\le w$, then $E^{r+j+1} D^j x=0$ and $E^{r+j} D^j x$ is a nonnegative real multiple of $E^r x$. For $v$ of weight $h$ with $E^{k+1}v=0$, use this result at $x=E^j v$, $w=h-j$, $r=k-j$ when $j\le k$. For $j>k$ the term is zero. The coefficient of $E^k v$ in $E^k T_h v$ is therefore strictly positive because it includes the constant term. Starting at $E^{h+1}v=0$ and descending shows that $T_h v=0$ implies $v=0$. The step is finite dimensional and is preserved by $T_h$, so this proves surjectivity there.
+
+[Tests](../output/Atlas28/Tests.lean) applies this to the right input of the pairing. The test vector for $b$ is exactly $\sum_v\overline{b_v} x_v$, even for a realization with no chosen conjugation on its ambient space. The radial test applies a linear functional to this vector, and the plane test applies the same functional after $T_h$. The individual words span the test space. The two annihilators thus agree on every step, with no hypothesis on the first input. Every weight-$h$ word has at most $\lfloor h/2\rfloor$ letters, so once this bound is reached the test is equivalent to the full radial radical test.

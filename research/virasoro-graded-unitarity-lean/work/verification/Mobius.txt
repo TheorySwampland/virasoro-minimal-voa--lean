@@ -1,0 +1,11 @@
+@Atlas28.VacuumData.plane_surjective : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {c : ℚ}
+  {L : ℤ → Module.End ℂ V} {Ω : V} {β : LinearMap.BilinForm ℂ V},
+  Atlas28.VacuumData c L Ω β →
+    (L (-1)) Ω = 0 →
+      ∀ (h p : ℕ),
+        ∀ x ∈ Atlas28.wordSpan (Atlas28.wordVector L Ω) h p,
+          ∃ y ∈ Atlas28.wordSpan (Atlas28.wordVector L Ω) h p, (Atlas28.planeOp (L (-1)) (L 1) h) y = x
+'Atlas28.VacuumData.down_pow_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.VacuumData.translated_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.VacuumData.plane_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.VacuumData.plane_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]

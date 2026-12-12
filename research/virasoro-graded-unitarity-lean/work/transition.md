@@ -59,3 +59,9 @@
 | `sugawara` | [实际零模公式](../draft/Atlas28/Sugawara.lean)。要求任意 $t\le h$ 的截断，覆盖先降权再代入原上界的情形。 |
 | `socle` | [奇异空间](../draft/Atlas28/Spectrum.lean)。只在非零的新层符号被所有正流杀掉、又是最低电荷向量时，调用无幺正性前提的秩界。 |
 | `horizontal_image` | [修正字](../draft/Atlas28/Horizontal.lean)在普遍模上的长度和权，再沿 `aMode_mkQ` 下降。已有 `HorizontalData.on_quotient` 给出负流像的包含，强于所需的模前步包含。 |
+
+## 不依赖符号的平面测试
+
+原稿接口式 (7) 另有一条独立验算。[Mobius](../output/Atlas28/Mobius.lean) 的 `translated_top` 从 $[L_1,L_{-1}]=2L_0$ 推出平面各项在 $\ker E^{k+1}/\ker E^k$ 上的系数非负。第零项给一。由 $k=h$ 降至零，得到每步上 `plane_kernel` 和 `plane_surjective`，不使用正负号结论。
+
+[Tests](../output/Atlas28/Tests.lean) 的 `testVector` 直接在第二个代表的系数上取共轭。`plane_iff_radial_tests` 在每步给出全部右测试的等价，第一槽可任意。字长至多 $\lfloor h/2\rfloor$，故 `plane_iff_null` 从这一步起即给出与全体同权径向根的等价。这里仍有规范化真空表示和 $L_{-1}\Omega=0$ 的前提。

@@ -48,3 +48,8 @@
 * [Height](../output/Atlas28/Height.lean) 在 04:33:45 通过，161 行，2.16 秒，含排队 57.05 秒。由 [gap_of_rank_bound](verification/Height.txt) 将任意有限维槽中的奇异空间秩界推至严格间隙和电荷。五条传递公理报告均符合允许项。复用上游 `SocleIndex`、`socleDegree` 的具体表示，模型秩界仍须由实际切片和排列理想输入获得。
 * [SugawaraSum](../output/Atlas28/SugawaraSum.lean) 在 04:35:22 通过，190 行，2.81 秒，含排队 86.32 秒。已将完整的[正模和沿商映射下降](verification/SugawaraSum.txt)独立核验，含任意高截断和水平项系数。四条传递公理报告均符合允许项。同一处 `<;>` 有两条风格提示。
 * 已通过的 13 个本地证明模块合计 4,293 行。当前大型转移和整套重放继续暂停。另单独处理平面测试的无定号等价问题。其所需的 Fock 真空表示入口 `VirasoroNonvanishing` 只有 14 个模块，共 4,644 行，其中已有 3 项缓存。该闭包没有分叉的正文差分，直接使用原始 LeanVOA。04:36:33 单项 `FormalCalculus` 通过，1.87 秒。
+
+## 04:43 UTC 接续
+
+* [Mobius](../output/Atlas28/Mobius.lean) 和 [Tests](../output/Atlas28/Tests.lean) 已由 4.37.0-rc1 按模块验收。[第一份记录](verification/Mobius.txt)为算子在各步上的双射，3.28 秒。[第二份记录](verification/Tests.txt)为每步测试等价和穷尽步的根判据，4.96 秒。八条传递公理查询均符合允许项。后者含一条 `Finsupp.support_single_ne_zero` 的旧名提示。两者的实际类型仍显式需要真空表示。
+* [Cyclic](../draft/Atlas28/Cyclic.lean) 和 [Exhaustive](../draft/Atlas28/Exhaustive.lean) 拟从小入口的线性 dilaton 模式给出该真空表示。没有用 Fock 模替换原题简单商。目标是从原始递归直接得到每步两套零测试的等价和穷尽步上的结论。14 个基础模块中，至本条已完成 7 个。现有数据见[运行记录](verification/build.tsv)。
