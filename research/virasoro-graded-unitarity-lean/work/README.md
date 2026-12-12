@@ -62,9 +62,9 @@
 * [verma.py](verma.py) 与 [kac.py](kac.py) 提取 Verma 模和一般行列式论证。[lower.py](lower.py) 复用通用的 Feigin–Fuchs 论证并将消失阶与连续性单独处理。[socle.py](socle.py) 在转移候选中去掉专门重复计算 $q=5$ 的分支，保留作用于全部指标的交换关系。
 * [count.py](count.py) 将纯级数恒等式和标号计数从仿射谱的应用中移出。用具体导入替代两件的 mathlib 总入口。仅在涉及总维数下界的文件中再导入 Kac 行列式一支。
 * 保留短入口的分次型拆分和 `VirasoroSelfDual` 的两个引理，复用共同部分。长度二专用的两个文件不在全题调用路径中。
-* `AffineSl2BoundaryMainTheorems` 只取第一命名空间，保留上下界和全部特征标等式，直接导入它们使用的 `AffineSl2BoundaryVacuumCharacter`。略去后面的泊松等价。
-* `AffineSl2BoundaryMaximalIdeal` 中的 `exists_positiveCurrentSingular_of_currentStable` 原声明和商中的权一证明不变。改用已编译的 [current_bottom](verification/Bottom.txt) 选最低权，免除通过普通模与 Zhu 代数的构造。具体调用未验收。
-* `Classification/COne/Inputs` 保留 `vacuumSeries`、`eulerSeries`、`IVirasoro` 三个定义的全文及其必需的权与特征标定义，略去格点和模数据分类分支。`IVirasoro` 仍是命题的定义，未把其成立加入前提。
+* 实际依赖图直接调用 `AffineSl2BoundaryVacuumCharacter.coeff_character_le_product`，省去 `AffineSl2BoundaryMainTheorems` 的反向估计与泊松等价。上界定理所在的命名空间是 `VOA.AffineSl2BoundaryCharacter`。
+* `AffineSl2BoundaryMaximalIdeal` 中的 `exists_positiveCurrentSingular_of_currentStable` 原声明和商中的权一证明不变。改用已编译的 [current_bottom](verification/Bottom.txt) 选最低权，免除通过普通模与 Zhu 代数的构造。实际调用已在 `AffineSl2BoundaryMaximalIdeal` 通过。
+* 最终选定的导入图已绕过 `Classification/COne/Inputs` 和一般分类分支。字符系数采用正式幂级数与逐次数的证明，未把 `IVirasoro` 加入前提。
 
 `uv run --no-project python work/reuse.py` 逐项核对短入口与兼容版全题的源码及其传递导入。以 `--narrow` 切换到缩减候选，`--record` 写出[基线](verification/reuse.tsv)和[缩减版](verification/reuse-narrow.tsv)对应的表。兼容版 1,300 项、370,291 行，短入口中 93 项字节和依赖相同。07:53 UTC 缩减候选共 995 项、278,699 行。含当时 247 件已验上游文件中的 245 件，静态新增范围为 750 项。此数是源文件级比较结果。实际对象还须逐个检查来源、工具链、选项、依赖和本机编译记录。未启动整树重放。
 

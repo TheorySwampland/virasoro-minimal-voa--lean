@@ -194,3 +194,8 @@
 * 09:05:46 已验至 `VOA.Commutative.QEuler`。此后内存压力到 2，暂停新增，当前无本端编译在排队。自 08:56 节点新增 68 件上游源码、12,937 行。70 次尝试实耗 226.68 秒，含排队 227.89 秒，成功合计 223.73 秒。最大驻留 2,332,590,080 字节，最高 footprint 511,550,992 字节。`InfiniteJet` 直接导入多元多项式变量引理，Li 乘积和 Jacobi 两步均直接使用已引入的同陈述 `VOA.cbz_lt`。此时累计核验上游 763 件、208,100 行。634 件原版、49 件分叉、72 件本端整理、8 件拆分。
 * [Membership](../draft/Atlas28/Membership.lean) 将全部正次数的情形统一交给已证的 [Jet.poincare](verification/Poincare.txt)。此稿待验。静态删去另三件次数分支及 `TwoSeriesHighEndpoint`，[原版及移植版](README.md)仍各可恢复 1,300 件。主线 870 件已验 760 件。接续目标依次为 `TwoSeriesStrictEndpoint`、`TwoSeriesModelCharEndpoint`、`TwoSeriesHighReduce`、本端 `Membership`、`TwoSeriesArakawaUnconditional`、`Spectrum`、`Actual`、`Solution` 与 `Audit`。
 * 新增 [离线核对程序](evidence.py)。09:06 核对时主线 916 个文件中尚有 114 件未列入成功记录，包括 110 件上游与四个本端文件。题面已导出，解答待验。未取得 Comparator 判定。
+
+## 09:13 UTC 接续
+
+* 补齐仿射特征标上界并在 `JetStrictEndpoint` 和 `TwoSeriesStrictEndpoint` 的实际调用点核验了 [squeeze.py](squeeze.py)。`TwoSeriesStrictEndpoint` 于 09:13:26 通过。以切片检测与模型特征标估计为输入，得每步的单射、保权和流作用交织。两个输入均待实际消去。09:07 核对原仓和兼容分叉公开 HEAD 分别仍为 faedf8eb 和 72b113f9。
+* 09:05 节点后内存压力数次升至 2，均在模块间让出队列，回到 1 后再续接。50 件新上游源码一次通过，合计 9,373 行，实耗 139.38 秒，含队列 140.09 秒，最大驻留 2,378,842,112 字节，最高 footprint 429,540,112 字节。累计 813 件、217,473 行，其中原件 679 件、分叉 50 件、本端整理 76 件、拆分 8 件。主线 870 件中已验 810 件，余 60 件。优先核验 `TwoSeriesModelCharEndpoint` 的新增 24 件。

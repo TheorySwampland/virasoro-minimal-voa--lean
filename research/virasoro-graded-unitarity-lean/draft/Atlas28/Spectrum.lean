@@ -62,11 +62,18 @@ end Atlas28
 
 #check @Atlas28.actual_spectrum
 #check @Atlas28.actual_rank
+#check @VOA.TwoSeries.SliceMap.twoSeries_sliceArakawa
+#check @VOA.TwoSeries.StrictModel.twoSeriesStrictModel
+#print axioms VOA.AffineSl2BoundaryCharacter.coeff_character_le_product
+#print axioms VOA.TwoSeries.StrictModel.ModelSymbol.injective_of_bound
+#print axioms VOA.TwoSeries.StrictModel.modelCharacterBound_of
 #print axioms VOA.TwoSeries.SliceMap.twoSeries_sliceArakawa
 #print axioms VOA.TwoSeries.DSSlice.twoSeriesModelDetects_of_dsSlice
 #print axioms VOA.TwoSeries.ModelChar.twoSeriesModelCharacter_all
 #print axioms VOA.TwoSeries.StrictModel.twoSeriesSocleModel_of_strict
 #print axioms Atlas28.Jet.model_spectrum
+#print axioms VOA.TwoSeries.TwoSeriesSocleModel.grSpectrum
+#print axioms VOA.TwoSeries.twoSeriesSocleSpectrum_of_models
 #print axioms Atlas28.actual_spectrum
 #print axioms Atlas28.actual_rank
 #print axioms Atlas28.gap_on_representative
