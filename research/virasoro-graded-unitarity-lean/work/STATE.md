@@ -6,7 +6,7 @@
 
 * 固定题面和全题候选见 [ENTRY](../ENTRY.md) 与 [Solution](../draft/Solution.lean)。锁定工具链上已经证明所有奇数 $q\ge5$ 的 [任意权的两步和稳定步](verification/ThroughTwo.txt) 以及 [权至七的所有步](verification/Six.txt)。两条同时未覆盖的范围为 $h\ge8$ 且 $3\le p\le\lfloor h/2\rfloor$。第一条另已覆盖 $p=\lfloor h/2\rfloor$。
 * [双向等价](verification/Comparison.txt)把全题与 LeanVOA 的 `VirGradedUnitary` 真正等同。[实准初级判据](verification/Residual.txt)给出等价的符号条件。两者都是归约。
-* [实际仿射商](verification/Conjugation.txt) 已完成紧共轭、商上的流作用和由[奇异秩界](verification/Rank.txt)到所有整数权、所有修正滤过步的分级幺正性。仍需实际取得该秩界并接入上游转移。[恢复说明](README.md)中的 `conjugation`、`current`、`comparison`、`residual`、`six` 使用已逐项核验的源码。完整转移及整套重放暂缓。未运行 Comparator。
+* [实际仿射商](verification/Conjugation.txt) 已完成紧共轭、商上的流作用和由[奇异秩界](verification/Rank.txt)到所有整数权、所有修正滤过步的分级幺正性。仍需实际取得该秩界并接入上游转移。[恢复说明](README.md)中的 `conjugation`、`current`、`comparison`、`residual`、`six` 使用已逐项核验的源码。[Link](verification/Link.txt) 已通过，恰有秩和转移两项待接。全称转移按最新窗口限额逐项继续，整套重放暂缓。未运行 Comparator。
 
 ## 2026-12-12 UTC
 
@@ -128,3 +128,9 @@
 * 06:41:44 [Rank](verification/Rank.txt) 的六条公理报告合格，148 行，实耗 2.69 秒。只在 $r=p+1$ 调用 `rank_le`。保留两个实例写法的风格提示。当前 [Spectrum](../draft/Atlas28/Spectrum.lean) 中真正取得该不等式的调用尚未编译。
 * 原版真空泛性质和流实现两项共 426 行，直接依赖均已有对象，分别实跑 2.40、3.41 秒。[上游抽取](verification/ConjugationSource.txt) 首轮缺少零分布化简，增加局部等式后 06:45:48 通过，7.46 秒。06:49:33 [商上的紧共轭和唯一性](verification/Conjugation.txt) 通过，130 行，3.25 秒，最大驻留 1,954,480,128 字节。两件共十一项公理查询只含三项标准公理。
 * 已从固化源码和分叉重建 `conjugation` 的源码树，其中 82 个上游模块。总计本地已验 45 个模块、9,297 行，扣除三件抽取的 829 行得 42 个本地模块、8,468 行。另有 144 个上游模块、57,517 行。缩减转移的静态净余 953 个上游文件，未构建。
+
+## 07:03 UTC 接续
+
+* 将 `AffineSl2BoundarySingularFamily` 的算术部分原样移出。首项替换已弃用的 mathlib 导入后实耗 5.29 秒，`TwoSeriesLevels` 的原证明实耗 21.74 秒。06:56:16 [Link](verification/Link.txt) 编译通过，113 行，2.85 秒，十条公理报告只有标准三项。参数采用真正的 `twoSeriesLevels`。原本要先验收 100 个额外上游文件才会到达该参数文件。
+* 06:55 UTC 另获准全称转移所需的至多 100 个上游模块，逐个错峰。07:00:05 完成首四个多项式模块，净增 1,365 行，实耗 14.61 秒。按直接上游版本核对两个公开仓的 HEAD，仍为 `faedf8eb` 和 `72b113f9`。在四项中，Vandermonde 文件取原版，词典序文件取兼容分叉，两份抽取保留原声明和证明。07:02:03 [Arrangement](verification/Arrangement.txt) 通过，51 行，1.42 秒，六条公理报告均符合三项限制。
+* 目前已验 47 个本地模块、9,461 行，扣除 829 行上游声明后净计 44 件、8,632 行。已验 150 个上游模块、59,181 行。缩减转移 1,097 个上游文件，剩余 949 个，尚未获准整树构建。本轮已分别恢复 `link` 和 `arrangement`。尚需证明 `Link.Rank` 和 `Link.Transfer`，接续见 [Actual](../draft/Atlas28/Actual.lean)。

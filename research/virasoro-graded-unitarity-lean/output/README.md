@@ -6,6 +6,8 @@
 
 | 模块 | 结论与检验 |
 | --- | --- |
+| [Link](Atlas28/Link.lean) | [从两项上游输入到原结论](../work/verification/Link.txt)，固定 `twoSeriesLevels (t+1)`，包含指标一。尚需证成秩界与陪集转移。 |
+| [Arrangement](Atlas28/Arrangement.lean) | [全指标排列理想包含](../work/verification/Arrangement.txt)包含零变量，不限制多项式次数和截断。 |
 | [Six](Atlas28/Six.lean) | [权至七的原结论](../work/verification/Six.txt)覆盖所有奇数 $q\ge5$、任意步，含行列式为零的两个边界值。 |
 | [Residual](Atlas28/Residual.lean) | [全题的实准初级判据](../work/verification/Residual.txt)排除重复步与奇数顶层，给出与原题的双向等价。 |
 | [Top](Atlas28/Top.lean) | [局部平面转移与顶层公式](../work/verification/Top.txt)适用于每个正长度。 |

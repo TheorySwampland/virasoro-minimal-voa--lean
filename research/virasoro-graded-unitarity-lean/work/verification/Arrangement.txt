@@ -1,0 +1,14 @@
+def VOA.TwoSeries.JetPoincareArr.ArrangementInclusion : ℕ → Prop :=
+fun n =>
+  ∀ (k N : ℕ) (f : VOA.TwoSeries.JetPoincareVdm.XP k),
+    (∀ (σ : Equiv.Perm (Fin k)), (MvPolynomial.rename ⇑σ) f = f) →
+      f ∈ VOA.TwoSeries.JetPoincareVdm.Lid k N →
+        (∀ (S : Finset (Fin k)), S.card = n → VOA.TwoSeries.JetPoincareArr.VanishOn S f) →
+          f ∈ VOA.TwoSeries.JetPoincareArr.Wn k N n
+@Atlas28.Jet.all : ∀ {n : ℕ}, 1 ≤ n → VOA.TwoSeries.JetPoincareArr.ArrangementInclusion n
+'VOA.TwoSeries.GenIncl.exists_blocks_of_not_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.GenIncl.genInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.GenIncl.arrangementInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.GenIncl.symArrangementInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Jet.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Jet.all' depends on axioms: [propext, Classical.choice, Quot.sound]

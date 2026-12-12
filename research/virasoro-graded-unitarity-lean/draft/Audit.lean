@@ -4,7 +4,7 @@ import Solution
 #check @Atlas28.SimpleAffine.of_gap
 #check @Atlas28.CurrentData.all_weights
 #check @Atlas28.affine_input
-#check @Atlas28.from_affine
+#check @Atlas28.Link.from_rank
 #check @ResearchAtlas.Atlas0028VirasoroGradedUnitarity.graded_unitary
 
 #print axioms VOA.TwoSeries.JetPoincareTwo.twoSeries_gradedUnitary_of_affine_final
@@ -22,5 +22,9 @@ import Solution
 #print axioms Atlas28.affine_input
 #print axioms Atlas28.Virasoro.null_iff
 #print axioms Atlas28.Virasoro.of_graded_unitary
-#print axioms Atlas28.from_affine
+#print axioms Atlas28.SimpleAffine.compact_of_rank
+#print axioms Atlas28.Link.source_on
+#print axioms Atlas28.rank_input
+#print axioms Atlas28.transfer_input
+#print axioms Atlas28.Link.from_rank
 #print axioms ResearchAtlas.Atlas0028VirasoroGradedUnitarity.graded_unitary

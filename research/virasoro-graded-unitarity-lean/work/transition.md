@@ -127,3 +127,9 @@ $$
 [Rank](verification/Rank.txt) 对应[接口](../input/atlas/attempt/20261211-filtered-sign/interface.md)中“只用已知范围内的层”和“最低权简化”。令 $r=p+1$，$F_i$ 为修正滤过第 $i$ 步在所有整数权的上确界。先作 $F_r/(F_p\cap F_r)$，再把第 $d$ 权映入其中。分次独立保证齐次向量落入全权前步等价于落入同权前步。故新层代表元给出非零类，正流进入前步等价于在商上被正流消去。由商像的有限维性，奇异秩上界给出同度同电荷的标号，进而得主稿的严格间隙。此处不需要横截性。
 
 [ConjugationSource](verification/ConjugationSource.txt) 复用真空模泛性质、Chevalley 对合与共轭表示。对于真空模上的紧共轭 $C$ 和最大分次理想 $I$，$C^{-1}I$ 是不含真空的理想，故 $C^{-1}I\subseteq I$。由 $C^2=1$ 得 $C(I)\subseteq I$，从而 [Conjugation](verification/Conjugation.txt) 中的半线性商映射存在。它固定真空与共形向量，对三个流作 $(-F,-E,-H)$ 的变换。负流生成性给出加性映射的唯一性。边界等级时，`compact_of_rank` 的唯一表示论输入为上述奇异秩界。
+
+## 全参数连接与排列理想
+
+[Link](verification/Link.txt) 对应[上游对照表](../input/atlas/attempt/20261211-filtered-sign/upstream.md)。取 $m=t+1$，仿射分母为 $2m+1$，目标奇参数为 $2m+3$。沿用上游在 $m=1$ 对两个仿射等级表示的处理。流的交织给出算子相等，紧共轭的唯一性给出两种写法在整个商上的映射相等。由此搬移带符号对角值，权和步不变。两个外部接口 `Rank` 与 `Transfer` 各自按所有 $t$ 量化。
+
+[Arrangement](verification/Arrangement.txt) 在 $n\ge2$ 使用现成的全次数包含定理。若 $n=1$ 且变量数为正，任取一个单点集，沿该集塌缩变量是恒等映射，故消失条件即多项式为零。若无变量，截断幂生成的理想由空集生成，结论仍成立。这给出原上游对称窗口以外的全次数版本，可直接用于 `jetPoincare_of_arrangement`。

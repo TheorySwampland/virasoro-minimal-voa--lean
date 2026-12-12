@@ -1,0 +1,50 @@
+def Atlas28.Link.Rank : ℕ → Prop :=
+fun t =>
+  let L := VOA.TwoSeries.twoSeriesLevels (t + 1);
+  Atlas28.SimpleAffine.RankBound L.kA ⋯ (Atlas28.SimpleAffine.current L.kA ⋯) ⋯ (t + 1)
+def Atlas28.Link.Source : VOA.TwoSeries.CosetLevels → Prop :=
+fun L =>
+  VOA.GradedUnitary (Atlas28.SimpleAffine.form L.kA ⋯) (Atlas28.SimpleAffine.compact L.kA ⋯ ⋯)
+    (Atlas28.SimpleAffine.flag L.kA ⋯)
+def Atlas28.Link.Transfer : ℕ → Prop :=
+fun t =>
+  have L := VOA.TwoSeries.twoSeriesLevels (t + 1);
+  Atlas28.Link.Source L → VOA.VirGradedUnitarity.VirGradedUnitary L.c (Atlas28.Link.target L)
+Atlas28.Link.source_on : ∀ (L : VOA.TwoSeries.CosetLevels) (R : VOA.RealStructure (Atlas28.SimpleAffine.W L.kA ⋯))
+  (N : Fin 3 → ℤ → Module.End ℂ (Atlas28.SimpleAffine.Space L.kA ⋯)),
+  Atlas28.SimpleAffine.current L.kA ⋯ = N →
+    (∀ (a : Fin 3) (n : ℤ) (x : Atlas28.SimpleAffine.Space L.kA ⋯),
+        R.rho ((N a n) x) = -(N (Atlas28.Lowest.adjointColour a) n) (R.rho x)) →
+      Atlas28.Link.Source L → VOA.GradedUnitary (Atlas28.SimpleAffine.form L.kA ⋯) R (Atlas28.SimpleAffine.flag L.kA ⋯)
+Atlas28.Link.from_rank : (∀ (t : ℕ), Atlas28.Link.Rank t) →
+  (∀ (t : ℕ), Atlas28.Link.Transfer t) →
+    ∀ (q : ℕ),
+      5 ≤ q →
+        Odd q →
+          ∀ (h p : ℕ),
+            have B :=
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+                (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+            (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                  (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                      ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → B a b = 0) →
+                    ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+              ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                  ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                    (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                        (∀ u ∈ b.support,
+                            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                          B a b = 0) →
+                      0 < (-1) ^ p * (B a a).re
+'VOA.TwoSeries.twoSeries_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.twoSeriesLevels_kA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.twoSeriesLevels_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Link.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Link.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Link.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Link.rank_of_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Link.source_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Link.source_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Link.from_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

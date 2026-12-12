@@ -10,6 +10,6 @@ theorem graded_unitary (q : ℕ) (hq : 5 ≤ q) (hodd : Odd q) (h p : ℕ) :
     (∀ a : State, InStep h p a → ¬ NullAt q h a →
       (∀ b : State, (∀ u ∈ b.support, weight u = h ∧ u.length < p) → B a b = 0) →
       0 < (-1 : ℝ) ^ p * (B a a).re) := by
-  exact Atlas28.from_affine Atlas28.affine_input q hq hodd h p
+  exact Atlas28.Link.from_rank Atlas28.rank_input Atlas28.transfer_input q hq hodd h p
 
 end ResearchAtlas.Atlas0028VirasoroGradedUnitarity

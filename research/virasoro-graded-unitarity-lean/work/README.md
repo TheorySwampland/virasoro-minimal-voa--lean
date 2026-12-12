@@ -1,6 +1,6 @@
 # 源码恢复和核验
 
-命令从单元根目录执行。依 [ENTRY](../ENTRY.md) 的实时资源约束，当前除必要的单项短验收外，另获批先完成长度二入口净余 96 项，随后错峰验收仿射商入口 26 项。下述恢复操作只检查输入、哈希和导入路径，不执行 Lean 或联网。
+命令从单元根目录执行。依 [ENTRY](../ENTRY.md) 的实时资源约束，当前除必要的单项短验收外，已完成长度二入口净余 96 项和仿射商入口 26 项。另获批全称转移所需的至多 100 个上游模块，按需选择。下述恢复操作只检查输入、哈希和导入路径，不执行 Lean 或联网。
 
 ## 源码
 
@@ -19,6 +19,8 @@
 | `zero` | [Wakimoto](../output/Atlas28/Wakimoto.lean) | 29 个上游文件，净增 11 项。任意截断上界的零模公式 |
 | `current` | [Rank](../output/Atlas28/Rank.lean) 和 [AffineStep](../output/Atlas28/AffineStep.lean) | 80 个上游文件，与短入口共用 54 项，净增 26 项。给定紧实结构的流作用与奇异符号秩界时在实际仿射商上完成归纳 |
 | `conjugation` | [Conjugation](../output/Atlas28/Conjugation.lean) | 82 个上游文件。额外两件为真空模泛性质与流实现。实非临界等级上的紧共轭及其向商的下降 |
+| `link` | [Link](../output/Atlas28/Link.lean) | 143 个上游文件，实际参数、两个简单商、两个实结构、奇异秩和转移的完整合成 |
+| `arrangement` | [Arrangement](../output/Atlas28/Arrangement.lean) | 4 个上游文件，包含零变量和所有正指标的排列理想定理 |
 | `six` | [Six](../output/Atlas28/Six.lean) | 116 个上游文件，长度二及稳定步外另核验至权七，全部参数与步 |
 | `top` | [SixScalar](../output/Atlas28/SixScalar.lean) | 115 个上游文件，顶层归约和不除奇异子式的标量计算 |
 | `residual` | [Residual](../output/Atlas28/Residual.lean) | 115 个上游文件，全问题等价于实际商上的实准初级符号 |
@@ -43,12 +45,14 @@
 
 在 `solution --port` 后加 `--narrow`，由 [narrow.py](narrow.py) 对通过原件哈希校验的源文件作以下操作，保留全题原声明和本地转接文件的原文。各项都要经过实际 Lean 编译。只恢复源码时，不能据此认定移植完成。
 
+* [levels.py](levels.py) 移出九条边界算术声明，让两系列数值参数的证明无需导入奇异向量的构造。后者仍经同一文件取得这些声明。
+* [arrangement.py](arrangement.py) 按原命名空间复原排列理想的定义和一般证明。其余引用同一组定义。略去单独的指标二例子。新增的 [Jet.all](verification/Arrangement.txt) 在指标一同时处理正变量数和零变量数。
 * 保留短入口的分次型拆分和 `VirasoroSelfDual` 的两个引理，复用共同部分。长度二专用的两个文件不在全题调用路径中。
 * `AffineSl2BoundaryMainTheorems` 只取第一命名空间，保留上下界和全部特征标等式，直接导入它们使用的 `AffineSl2BoundaryVacuumCharacter`。略去后面的泊松等价。
 * `AffineSl2BoundaryMaximalIdeal` 中的 `exists_positiveCurrentSingular_of_currentStable` 原声明和商中的权一证明不变。改用已编译的 [current_bottom](verification/Bottom.txt) 选最低权，免除通过普通模与 Zhu 代数的构造。具体调用未验收。
 * `Classification/COne/Inputs` 保留 `vacuumSeries`、`eulerSeries`、`IVirasoro` 三个定义的全文及其必需的权与特征标定义，略去格点和模数据分类分支。`IVirasoro` 仍是命题的定义，未把其成立加入前提。
 
-`uv run --no-project python work/reuse.py` 逐项核对短入口与兼容版全题的源码及其传递导入。以 `--narrow` 切换到缩减候选，`--record` 写出[基线](verification/reuse.tsv)和[缩减版](verification/reuse-narrow.tsv)对应的表。兼容版 1,300 项、370,291 行，短入口中 93 项字节和依赖相同。缩减候选 1,095 项、308,991 行，短入口中 113 项字节和依赖相同，另需 982 项。此数是源文件级静态比较结果。实际对象还须逐个检查来源、工具链、选项、依赖和本机编译记录。计入 `current` 的额外 26 项与单独验收的 `VirasoroGram56` 后，再计入 `conjugation` 的两件上游文件，缩减候选的新增范围为 953 项。两种全题入口均暂缓编译。
+`uv run --no-project python work/reuse.py` 逐项核对短入口与兼容版全题的源码及其传递导入。以 `--narrow` 切换到缩减候选，`--record` 写出[基线](verification/reuse.tsv)和[缩减版](verification/reuse-narrow.tsv)对应的表。兼容版 1,300 项、370,291 行，短入口中 93 项字节和依赖相同。缩减候选拆分边界参数和多项式证明后共 1,097 项、308,915 行。包括独立入口所用的 148 个已验上游文件，静态新增范围为 949 项。此数是源文件级比较结果。实际对象还须逐个检查来源、工具链、选项、依赖和本机编译记录。未启动整树重放。
 
 ## 编译
 

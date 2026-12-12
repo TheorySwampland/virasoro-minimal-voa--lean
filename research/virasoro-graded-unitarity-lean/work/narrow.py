@@ -8,8 +8,12 @@ import json
 
 if __package__:
     from .partition import split
+    from .levels import split_levels
+    from .arrangement import split_arrangement
 else:
     from partition import split
+    from levels import split_levels
+    from arrangement import split_arrangement
 
 VOA=Path('VOA')
 EXAMPLES=VOA/'Examples'
@@ -100,6 +104,8 @@ def adapt(original,ported,out):
     files=ported.copy()
     files.update(split(original,ported))
     files.update(direct(ported))
+    files.update(split_levels(ported))
+    files.update(split_arrangement(ported))
     for path,change in [(SELF,selfdual),(ARITH,arithmetic),(MAIN,character),(MAXIMAL,currents),(INPUTS,vir_input)]:
         files[path]=change(ported[path].decode()).encode()
     for file in (out/'VOA').rglob('*.lean'):
@@ -110,6 +116,12 @@ def adapt(original,ported,out):
 NOTICE="""
 This snapshot uses the Atlas 28 reduced dependency graph. VirasoroSelfDual
 and the two homogeneous-form declarations use the short tree described above.
+The numeric declarations from AffineSl2BoundarySingularFamily are in
+AffineSl2BoundaryLevel and imported by both the family and TwoSeriesLevels.
+TwoSeriesArrangementGen contains the two arrangement definitions from
+TwoSeriesJetPoincareArr and TwoSeriesArrangementSym and omits the
+separate index-two example. TwoSeriesGenInclPolynomial contains the
+polynomial proof from TwoSeriesGenIncl under its original namespace.
 AffineSl2BoundaryMainTheorems retains the character namespace only. The
 AffineSl2BoundaryMaximalIdeal existence proof uses Atlas28.Bottom in place
 of the Zhu-module construction. The latter argument adapts the least-grade
