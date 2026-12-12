@@ -125,7 +125,7 @@ theorem dual_vacuum :
   have hv : Ω ∈ Module.End.eigenspace (L 0) 0 := by
     rw [Module.End.mem_eigenspace_iff, zero_smul]
     exact A.kill 0 (by omega)
-  have hn : Ω ∉ P := fun hh => A.nonzero (Submodule.disjoint_def.mp hd hv hh)
+  have hn : Ω ∉ P := fun hh => A.nonzero (Submodule.disjoint_def.mp hd Ω hv hh)
   obtain ⟨f, hf, hvac⟩ := LinearMap.exists_extend_of_notMem (0 : P →ₗ[ℂ] ℂ) hn 1
   refine ⟨f.comp (space L Ω).subtype, hvac, ?_⟩
   intro i hi

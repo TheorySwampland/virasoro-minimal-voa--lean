@@ -4,4 +4,6 @@ Selected modules from [LeanVOA](https://github.com/Fedor-Popov/Lean_VOA/tree/fae
 
 The Atlas 28 port uses Lean 4.37.0-rc1 and mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`. The original project used Lean 4.35.0-rc3 and mathlib `b63f6e8a68d220e3b3bc4f3792bb53650d375f24`. The original build files are in [the input snapshot](../../input/leanvoa/).
 
-The Virasoro bridge requires only the grading and quasi-primary theorems in `Examples/VirasoroSelfDual.lean`. The port omits the separate self-duality theorem and its import of `VOA.Modules.StronglyRational`. Both retained theorem proofs are unchanged.
+The Virasoro bridge requires only the grading and quasi-primary theorems in `Examples/VirasoroSelfDual.lean`. The port omits the separate self-duality theorem and its import of `VOA.Modules.StronglyRational`. Both retained theorem proofs are unchanged. This omission is used only in the short Virasoro tree. The full transfer restores the original self-duality file.
+
+For the small standalone connection to GradedUnitary, the two declarations gradedForm and gradedForm_apply have been moved from InvariantFormRadical to GradedForm. The declarations retain their full source text. GradedUnitarity imports this factored file and uses the [jcguu95 fork's](https://github.com/jcguu95/Lean_VOA/tree/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1) simplifier update for the orthogonality API. The transfer and two-step reconstructions use the original module organization. No conclusion from Li’s radical theorem is used as an extra assumption in the split module.

@@ -85,7 +85,7 @@ def main():
         raise ValueError('source changed during check')
     if rc:
         print('\n'.join(x for x in text.splitlines() if 'error' in x)[:2500],flush=True)
-    elif audit or '#print axioms ' in src.read_text():
+    elif audit or re.search(r'^#print axioms ',src.read_text(),re.M):
         check_audit(text,src)
     if not rc:
         with (scratch/'success.tsv').open('a') as f:

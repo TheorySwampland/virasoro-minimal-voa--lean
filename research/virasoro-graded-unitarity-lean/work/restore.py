@@ -133,12 +133,20 @@ def project(stage, directory=None, overrides=None, port=False):
     if port:
         if stage not in ('two','solution'): raise ValueError('port requires an upstream stage')
         lib,edits=port_snapshot(lib)
+    if stage=='connection':
+        if __package__: from .partition import split
+        else: from partition import split
+        factored=split(lib,port_snapshot(lib)[0])
+        for n,data in factored.items():
+            if (OUT/n).read_bytes()!=data: raise ValueError(f'changed core partition {n}')
+            lib[n]=data
     if stage == 'two':
         # Only here is the self-duality import pruned. Use the original for
         # all other upstream users, in particular the full transfer.
         path=Path('VOA/Examples/VirasoroSelfDual.lean')
         lib[path]=(OUT/path).read_bytes()
     roots={'checked':['Atlas28'], 'two':['Atlas28.ThroughTwo'],
+           'exhaustive':['Atlas28.Exhaustive'],'connection':['Atlas28.Connection'],
            'affine':['Atlas28.Affine','Atlas28.Height','Atlas28.SugawaraSum'],
            'solution':['Solution']}[stage]
     files={}
@@ -165,7 +173,7 @@ def project(stage, directory=None, overrides=None, port=False):
                      without_comment(x.decode())) for f,x in files.items() if f.parts[0]!='VOA'):
         raise ValueError('inspect local proof source')
     total=sum(f.parts[0]=='VOA' for f in files)
-    print(stage,'local',len(files)-total,'LeanVOA',total,'upstream digest checks',len(lib))
+    print(stage,'local',len(files)-total,'LeanVOA',total,'upstream digest checks',len(lib)-(stage=='connection'))
     if port: print('ported in this closure',len(edits.keys()&files.keys()))
     if directory is None: return files
     dest=(ROOT/'work/cache'/directory).resolve()
@@ -179,7 +187,7 @@ def project(stage, directory=None, overrides=None, port=False):
     (dest/'VOA').mkdir(exist_ok=True)
     for n in ('LICENSE','NOTICE.md'):
         shutil.copyfile(OUT/'VOA'/n,dest/'VOA'/n)
-    if port:
+    if port or stage=='connection':
         shutil.copyfile(SRC/'port/NOTICE.md',dest/'VOA/PORT.md')
         with (dest/'VOA/NOTICE.md').open('a') as notice:
             notice.write('\nCompatibility edits and provenance are listed in [PORT.md](PORT.md).\n')
@@ -216,7 +224,7 @@ def project(stage, directory=None, overrides=None, port=False):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['checked','affine','two','solution'])
+    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','two','solution'])
     parser.add_argument('--directory',help='new directory name under work/cache')
     parser.add_argument('--overrides',type=Path,help='optional existing package-overrides.json')
     parser.add_argument('--port',action='store_true',help='apply the checked source diff from the Lean 4.37 fork')

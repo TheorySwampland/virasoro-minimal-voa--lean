@@ -10,10 +10,14 @@
 | --- | --- | --- |
 | `checked` | [Atlas28](../output/Atlas28.lean) | 无 |
 | `affine` | [Affine](../output/Atlas28/Affine.lean)、[Height](../output/Atlas28/Height.lean)、[SugawaraSum](../output/Atlas28/SugawaraSum.lean) | 无。抽象归纳和辅助公式，不含实际 VOA |
+| `exhaustive` | [Exhaustive](../draft/Atlas28/Exhaustive.lean) | 14 个原版模块，Fock 真空表示 |
+| `connection` | [Connection](../draft/Atlas28/Connection.lean) | 11 个模块，包含单独拆出的分次型和完整的分级幺正性定义 |
 | `two` | [ThroughTwo](../draft/Atlas28/ThroughTwo.lean) | 单元内 114 个模块，沿用删节的 `VirasoroSelfDual` |
 | `solution` | [Solution](../draft/Solution.lean) | 单元内原版 1,300 个模块，包括原版 `VirasoroSelfDual`。排除只为长度二独立验收而加的两个模块 |
 
 对 `two` 和 `solution` 加 `--port`，即可同时核对 [4.37 分叉](../input/port/NOTICE.md) 的全部 Git blob 并应用该入口用到的兼容改动。其做法是逐文件核对原始行，逆序应用 [差分](../input/port/change.json)，复原 `VOA.Maintained` 导入路径以核对 Git blob，最后按原 LeanVOA 模块名输出，文件首部注明改动。仅 `VOA` 库沿用该分叉的 `allowNonModules` 和 2,000,000 心跳上限。编译选项不影响核验所允许的公理。本机单独排队时仍须逐模块安排。恢复 `solution` 不加 `--port` 可以获取原版基线。两者都不改动 `output/`。
+
+`connection` 单独采用 [分次型拆分](partition.py)。先从未改动源码提取 `gradedForm` 和 `gradedForm_apply` 两条声明，放入 [GradedForm](../output/VOA/Core/GradedForm.lean)，在 [GradedUnitarity](../output/VOA/Core/GradedUnitarity.lean) 改为只导入这两条所需的文件。后者包含原文件的全部声明和证明，采用分叉中已有的一处正交性化简更新。实际根定理所在文件从拆分的文件导入这两条声明。恢复脚本逐字比对这三个文件。完整转移和长度二恢复树保留上游原模块结构，无需这个拆分。
 
 原目录用 [lean-toolchain](../output/lean-toolchain)、[lakefile.toml](../output/lakefile.toml) 与 [lake-manifest.json](../output/lake-manifest.json) 固定构建。保留 `mathlib` 及其所有依赖，删除未被 #28 导入的 `constructive_qft_comparator` 依赖。脚本从未把 Lean 4.35 的 olean 注入 4.37。LeanVOA 原版及其许可证在 [input](../input/README.md) 内。工程无需访问私仓才能恢复源码。
 

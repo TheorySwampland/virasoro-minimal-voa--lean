@@ -52,4 +52,9 @@
 ## 04:43 UTC 接续
 
 * [Mobius](../output/Atlas28/Mobius.lean) 和 [Tests](../output/Atlas28/Tests.lean) 已由 4.37.0-rc1 按模块验收。[第一份记录](verification/Mobius.txt)为算子在各步上的双射，3.28 秒。[第二份记录](verification/Tests.txt)为每步测试等价和穷尽步的根判据，4.96 秒。八条传递公理查询均符合允许项。后者含一条 `Finsupp.support_single_ne_zero` 的旧名提示。两者的实际类型仍显式需要真空表示。
-* [Cyclic](../draft/Atlas28/Cyclic.lean) 和 [Exhaustive](../draft/Atlas28/Exhaustive.lean) 拟从小入口的线性 dilaton 模式给出该真空表示。没有用 Fock 模替换原题简单商。目标是从原始递归直接得到每步两套零测试的等价和穷尽步上的结论。14 个基础模块中，至本条已完成 7 个。现有数据见[运行记录](verification/build.tsv)。
+* [Cyclic](../output/Atlas28/Cyclic.lean) 和 [Exhaustive](../draft/Atlas28/Exhaustive.lean) 拟从小入口的线性 dilaton 模式给出该真空表示。没有用 Fock 模替换原题简单商。目标是从原始递归直接得到每步两套零测试的等价和穷尽步上的结论。14 个基础模块中，至本条已完成 7 个。现有数据见[运行记录](verification/build.tsv)。
+
+## 04:50 UTC 接续
+
+* [Cyclic.to_vacuum](verification/Cyclic.txt) 04:43:58 已通过，225 行，2.97 秒，含排队 36.06 秒。由任意非零 Virasoro 真空作用构造循环子空间与对偶真空，两者的求值配对足以计算给定递归。只采用该表示的矩阵元等式。未假设该表示简单或幺正。
+* 为在小范围内验收上游接口，[分次型拆分](partition.py)将 `gradedForm` 和 `gradedForm_apply` 原文移入单独文件，`GradedUnitarity` 除改用该导入外仅采用分叉的一处 API 更新。原版的 `InvariantFormRadical`、`GradedUnitarity` 已纳入补充归档，现为 1,191 个原文件和输出树内 111 个未改原文件。全部 1,302 个 SHA-256 和分叉 Git blob 已重核。独立 [Connection](../draft/Atlas28/Connection.lean) 的静态闭包从 49 个上游模块降至 11 个，包括此前验过的 6 个。

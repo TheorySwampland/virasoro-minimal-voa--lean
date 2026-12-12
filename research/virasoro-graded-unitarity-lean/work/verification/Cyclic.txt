@@ -1,0 +1,9 @@
+@Atlas28.Cyclic.to_vacuum : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {c : ℚ}
+  {L : ℤ → Module.End ℂ V} {Ω : V} (A : Atlas28.Cyclic c L Ω),
+  ∃ v,
+    Atlas28.VacuumData c (Atlas28.Cyclic.liftMode A.mode) v (Atlas28.Cyclic.evaluation ↥(Atlas28.Cyclic.space L Ω)) ∧
+      (Atlas28.Cyclic.liftMode A.mode (-1)) v = 0
+'Atlas28.Cyclic.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Cyclic.dual_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Cyclic.lift_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Cyclic.to_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]

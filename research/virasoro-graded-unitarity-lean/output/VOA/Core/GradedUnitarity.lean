@@ -1,3 +1,5 @@
+-- Adapted for Atlas 28 from jcguu95/Lean_VOA at 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1.
+-- Original module paths restored from VOA/Maintained/Foundations/Core/GradedUnitarity.lean. See VOA/NOTICE.md.
 /-
 Copyright (c) 2026 Leonardo Rastelli. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -5,7 +7,8 @@ Authors: Leonardo Rastelli
 -/
 import VOA.Core.GoodFiltration
 import VOA.Core.RealStructure
-import VOA.Core.InvariantFormRadical
+-- Atlas 28 imports the two homogeneous form declarations separately.
+import VOA.Core.GradedForm
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 
 /-!
@@ -483,7 +486,7 @@ theorem orthogonal_gradedSesq_eq (B : InvariantForm W) (R : RealStructure W) {n 
     (gradedSesq B R n).orthogonal S = (LiRadical.gradedForm B n).orthogonal S := by
   ext y
   simp only [SesqForm.mem_orthogonal, LinearMap.BilinForm.mem_orthogonal_iff,
-    LinearMap.BilinForm.isOrtho_def, gradedSesq_apply, LiRadical.gradedForm_apply]
+    gradedSesq_apply, LiRadical.gradedForm_apply]
   constructor
   · intro hy x hx
     obtain ⟨z, hz, hzeq⟩ := hS x hx

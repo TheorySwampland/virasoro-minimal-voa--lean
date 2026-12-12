@@ -2,6 +2,7 @@ module
 
 public import Atlas28.Affine
 public import Atlas28.Bridge
+public import Atlas28.Cyclic
 public import Atlas28.Height
 public import Atlas28.Lowest
 public import Atlas28.Mobius

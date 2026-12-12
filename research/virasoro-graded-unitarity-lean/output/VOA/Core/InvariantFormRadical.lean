@@ -3,6 +3,8 @@ Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fedor K. Popov
 -/
+-- Atlas 28 moved gradedForm and gradedForm_apply to the following import.
+import VOA.Core.GradedForm
 import VOA.Core.SingularVector
 import VOA.Core.RigidityBridge
 
@@ -357,15 +359,6 @@ theorem mem_maxGradedIdeal_iff_grading {B : InvariantForm W} (hB : B.IsFullyInva
       · exact InvariantForm.orthogonal_of_ne B hq hx hy
     · exact map_zero _
     · intro y y' hy hy'; rw [map_add, hy, hy', add_zero]
-
-variable (B : InvariantForm W) in
-/-- The **level-`n` Gram form**: `B` restricted to `𝒱ₙ × 𝒱ₙ`.  Its matrix in any basis of `𝒱ₙ`
-is the level-`n` Gram matrix whose determinant the Kac formula computes. -/
-def gradedForm (n : ℤ) : LinearMap.BilinForm ℂ (W.grading n) :=
-  B.form.compl₁₂ (W.grading n).subtype (W.grading n).subtype
-
-@[simp] theorem gradedForm_apply (B : InvariantForm W) (n : ℤ) (a b : W.grading n) :
-    gradedForm B n a b = B.form (a : 𝒱) (b : 𝒱) := rfl
 
 /-- **The degree-`n` part of `maxGradedIdeal` is the radical of the level-`n` Gram form.**
 Stated as an equality of submodules of `𝒱ₙ`. -/
