@@ -1,0 +1,21 @@
+Atlas28.Count.rank_card : ∀ (n p : ℕ) (d : ℤ) (c : ℂ),
+  Nat.card { i // ↑(Atlas28.Socle.socleDegree ↑i.snd) = d ∧ c = -(2 * ↑↑i.fst) } =
+    Nat.card { i // ↑(VOA.SocleEval.socleDegree ↑i.snd) = d ∧ c = -(2 * ↑↑i.fst) }
+Atlas28.Count.step_le : ∀ (n h p : ℕ),
+  Module.finrank ℂ ↥(Atlas28.Descent.step (2 * n + 3) h p) ≤
+    ∑ r ∈ Finset.range (p + 1), VOA.SocleEval.socleWordCount n (↑h) r
+Atlas28.Count.total_le : ∀ (n h : ℕ),
+  ↑(Module.finrank ℂ (Atlas28.Descent.Simple (2 * n + 3) h)) ≤ VOA.TwoSeriesCharacter.KacGram.rcq n h
+Atlas28.Count.refined_iff : ∀ (n : ℕ),
+  (∀ (h : ℕ), VOA.TwoSeriesCharacter.KacGram.rcq n h ≤ ↑(Module.finrank ℂ (Atlas28.Descent.Simple (2 * n + 3) h))) ↔
+    ∀ (h p : ℕ),
+      Module.finrank ℂ ↥(Atlas28.Descent.step (2 * n + 3) h p) =
+        ∑ r ∈ Finset.range (p + 1), VOA.SocleEval.socleWordCount n (↑h) r
+'VOA.TwoSeriesCharacter.AG.gordon_sum_eq_rcq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.SocleCount.socleWordGordon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.SocleCount.socleWordCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Count.rank_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Count.label_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Count.step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Count.total_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Count.refined_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

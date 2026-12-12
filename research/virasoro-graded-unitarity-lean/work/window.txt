@@ -16,3 +16,17 @@ VOA.Examples.TwoSeriesCharacterSpanning
 VOA.Examples.TwoSeriesCharacterReduction
 VOA.Examples.TwoSeriesCharacterEndpoint
 VOA.Examples.TwoSeriesCharacterAGCombinatorics
+VOA.Examples.RRLowerQBinomial
+VOA.Examples.RRLowerAndrews
+VOA.Examples.RRLowerLimit
+VOA.Examples.RRLowerPartition
+VOA.Examples.LeeYangTransferAssemblyCharacter
+VOA.Examples.LeeYangCharacterCount
+VOA.Examples.LeeYangCharacterReduction
+VOA.Examples.RRLowerReduction
+VOA.Examples.TwoSeriesCharacterAGSeries
+VOA.Examples.TwoSeriesCharacterAGEval
+VOA.Examples.TwoSeriesCharacterAGFormal
+VOA.Examples.TwoSeriesSocleCountMultisum
+VOA.Examples.TwoSeriesSocleCountWords
+VOA.Examples.TwoSeriesSocleCountIdentity

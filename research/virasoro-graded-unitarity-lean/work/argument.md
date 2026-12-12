@@ -129,3 +129,9 @@ The candidate now constructs the actual spectrum once. Only the rank component e
 Let $q=2n+3$, $n\ge1$. For a Gordon word $w$ of length $p$, the condition $w_i\ge w_{i+n}+2$ implies $w_i\ge2s$ whenever $i+ns<p$. Summing the lower bounds gives $2p(s+1)\le h+ns(s+1)$ for each $s\ge0$. [Gordon.energy](verification/Gordon.txt) proves this by induction on $s$ and the word. Taking $s=\lfloor p/n\rfloor$ and using $(p-ns)(n(s+1)-p)\ge0$ yields $p(p+n)\le nh$.
 
 The boundary singular-vector recursion gives all the jet relations. The Gordon spanning theorem then exhausts the simple weight space before length $p$ whenever one of the inequalities fails. Hence all plane tests of strictly smaller length already detect the full homogeneous radical. This proves both assertions there. A failure at $p+1$ suffices for nondegeneracy at $p$. This application requires neither a lower character estimate nor independence of the spanning family.
+
+## Counting in the quotient
+
+[Count](verification/Count.txt) checks the definitional equality of the label cardinalities in the local affine rank bound and in LeanVOA. Popov's length-refined identity expresses the number of Gordon words at weight $h$ and length $r$ as the sum of the gap-two counts over the socle labels of size $r$. Its sum over $0\le r\le h$ equals the finite alternating Rocha–Caridi coefficient.
+
+Transport along the actual realization identifies the dimensions of the homogeneous Atlas quotient and its steps with the corresponding VOA dimensions. Spanning gives an upper bound by the cumulative count at every step. The converse requires only the lower bound for the **total** dimension in each weight. The checked equivalence `Count.refined_iff` spells out exactly this input. It is separate from both the combinatorial identity and positivity.

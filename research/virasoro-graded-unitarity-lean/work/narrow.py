@@ -12,12 +12,14 @@ if __package__:
     from .arrangement import split_arrangement
     from .jet import split_jet,slice_only
     from .character import divide
+    from .count import narrow as narrow_count
 else:
     from partition import split
     from levels import split_levels
     from arrangement import split_arrangement
     from jet import split_jet,slice_only
     from character import divide
+    from count import narrow as narrow_count
 
 VOA=Path('VOA')
 EXAMPLES=VOA/'Examples'
@@ -113,6 +115,7 @@ def adapt(original,ported,out):
     files.update(split_jet(ported))
     files.update(slice_only(ported))
     files.update(divide(ported))
+    files.update(narrow_count(ported))
     for path,change in [(SELF,selfdual),(ARITH,arithmetic),(MAIN,character),(MAXIMAL,currents),(INPUTS,vir_input)]:
         files[path]=change(ported[path].decode()).encode()
     for file in (out/'VOA').rglob('*.lean'):
@@ -136,6 +139,9 @@ statement are omitted. The uniform slice argument uses the charge part
 of TwoSeriesArakawaBottom and the original maximal-ideal proof.
 VirasoroSingularRadical holds the six initial radical statements of
 VirasoroSingularGram. Determinant applications import the full file.
+TwoSeriesCharacterAGFormal and TwoSeriesSocleCountIdentity hold the pure
+coefficient and word-count arguments moved from the transfer. Their
+source declarations and proofs are unchanged.
 AffineSl2BoundaryMainTheorems retains the character namespace only. The
 AffineSl2BoundaryMaximalIdeal existence proof uses Atlas28.Bottom in place
 of the Zhu-module construction. The latter argument adapts the least-grade

@@ -143,3 +143,7 @@ $$
 ## 商中的统一长度界
 
 在 $q=2n+3$ 处，上游奇异向量递推给出全部射流关系，进而可用满足 $w_i\ge w_{i+n}+2$ 的有序字张成实际商。由 $i+ns<p$ 得 $w_i\ge2s$。[Gordon.energy](verification/Gordon.txt) 对 $s$ 与字递归，证明 $2p(s+1)\le h+ns(s+1)$。取 $s=\lfloor p/n\rfloor$，利用 $(p-ns)(n(s+1)-p)\ge0$ 得 $p(p+n)\le nh$。若任一必要不等式失效，严格前步已经张成整个同权商。[full_test](verification/Gordon.txt) 将此等式用于原题平面测试，对任意第一槽代表元都与同权全径向零测试等价。原题第二条在这个范围没有非零层向量。此处只使用张成上界。
+
+## 标号计数和商维数
+
+[Count](verification/Count.txt) 中 `rank_card` 用定义相等核对本端秩界与上游按同权同电荷取出的标号数。上游 `socleWordCount_eq` 给每个长度上的计数等式，`gordon_sum_eq_rcq` 将总和写成 Rocha–Caridi 交错和。由逐步同构搬到 Atlas 实际同权商的滤过，张成给出每步维数上界。`refined_iff` 将全部逐步等式等价地化为逐权总维数的反向不等式。此处不从计数直接推出正性，也没有把总维数下界作为已知结论。
