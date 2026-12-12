@@ -8,7 +8,7 @@ out = unit/'output'
 logs = unit/'work/cache/log'
 logs.mkdir(exist_ok=True,parents=True)
 lib = out/'.lake/build/lib/lean'
-lock = '/Users/Reiko/Project/Research/research-discussion/zoo/resource/proof.lock'
+lock = '/Users/Reiko/Project/Research/research-discussion/zoo/resource/ising.lock'
 pkgs=json.loads((out/'.lake/package-overrides.json').read_text())['packages']
 os.environ['LEAN_PATH']=os.pathsep.join([str(lib)]+[str(Path(x['dir'])/'.lake/build/lib/lean') for x in pkgs])
 metrics = logs.parent/'build.tsv'
@@ -23,7 +23,7 @@ def compile_one(name):
     options=['-DrelaxedAutoImplicit=false']
     if name.startswith('VOA.'): options+=['-DmaxSynthPendingDepth=3','-Dlinter.deprecated=false']
     else: options+=['-DautoImplicit=false']
-    cmd=['/usr/bin/lockf','-k',lock,'/usr/bin/env','LEAN_NUM_THREADS=1','/usr/bin/time','-l',
+    cmd=['/usr/bin/lockf','-k',lock,'/usr/bin/nice','-n','12','/usr/bin/env','LEAN_NUM_THREADS=1','/usr/bin/time','-l',
          'lean','-j1',*options,'-o',str(obj),str(src)]
     print('queued',name,flush=True)
     start=time.monotonic()
