@@ -1,11 +1,20 @@
-# Atlas 28 的独立 Lean 组件
+# Atlas 28 全参数 Lean 证明
 
-固定题面来自 [Research Atlas Comparator](../input/comparator/Challenge.lean)，工程只取其[原定义](ResearchAtlas/Atlas0028VirasoroGradedUnitarity/Definition.lean)。本目录的默认入口是 [Atlas28.lean](Atlas28.lean)。原题的全参数解答在[接续稿](../draft/README.md)中，未通过 Comparator。各组件的真实编译范围见[状态](../work/STATE.md)，含有条件性结果。
+默认入口 [Solution.lean](Solution.lean) 证明 `ResearchAtlas.Atlas0028VirasoroGradedUnitarity.graded_unitary`。对每个奇数 $q\ge 5$、所有自然数权 $h$ 和滤过步 $p$，原题的两个平面测试均成立。[同权商版本](../work/verification/Actual.txt) 也已单独证明。请见[完整定理及用语](../work/theorem.md)、[实际类型与公理](../work/verification/Final.txt)和[核验记录](../work/STATE.md)。
+
+[原定义](ResearchAtlas/Atlas0028VirasoroGradedUnitarity/Definition.lean) 与 72201c4 逐字一致。本目录没有含占位的题面模块。[Audit.lean](Audit.lean) 只导入解答，核查最终定理与关键中间引理。[Atlas28.lean](Atlas28.lean) 是早期抽象组件的单独入口，只依赖 mathlib 和题面定义。
+
+恢复最小交付工程请在单元根目录运行 `uv run --no-project python work/restore.py solution --port --narrow --directory reproduce`。该命令仅写入新的 `work/cache/reproduce`。独立环境中可在生成目录内运行 `lake build Solution`、`lake env lean -j1 Audit.lean` 和 `lake comparator --config comparator.json --json`。本机遵守[队列约定](../ENTRY.md)，复用缓存和双导出验证的步骤见[恢复说明](../work/README.md)。
+
+[Comparator](../work/verification/comparator.json) 对原题给出 **`accepted`**。声明比较、公理检查及默认 Lean 内核验证均成功。使用缓存增量编译和[两份独立导出](../work/verification/judge.json)，本机未启用沙箱或进行完整清洁重建。
 
 ## 核查入口
 
 | 模块 | 结论与检验 |
 | --- | --- |
+| [Actual](Atlas28/Actual.lean) | [无条件仿射分级幺正性、Virasoro 分级幺正性与商上两项结论](../work/verification/Actual.txt)。原代表元版本见 [Solution](Solution.lean)。 |
+| [Spectrum](Atlas28/Spectrum.lean) | [实际奇异谱](../work/verification/Spectrum.txt)，切片检测、严格性、模型谱以及向实际简单商的回拉。 |
+| [Membership](Atlas28/Membership.lean) | [模型中的秩界与横截性](../work/verification/Membership.txt)。所有正次数统一使用全参数射流引理。 |
 | [Transport](Atlas28/Transport.lean) | [由完整奇异谱得到原题](../work/verification/Transport.txt)。同一谱的秩界给出仿射正性，横截性与秩界共同给出陪集转移。 |
 | [Coset](Atlas28/Coset.lean) | [陪集转移两端的定义相等](../work/verification/Coset.txt)，包括紧实结构、两套滤过和辅助因子的无条件分级幺正性。 |
 | [Factor](Atlas28/Factor.lean) | [陪集的第一因子](../work/verification/Factor.txt)。全部整数流模与原仿射商的流模按定义相等，实结构相容。 |
@@ -25,7 +34,7 @@
 | [ThroughTwo](Atlas28/ThroughTwo.lean) | [两条原结论及商上版本](../work/verification/ThroughTwo.txt)已在全部奇数 $q\ge5$、所有权的 $p\le2$ 或 $\lfloor h/2\rfloor<p$ 上通过，特别包括 $h\le5$ 的所有步。使用 115 个上游文件。 |
 | [Comparison](Atlas28/Comparison.lean) | [双向比较](../work/verification/Comparison.txt)证明 LeanVOA 的全参数 `VirGradedUnitary` 恰等价于所有权和滤过步的两项原题结论。 |
 | [Quasi](Atlas28/Quasi.lean) | [准初级判据](../work/verification/Quasi.txt)证明对每个长度上界只需定号被 $L_1$ 消去的径向层向量。 |
-| [Virasoro](Atlas28/Virasoro.lean) | [实际商到原题](../work/verification/Virasoro.txt)在所有权和步上成立。整题转移仍需上游 `VirGradedUnitary` 前提。 |
+| [Virasoro](Atlas28/Virasoro.lean) | [实际商到原题](../work/verification/Virasoro.txt)在所有权和步上成立。这里用到的 `VirGradedUnitary` 已由 [virasoro_input](../work/verification/Actual.txt) 给出。 |
 | [OneMoment](Atlas28/OneMoment.lean) | [原题两项测试](../work/verification/OneMoment.txt)已覆盖全部 $q\ge5$ 的 $p\le1$ 和 $h\le3$ 两个范围的并集。 |
 | [Exhaustive](Atlas28/Exhaustive.lean) | [任意参数的零测试等价](../work/verification/Exhaustive.txt)。$p\ge\lfloor h/2\rfloor$ 时给出原题第一条，$p>\lfloor h/2\rfloor$ 时给出两条。该独立入口另用 LeanVOA 的 14 个原文件。 |
 | [Descent](Atlas28/Descent.lean) | [商与实结构](../work/verification/Descent.txt)证明原题的两个代表元测试与相应商上命题等价，平面型在整个同权商上非退化。 |

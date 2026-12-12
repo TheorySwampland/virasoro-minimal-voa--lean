@@ -1,6 +1,6 @@
 name = "atlas28"
 version = "0.1.0"
-defaultTargets = ["Atlas28"]
+defaultTargets = ["Solution"]
 
 [[require]]
 name = "mathlib"
@@ -19,5 +19,12 @@ leanOptions.relaxedAutoImplicit = false
 
 [[lean_lib]]
 name = "VOA"
+allowNonModules = true
+weakLeanArgs = ["-DmaxHeartbeats=2000000"]
 leanOptions.relaxedAutoImplicit = false
 leanOptions.maxSynthPendingDepth = 3
+
+[[lean_lib]]
+name = "Solution"
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false

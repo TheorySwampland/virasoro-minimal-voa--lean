@@ -71,8 +71,26 @@ def main():
     match = re.search("'"+re.escape(theorem)+r"' depends on axioms:\s*\[([^\]]*)\]",final)
     if not match:
         raise ValueError('no recorded axiom report')
-    print('recorded transitive axioms', match[1].split(', '))
-    print('recorded comparator judgement', json_file('comparator.json')['judgement'])
+    axioms = [a.strip() for a in match[1].split(',')]
+    print('recorded transitive axioms', axioms)
+    expected = {'propext','Quot.sound','Classical.choice'}
+    cfg = report['comparator_config']
+    if set(axioms) != expected or set(cfg['permitted_axioms']) != expected:
+        raise ValueError('different axiom set')
+    if cfg['theorem_names'] != [theorem] or cfg['definition_names']:
+        raise ValueError('different challenge targets')
+    raw = json_file('comparator.json')
+    body = raw['report']
+    if body['config'] != cfg:
+        raise ValueError('configuration mismatch')
+    checks = {key: body[key]['judgement'] for key in ('compare_statements','check_axioms')}
+    checks.update({key: v['judgement'] for key, v in body['kernel_reports'].items()})
+    if raw['judgement'] == 'accepted':
+        if any(row['exit'] != 0 for row in last.values()):
+            raise ValueError('failed recorded stage')
+        if 'Lean default' not in checks or set(checks.values()) != {'success'}:
+            raise ValueError('inconsistent comparator report')
+    print('recorded comparator judgement', raw['judgement'], 'sandboxed', raw['sandboxed'], checks)
 
 if __name__ == '__main__':
     main()

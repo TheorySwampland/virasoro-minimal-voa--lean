@@ -11,9 +11,9 @@
 | 接口稿，式 (7) | [planeEntry_eq](../output/Atlas28/Moment.lean)、[PlaneData.op_form](../output/Atlas28/Plane.lean) | $D=L_{-1}$，$E=L_1$，$T_h=\sum_{s=0}^h D^sE^s/(s!)^2$，用 $\beta(T_hx,\rho y)$ 计算原平面型。 |
 | 接口稿，两个全局模保步 | [VacuumData.shift_word_mem](../output/Atlas28/Shift.lean)、[wordSpan_finite、rho_mem_wordSpan](../output/Atlas28/WordFinite.lean) | $L_1$ 遇首个 $L_{-2}$ 时用同一归纳处理 $L_{-1}$。每个滤过步由有界字母表上有界长度的字张成。 |
 | 接口稿，式 (7) 后的逐层定号 | [PlaneData.op_surjective、layer_pos、step_nondegenerate](../output/Atlas28/Plane.lean) | 以长度作归纳。前步上 $T_h$ 满射，把平面测试还原为径向测试。每个 $E^j$ 保持径向层，乘符号后各项非负，第零项严格正，遂得新步单射且满射。无需假设前步或当步平面非退化。 |
-| 原题两条量词 | [RealVacuum.of_radial、null_iff_of_radial](../output/Atlas28/Bridge.lean) | 要求真实表示公理及所有权上到当前步的径向层符号。显式给出 $\mathrm{NullAt}\iff\pi a=0$。任意奇参数的仿射输入仍待接。 |
+| 原题两条量词 | [RealVacuum.of_radial、null_iff_of_radial](../output/Atlas28/Bridge.lean) | 要求真实表示公理及所有权上到当前步的径向层符号。显式给出 $\mathrm{NullAt}\iff\pi a=0$。[Actual](verification/Actual.txt) 提供全参数输入。 |
 | 实际简单 Virasoro 商 | [Virasoro.span_eq、null_iff、of_graded_unitary](../output/Atlas28/Virasoro.lean)与[独立的 through_two](../output/Atlas28/ThroughTwo.lean) | 直接以 LeanVOA 的 $\mathrm{VirUniv}\,/\,\mathrm{maxIdealVir}$、$\mathrm{Bsimp}$、$\mathrm{virGradedFlag}$ 和实结构实例化。将上游长度受控插入移植到任意目标 VOA，见 [Boundary.span_eq_image](../output/Atlas28/Boundary.lean)。另用 Li 的根定理识别原商。 |
-| 参数与转移 | [from_affine](../draft/Atlas28/Transfer.lean) | 对 $t\ge0$ 取上游的最终转移。$Q=5$ 时仿射指标为 1。 |
+| 参数与转移 | [Link.from_rank](../output/Atlas28/Link.lean) 与 [Transport](../output/Atlas28/Transport.lean) | 对 $t\ge0$ 用同一谱分别证明仿射正性和转移。$Q=5$ 时仿射指标为 1。 |
 
 ## 已验的长度二边界
 
@@ -27,7 +27,7 @@ E^rD^ry=a y,\qquad a=r!\left(2(h-r)\right)_r>0.
 $$
 置 $z=D^r(y/a)$。由两个伴随方向，$x-z$ 与 $z$ 在含共轭的型中两个方向都正交，且 $E^r(x-z)=0$。$z$ 的对角值为 $y$ 的对角值除以 $a$，余项按深度归纳。零权直接是准初级。反向在 $Ex=0$ 时平面算子固定 $x$，用原商的核等式排除零向量。
 
-[完整等价](verification/Comparison.txt)进一步从径向层符号推出每步的双线性限制非退化。若非零根向量存在，以其共轭在当前步测试，便与层符号冲突。径向型在原商上为 Hermitian 型，故实部定号可恢复正实数见证。负整数权由正能量消去。由此得到任意指定实结构下的 `Virasoro.unitarity_iff`。这没有给出未验范围中的符号。
+[完整等价](verification/Comparison.txt)进一步从径向层符号推出每步的双线性限制非退化。若非零根向量存在，以其共轭在当前步测试，便与层符号冲突。径向型在原商上为 Hermitian 型，故实部定号可恢复正实数见证。负整数权由正能量消去。由此得到任意指定实结构下的 `Virasoro.unitarity_iff`。实际径向符号由 [virasoro_input](verification/Actual.txt) 给出。
 
 ## 直接核对真空和单字
 
@@ -49,7 +49,7 @@ $$
 | 原稿位置 | Lean 入口 | 内容 |
 | --- | --- | --- |
 | (1)–(2) | [Socle.inversions_le、degree_le、gap_of_label_count](../output/Atlas28/Height.lean) | 逆序对 $(i,j)$ 送至阈值 $x_i$ 及同一对上的单射。逐阈值消去 $c_t^2$，得 $h\le j+(m-1)j(j+1)$，包括 $m=1$。 |
-| 实际奇异空间 | [actual_spectrum、gap_on_representative](../draft/Atlas28/Spectrum.lean) | 用切片检测、角色界和排列理想输入得到严格模型。由 [gap_on_class](../output/Atlas28/Symbol.lean) 对最低权、任意复电荷调用 $\mathrm{rank\_le}$，由非零符号抽出标号和自旋，不用仿射幺正性。 |
+| 实际奇异空间 | [actual_spectrum、gap_on_representative](../output/Atlas28/Spectrum.lean) | 用切片检测、特征标界和排列理想输入得到严格模型。由 [gap_on_class](../output/Atlas28/Symbol.lean) 对最低权、任意复电荷调用 $\mathrm{rank\_le}$，由非零符号抽出标号和自旋，不用仿射幺正性。 |
 | (3) | [SugawaraSum](../output/Atlas28/SugawaraSum.lean) | 以两个半区间处理负模与正模，保留零模的 $1/2$，权 $t\le h$ 使用同一个上界 $h$。 |
 | 限制根与归纳 | [CurrentData.separated、by_weight](../output/Atlas28/Affine.lean) | 限制根的正流像位于同层低权，平方和为零。从简单商正流公共核为零推出当权限制分离，之后才取投影。 |
 | (4)–(5) | [Square.contraction、square_identity、neg_energy_nonneg](../output/Atlas28/Square.lean) | 指标取全矩形，混合交换仅用于先降权的向量。换元和对偶颜色的转置关系消去两个额外和。 |
@@ -60,19 +60,19 @@ $$
 
 ## 仿射归纳的字段与来源
 
-[实际 Lean 打印结果](verification/Affine.txt)中的 `CurrentData` 只对原空间给条件，参数依次是边界指标 $m$、步空间 $R$、第一槽反线性的型 $G$、整数流 $M$、中心项 $z$。在 [Connection](../output/Atlas28/Connection.lean) 中，`current_of_compact` 负责流代数、伴随、分次和真空，`of_current` 负责到上游分级幺正性的提升，`of_graded_unitary` 负责从 Virasoro 端返回原测试。见[实际类型](verification/Connection.txt)。以下对应 [Direct.data](../draft/Atlas28/Direct.lean) 的待验实例化。实际分层结论在 `all_weights` 中由这些字段推出。
+[实际 Lean 打印结果](verification/Affine.txt)中的 `CurrentData` 只对原空间给条件，参数依次是边界指标 $m$、步空间 $R$、第一槽反线性的型 $G$、整数流 $M$、中心项 $z$。在 [Connection](../output/Atlas28/Connection.lean) 中，`current_of_compact` 负责流代数、伴随、分次和真空，`of_current` 负责到上游分级幺正性的提升，`of_graded_unitary` 负责从 Virasoro 端返回原测试。见[实际类型](verification/Connection.txt)。以下对应 [SimpleAffine.of_gap](../output/Atlas28/AffineStep.lean) 中已核验的实例化。实际分层结论在 `all_weights` 中由这些字段推出。
 
 | 字段 | 模型来源及使用处 |
 | --- | --- |
-| `herm`、`orth` | `affineCompactLayerData` 的共轭、对称、对合和保步性质，配合不变型的异权正交。 |
+| `herm`、`orth` | [CurrentVacuum](../output/Atlas28/Compact.lean) 的共轭、对称、对合和 [stable](../output/Atlas28/AffineStep.lean) 的保步性质，配合不变型的异权正交。 |
 | `finite`、`mono`、`neg`、`zero_step` | `piece_finiteDimensional'`、`GradedFlag.mono`、VOA 正权条件与 `GradedFlag.bot`。 |
 | `vacuum_eq`、`vacuum_pos` | 权零真空线，规范化及 `isPosOn_layer_zero_vacuum`。这是唯一显式的正性输入。 |
-| `law`、`central`、`adj` | `aAction.current_comm`，$z_{ab}(n)=n k_{\rm act}\kappa_{ab}$。`aMode_rho` 和 `aMode_adj` 各有一个负号，相消后得到对偶颜色。 |
-| `preserve`、`raise` | `aMode_flag` 对于 $n\ge0$ 的步增量为零，对于 $n<0$ 为一。 |
-| `joint` | [正流核](../draft/Atlas28/Joint.lean)。取齐次提升，用 `grading_le_span_creation` 逐项配对，再用 Li 的逐权根定理。 |
-| `sugawara` | [实际零模公式](../draft/Atlas28/Sugawara.lean)。要求任意 $t\le h$ 的截断，覆盖先降权再代入原上界的情形。 |
-| `socle` | [奇异空间](../draft/Atlas28/Spectrum.lean)。只在非零的新层符号被所有正流杀掉、又是最低电荷向量时，调用无幺正性前提的秩界。 |
-| `horizontal_image` | [修正字](../draft/Atlas28/Horizontal.lean)在普遍模上的长度和权，再沿 `aMode_mkQ` 下降。已有 `HorizontalData.on_quotient` 给出负流像的包含，强于所需的模前步包含。 |
+| `law`、`central`、`adj` | [SimpleAffine.law](../output/Atlas28/AffineStep.lean)，$z_{ab}(n)=n k_{\rm act}\kappa_{ab}$。`compact_current` 和 `adjoint` 各有一个负号，相消后得到对偶颜色。 |
+| `preserve`、`raise` | [SimpleAffine.shift](../output/Atlas28/SimpleAffine.lean) 对于 $n\ge0$ 的步增量为零，对于 $n<0$ 为一。 |
+| `joint` | [SimpleAffine.joint](../output/Atlas28/SimpleAffine.lean)。取齐次提升，用 `grading_le_span_creation` 逐项配对，再用 Li 的逐权根定理。 |
+| `sugawara` | [SimpleAffine.sugawara](../output/Atlas28/SimpleAffine.lean)。要求任意 $t\le h$ 的截断，覆盖先降权再代入原上界的情形。 |
+| `socle` | [奇异空间](../output/Atlas28/Spectrum.lean)。只在非零的新层符号被所有正流杀掉、又是最低电荷向量时，调用无幺正性前提的秩界。 |
+| `horizontal_image` | [修正字](../output/Atlas28/Corrected.lean)在普遍模上的长度和权经流作用交织等式下降。[SimpleAffine.horizontal](../output/Atlas28/SimpleAffine.lean) 把整个零模像送入负流像的和，强于模前步后的要求。 |
 
 ## 不依赖符号的平面测试
 
@@ -88,7 +88,7 @@ $$
 
 [Descent](../output/Atlas28/Descent.lean) 从同权代表空间 `Weight h` 出发，以所有同权径向测试为零为核 `kernel q h`，取模商 `Simple q h`。这里的核不依赖长度。转置不改变真空递归，故两种实字矩阵对称。先由第二槽系数取共轭得到 Hermitian 对称性，再用 `NullAt` 推出两个槽的换代表不变性。任一提升的取值向商下降，`Descends.form_mk` 表明所选提升不影响结果。`rho` 逐系数共轭，保步、固定各实字且为反线性对合。两个下降型在实结构下变成自身的共轭。
 
-`plane_nondegenerate` 证明整个同权商的非退化，`zero_tests` 给出每步上两种测试的等价。`quotient_iff` 将完整代表元命题与该商上相应的两项断言双向对应，滤过步和严格前步均取真实的商像。特别在 $p=0$ 时严格前步只有零向量。这些结果尚未给出一般步的符号。
+`plane_nondegenerate` 证明整个同权商的非退化，`zero_tests` 给出每步上两种测试的等价。`quotient_iff` 将完整代表元命题与该商上相应的两项断言双向对应，滤过步和严格前步均取真实的商像。特别在 $p=0$ 时严格前步只有零向量。[on_quotient](verification/Actual.txt) 将全参数结论运到这个商上。
 
 ## 两个商之间的同构
 
@@ -106,7 +106,7 @@ $$
 
 * [simple_joint](verification/Separation.txt) 用 Li 的逐权根判据和简单性，直接在目标商上搬移流。[Creation](../output/Atlas28/Creation.lean) 只需齐次字的张成性。
 * [CurrentVacuum](verification/Compact.txt) 将型的对称性、共轭相容性和共轭平方归约到负流生成、伴随、真空及共轭在流上的作用。共轭换色和取负各用两次。
-* [实际调用](../draft/Atlas28/Actual.lean) 只从两系列端取等级、紧实结构对各流的作用以及最低权奇异符号的不等式，再将结论送入转移。具体调用及全题均需实际验收。核验范围以[状态](STATE.md)为准。
+* [实际调用](../output/Atlas28/Actual.lean) 只从两系列端取等级、紧实结构对各流的作用以及最低权奇异符号的不等式，再将结论送入转移。[完整调用及传递公理](verification/Final.txt) 已逐项核对。核验范围以[状态](STATE.md)为准。
 
 ## 奇数顶层与实结构
 
@@ -138,7 +138,7 @@ $$
 
 [已验的射流结论](verification/Poincare.txt)中，$J_n$ 由 $(\sum_{i\ge0}T_i z^i)^n$ 的全部系数生成。固定次数 $k$ 和权 $E$，每个 $T_i$ 的权为 $i+1$。若所有 $i\ge N$ 的偏导属于 $J_n$，则 $F$ 在商环中等于同次数同权且全部下标小于 $N$ 的单项式的线性组合。这里 $n\ge1$，而 $N,k,E$ 可以为零。直接调用 Popov 的极化引理，配合 [Jet.all](verification/Arrangement.txt)，无需拆分次数范围。
 
-[谱构造稿](../draft/Atlas28/Spectrum.lean) 将此结果限制至模型所需的范围，尚需严格模型、特征标和切片检测。[仿射入口](../draft/Atlas28/Actual.lean) 在 `rank_input` 中只使用奇异秩不等式，`transfer_input` 则把同一份完整谱和实结构已校准的仿射结论交给 `twoSeries_gradedUnitary_of_socleSpectrum`。这个转移仍需要谱中的横截性。
+[谱构造](../output/Atlas28/Spectrum.lean) 将这一结论与严格模型、特征标和切片检测结合。[仿射入口](../output/Atlas28/Actual.lean) 在 `rank_input` 中只使用奇异秩不等式，`transfer_input` 则把同一份完整谱和实结构已校准的仿射结论交给 `twoSeries_gradedUnitary_of_socleSpectrum`。这个转移仍需要谱中的横截性。
 
 ## 商中的统一长度界
 
@@ -167,3 +167,16 @@ $$
 [Transport](verification/Transport.txt) 在 $m=t+1$ 时逐一定义核对了实际分次商中的权空间、流作用与最低权奇异子空间。第一处只取谱在 $r=p+1$ 的秩上界，允许全部整数权与复电荷。从非零奇异类得到可用的标号，电荷的量子化随之推出。真空步由独立的归纳起点覆盖。
 
 第二处包含 $r=0$。在权 $d$、电荷 $-2N$，横截性将奇异子空间与 Cartan 理想的像、其他权空间及 $h_0+2N$ 的像之和分开。结合秩上界得到能分离向量的对偶族及不变量计数。Koszul 嵌入将双次数 $(2r,0)$ 上首项上同调的秩控制在 $\operatorname{gr}_r L_k\otimes L_1$ 的对角流不变量的秩之下。这里使用基数值的秩，避免无限维的 `finrank` 取零问题。Gordon 计数与 Virasoro 特征标给出 Hodge 论证所需的维数比较，再用已核过的实结构回到原字配对。
+
+## 奇异谱的无条件构造
+
+[谱构造](verification/Spectrum.txt)取 $m=t+1$。Drinfeld–Sokolov 切片用指标 $m$ 的仿射商和指标 $t$ 的 Virasoro 商，最后的陪集转移则用指标 $m$ 的 Virasoro 商。故 $q=5$ 时切片目标指标为零。`twoSeries_sliceArakawa` 将最大仿射理想中每个向量的各个切片分量送入最大 Virasoro 理想。合成 Virasoro 符号后得到消去该理想的求值泛函，从而证明首项符号能下降到简单商。
+
+固定共形权 $H$，记简单仿射权空间为 $L_H$，模型中第 $r$ 步的齐次像为 $S_{r,H}$，仿射乘积为 $P_m$。[严格性证明](../output/VOA/Examples/TwoSeriesStrictEndpoint.lean)用到
+$$
+ \dim L_H\le [z^H]P_m\le \sum_{r=0}^H\dim S_{r,H}
+ \le \sum_{r=0}^H\dim (\operatorname{gr}_r L)_H\le\dim L_H .
+$$
+依次用 Li 滤过和弧空间上界、模型特征标下界、逐次逐权满射与滤过维数。等号迫使每一项的满射都是单射，其余步为零，再用分次独立得到整个符号映射的单射性。这个方向只引用仿射特征标上界，见 [squeeze.py](squeeze.py)。
+
+[Membership](verification/Membership.txt) 在 $N<r$ 时写 $r=N+k$。好提升的尾部偏导都落在 $J_m$，故对所有 $k\ge1$ 可以统一取权 $d-r$ 应用射流引理，负权的空间直接为零。将所得包含与受限下标单项式的维数估计合成，得到模型所需的秩上界。$N\ge r$ 的情况由上游零次数和空空间的证明补齐。模型定理由此得到秩界及横截性。严格映射保权、交织流作用且将 Cartan 理想的像送入相应的像，故两项均可回拉到真实简单商。构造过程中不调用仿射分级幺正性。

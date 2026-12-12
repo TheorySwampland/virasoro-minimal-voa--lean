@@ -1,6 +1,13 @@
 # 源码恢复和核验
 
-命令从单元根目录执行。依 [ENTRY](../ENTRY.md) 的实时资源约束，当前除必要的单项短验收外，已完成长度二入口净余 96 项和仿射商入口 26 项。全称转移第一段使用 101 个上游模块。后续依次补全实际仿射商和陪集转移用到的依赖。下述恢复操作只检查输入、哈希和导入路径，不执行 Lean 或联网。
+实际证明的默认入口为 [Solution](../output/Solution.lean)。本机逐模块核验，编译时保留原题锁定的 Lean 与 mathlib，不整树重放。命令从单元根目录执行。可独立运行以下源码恢复与记录核对，两条命令均不调用 Lean。
+
+```sh
+uv run --no-project python work/restore.py solution --port --narrow --directory reproduce
+uv run --no-project python work/evidence.py
+```
+
+前者生成可移交的 `work/cache/reproduce` 目录。后者用交付文件复核原始摘要、依赖、完整声明与核验记录。只运行恢复脚本时不需要本机的临时缓存。
 
 ## 源码
 
@@ -37,7 +44,8 @@
 | `virasoro` | [Virasoro](../output/Atlas28/Virasoro.lean) | 99 个上游模块，不需要长度二符号结论。实际原商、实结构、严格前步、平面型与全参数条件转移 |
 | `through` | [ThroughTwo](../output/Atlas28/ThroughTwo.lean) | 与本机当前小段验收一致。115 个模块，含分次型拆分、七份兼容改动与自对偶删节 |
 | `two` | [ThroughTwo](../output/Atlas28/ThroughTwo.lean) | 单元内 114 个模块，沿用删节的 `VirasoroSelfDual` |
-| `solution` | [Solution](../draft/Solution.lean) | 单元内原版 1,300 个模块，包括原版 `VirasoroSelfDual`。排除只为长度二独立验收而加的两个模块 |
+| `solution --port --narrow` | [实际解答](../output/Solution.lean) | 本端锁版编译的工程。866 件上游与 46 件其他源码，含原定义、解答和三件逐字抽取的声明。 |
+| `solution` | [Solution](../output/Solution.lean) | 单元内原版 1,300 个模块，包括原版 `VirasoroSelfDual`。排除只为长度二独立验收而加的两个模块 |
 
 对 `two` 和 `solution` 加 `--port`，即可同时核对 [4.37 分叉](../input/port/NOTICE.md) 的全部 Git blob 并应用该入口用到的兼容改动。其做法是逐文件核对原始行，逆序应用 [差分](../input/port/change.json)，复原 `VOA.Maintained` 导入路径以核对 Git blob，最后按原 LeanVOA 模块名输出，文件首部注明改动。仅 `VOA` 库沿用该分叉的 `allowNonModules` 和 2,000,000 心跳上限。编译选项不影响核验所允许的公理。本机单独排队时仍须逐模块安排。恢复 `solution` 不加 `--port` 可以获取原版基线。两者都不改动 `output/`。
 
@@ -49,7 +57,7 @@
 
 `through` 和 `solution --port --narrow` 用 [arithmetic](narrow.py) 精简有理数计算所需的 mathlib 导入，补充的下游导入见 [direct.json](direct.json)。[current_word.py](current_word.py) 和 [primary.py](primary.py) 逐字恢复两个单独命名空间中的上游声明，供 `current` 和 `solution` 使用。两组共 20 条原声明，源码行数单列，均不计入本机新增证明。另由 [conjugation.py](conjugation.py) 提取紧共轭所需的 530 行，原版和兼容分叉均逐字核对，单列统计。
 
-## 全题的缩减候选
+## 全题的实际依赖
 
 在 `solution --port` 后加 `--narrow`，由 [narrow.py](narrow.py) 对通过原件哈希校验的源文件作以下操作，保留全题原声明和本地转接文件的原文。各项都要经过实际 Lean 编译。只恢复源码时，不能据此认定移植完成。
 
@@ -59,18 +67,18 @@
 * [character.py](character.py) 将奇异向量属于极大理想的证明与行列式估计分开。Benoit–Saint-Aubin 递推直接导入分拆基，Gordon 张成直接导入 GetD，证明正文保留。
 * [matrix.py](matrix.py) 令仿射配对调用双数上的一般真空配对和已抽取的行列式引理。[squeeze.py](squeeze.py) 在严格性证明中只调用仿射特征标上界。[compat.py](compat.py) 记录补充的直接导入和局部适配。
 * [filtration.py](filtration.py) 抽取一般模的交换和迭代公式与权投影引理，保留滤过、张量和子代数部分。[boundary.py](boundary.py) 限于通用边界奇异向量接口。[tensor.py](tensor.py) 从 Drinfeld–Sokolov 例子取出所需的张量分次、嵌入和宇称引理，省去 triplet 顶点代数的格实现。
-* [verma.py](verma.py) 与 [kac.py](kac.py) 提取 Verma 模和一般行列式论证。[lower.py](lower.py) 复用通用的 Feigin–Fuchs 论证并将消失阶与连续性单独处理。[socle.py](socle.py) 在转移候选中去掉专门重复计算 $q=5$ 的分支，保留作用于全部指标的交换关系。
+* [verma.py](verma.py) 与 [kac.py](kac.py) 提取 Verma 模和一般行列式论证。[lower.py](lower.py) 复用通用的 Feigin–Fuchs 论证并将消失阶与连续性单独处理。[socle.py](socle.py) 在转移中去掉专门重复计算 $q=5$ 的分支，保留作用于全部指标的交换关系。
 * [count.py](count.py) 将纯级数恒等式和标号计数从仿射谱的应用中移出。用具体导入替代两件的 mathlib 总入口。仅在涉及总维数下界的文件中再导入 Kac 行列式一支。
 * 保留短入口的分次型拆分和 `VirasoroSelfDual` 的两个引理，复用共同部分。长度二专用的两个文件不在全题调用路径中。
 * 实际依赖图直接调用 `AffineSl2BoundaryVacuumCharacter.coeff_character_le_product`，省去 `AffineSl2BoundaryMainTheorems` 的反向估计与泊松等价。上界定理所在的命名空间是 `VOA.AffineSl2BoundaryCharacter`。
 * `AffineSl2BoundaryMaximalIdeal` 中的 `exists_positiveCurrentSingular_of_currentStable` 原声明和商中的权一证明不变。改用已编译的 [current_bottom](verification/Bottom.txt) 选最低权，免除通过普通模与 Zhu 代数的构造。实际调用已在 `AffineSl2BoundaryMaximalIdeal` 通过。
 * 最终选定的导入图已绕过 `Classification/COne/Inputs` 和一般分类分支。字符系数采用正式幂级数与逐次数的证明，未把 `IVirasoro` 加入前提。
 
-`uv run --no-project python work/reuse.py` 逐项核对短入口与兼容版全题的源码及其传递导入。以 `--narrow` 切换到缩减候选，`--record` 写出[基线](verification/reuse.tsv)和[缩减版](verification/reuse-narrow.tsv)对应的表。兼容版 1,300 项、370,291 行，短入口中 93 项字节和依赖相同。07:53 UTC 缩减候选共 995 项、278,699 行。含当时 247 件已验上游文件中的 245 件，静态新增范围为 750 项。此数是源文件级比较结果。实际对象还须逐个检查来源、工具链、选项、依赖和本机编译记录。未启动整树重放。
+`uv run --no-project python work/reuse.py` 对照短入口和未缩减的兼容版。加 `--narrow` 对照实际版本。用 `--record` 更新[基线](verification/reuse.tsv)和[实际版](verification/reuse-narrow.tsv)。未缩减兼容版有 1,300 件、370,291 行。短入口中有 93 件与该版源码及传递导入一致。实际版有 866 件、235,083 行，复用短入口的 113 件，另两件仅用于长度二。219 个直接 mathlib 导入均在固定缓存中找到对象。
 
 ## 编译
 
-已有共享缓存时，在原单元用 `uv run --no-project python work/serial.py <module>` 检查一个源模块，如 `Atlas28.Bridge`。该脚本只将锁和低优先级前缀加在实际 Lean 命令上，禁止再套锁。用 `--draft` 时读取 `draft/`，把 olean 放在独立的 `draft/.lake/`，不会加入已验收模块的搜索路径。`Audit` 指向[部分结论检查](Audit.lean)，`Audit --draft` 指向[未来的整题检查](../draft/Audit.lean)。每次退出都记录排队加运行秒数、实际命令墙钟秒数、CPU 和内存，临时日志在 `work/cache/`。
+已有共享缓存时，在原单元用 `uv run --no-project python work/serial.py <module>` 检查一个源模块，如 `Atlas28.Bridge`。该脚本只将锁和低优先级前缀加在实际 Lean 命令上，禁止再套锁。用 `--draft` 时读取 `draft/`，把 olean 放在独立的 `draft/.lake/`，不会加入已验收模块的搜索路径。`Audit` 指向[部分结论检查](Audit.lean)，`Audit --final` 指向[整题检查](../output/Audit.lean)，搜索路径只含正式工程及缓存依赖。每次退出都记录排队加运行秒数、实际命令墙钟秒数、CPU 和内存，临时日志在 `work/cache/`。
 
 本机窗口内用 `uv run --no-project python work/segment.py 0` 只核对净余范围。正整数表示本次小段实际尝试的模块数。在每个模块前检查共享队列，发现占用即退出，模块由 `serial.py` 各自持锁。默认只接受原 114 项及单独拆出的 `GradedForm`。该范围已通过后才可用 `uv run --no-project python work/prepare_current.py --install` 补齐允许的[额外 26 项](current.txt)，再用 `work/segment.py <数目> --current` 同样逐项核验。这两个入口均不会扩展到全题转移。原 `VirasoroSelfDual` 的删节来自 [trim.py](trim.py)，兼容修订来自 [port_two.py](port_two.py)，两条分次型声明的原文抽取见 [partition.py](partition.py)。未经窗口安排，不得把单模块命令串成整批重放。
 
@@ -81,6 +89,8 @@
 [运行范围](verification/scope.tsv)由 [report.py](report.py) 汇总已存在的 olean、对应成功命令与源码哈希，跳过工作缓存中的独立副本。最初两项 `lake` 取 Lake 报告的编译时间及 olean 时间，其余取实际单项命令的时间与退出时刻。`lean+hash` 还把源文件和原始日志摘要与当次记录逐项比较，`lean` 是启用这个记录前的单项检查。[历史](verification/build.tsv)保留实际失败轮次。范围统计只计每个模块最近的成功运行。传递公理的证据是各次实际 `#print axioms` 输出。
 
 ## Comparator
+
+[本次原始判定](verification/comparator.json)为 `accepted`。[实际命令与摘要](verification/judge.json)采用以下双导出流程，声明、公理和默认 Lean 内核三项成功，未使用沙箱，未做整树重编。
 
 仅 `solution` 阶段包含原题文件，题面模块与解答模块分别导出。使用 `lake comparator --config comparator.json --json`，允许公理只有 `propext`、`Classical.choice` 和 `Quot.sound`。在本机 macOS，依原仓[核验说明](https://github.com/ACACIA0047/research-atlas-comparator/blob/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/workflow/formalization.md#verification)，可信本地解答可加 `--inadvisably-no-sandbox`。须区分清洁构建、是否有沙箱、是否运行额外检查器，记录 JSON 中的真实判定。源码哈希一致和 Lean 编译成功均不能替代此项。
 

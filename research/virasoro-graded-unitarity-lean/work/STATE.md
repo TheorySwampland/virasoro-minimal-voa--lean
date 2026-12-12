@@ -1,16 +1,12 @@
 # 接续状态
 
-目标仍为[完整原题](../input/comparator/Challenge.lean)。尚未提交 Comparator 验收。
+[原题完整声明](theorem.md)已在锁定版 Lean 编译通过。[解答](../output/Solution.lean)对每个奇数 $q\ge5$ 和所有自然数 $h,p$ 成立。[终检](verification/Final.txt)中原题的传递公理仅为 `propext`、`Classical.choice` 和 `Quot.sound`。**[Comparator 原始判定](verification/comparator.json)为 `accepted`。** 采用锁定工具链的独立双导出和默认内核，未启用沙箱，无整树重编。
 
 ## 当前入口
 
-* 固定题面和全题候选见 [ENTRY](../ENTRY.md) 与 [Solution](../draft/Solution.lean)。锁定工具链上已经证明所有奇数 $q\ge5$ 的 [任意权的两步和稳定步](verification/ThroughTwo.txt) 以及 [权至七的所有步](verification/Six.txt)。另由 [Gordon](verification/Gordon.txt) 证明如下统一范围。令 $q=2n+3$，若某个 $s\ge0$ 满足 $2p(s+1)>h+ns(s+1)$，则两条结论都成立。仅需第一条时可将此判别中的 $p$ 换为 $p+1$。全题尚余的范围满足 $h\ge8$、$3\le p\le\lfloor h/2\rfloor$ 且 $p(p+n)\le nh$。
-* [原题中心荷的 Kac 公式](verification/Determinant.txt)和[逐权逐步精确维数](verification/ExactCount.txt)均已无条件通过。精确维数用于陪集转移中的 PBW 计数。它不能代替奇异子空间的秩界或正性。
-* [双向等价](verification/Comparison.txt)把全题与 LeanVOA 的 `VirGradedUnitary` 真正等同。[实准初级判据](verification/Residual.txt)给出等价的符号条件。两者都是归约。
-* [陪集的两端](verification/Coset.txt) 已实际核对。第一因子采用最大分次理想商上的修正滤过，辅助因子采用低于临界等级的普遍模和普通滤过，后者的分级幺正性无附加假设。
-* [同一份谱的两次使用](verification/Transport.txt) 已把全题化为对每个正指标证明完整谱。该蕴涵在锁定工具链核对了 24 项传递公理，涵盖一级幺正性、Hodge 输入、Koszul 嵌入、不变量计数与转移。
-* [第一因子的作用](verification/Factor.txt) 已在陪集使用的实际超顶点代数上核验。余下谱的构造与最终接合见 [Spectrum](../draft/Atlas28/Spectrum.lean) 与 [Actual](../draft/Atlas28/Actual.lean)。实际谱中的秩界和横截性分别供仿射正性与陪集转移使用。
-* [实际仿射商](verification/Conjugation.txt) 已完成紧共轭、商上的流作用和由[奇异秩界](verification/Rank.txt)到所有整数权、所有修正滤过步的分级幺正性。仍需实际构造含秩界和横截性的谱。[恢复说明](README.md)中的 `conjugation`、`current`、`comparison`、`residual`、`six` 使用已逐项核验的源码。[Link](verification/Link.txt) 已通过，秩和转移两项均可由上述谱推出。全称转移按最新窗口限额逐项继续，整套重放暂缓。未运行 Comparator。
+* [Actual](verification/Actual.txt) 给出无条件仿射、Virasoro 分级幺正性和完整同权商版本。[Solution](../output/Solution.lean) 直接调用 [Link.from_rank](../output/Atlas28/Link.lean) 及已证明的两个输入，所有字量词、两种长度条件和第二槽共轭均保留。
+* [Spectrum](verification/Spectrum.txt) 通过切片检测、严格模型、[统一射流引理](verification/Poincare.txt)和[模型谱](verification/Membership.txt)构造完整奇异谱。只取秩界即得 [SimpleAffine.of_rank](verification/Rank.txt) 的输入，横截性和秩界共同服务于[陪集转移](verification/Transport.txt)。[第一因子](verification/Factor.txt) 与[两端同一性](verification/Coset.txt)核对实际作用、双线性型、修正滤过和实结构。
+* [中英文原稿对应](transition.md)、[英文论证](argument.md)、[上游索引](source.md)、[逐文件归属](verification/origin.tsv)、[实际编译范围](verification/scope.tsv)、[逐次用时](verification/build.tsv)及[恢复说明](README.md)均可独立查阅。原题工程的入口为 `solution --port --narrow`。下面各阶段按当时的实际状态保留，较早的范围与待办只对应当时的节点。
 
 ## 2026-12-12 UTC
 
@@ -51,7 +47,7 @@
 
 [Affine](../output/Atlas28/Affine.lean) 在两处类型修正后通过，974 行，实际 11.64 秒，含排队 253.24 秒，最大驻留 1,219,657,728 字节。第二次编译无警告。[打印记录](verification/Affine.txt)列出 `CurrentData.all_weights` 的类型、`CurrentData` 的所有字段、`SignedAt` 与 `SeparatedAt` 的定义，以及五条公理查询，均仅用标准三项。
 
-已验证的本端 11 个模块合计 3,942 行。抽象归纳不以任何未知权上的符号为输入。由限制根的正流像先得每步分离，再造投影并调用单层定号。另由修正字的生成性推出零模像包含。结论对所有整数权、所有自然数步成立。要成为 #28 的无条件仿射输入，仍需验证 [Actual.data](../draft/Atlas28/Actual.lean) 的全部字段和同一文件末端的双线性层转接。它们依赖未启动的大入口。
+已验证的本端 11 个模块合计 3,942 行。抽象归纳不以任何未知权上的符号为输入。由限制根的正流像先得每步分离，再造投影并调用单层定号。另由修正字的生成性推出零模像包含。结论对所有整数权、所有自然数步成立。要成为 #28 的无条件仿射输入，仍需验证 [Actual.data](../output/Atlas28/Actual.lean) 的全部字段和同一文件末端的双线性层转接。它们依赖未启动的大入口。
 
 ## 04:37 UTC 接续
 
@@ -78,7 +74,7 @@
 
 * 已核验 [Connection](../output/Atlas28/Connection.lean)，283 行。04:56:51 本轮无警告，6.81 秒，含排队 41.94 秒，最大驻留 1,944,584,192 字节。[打印结果](verification/Connection.txt)列出齐次商核、紧实结构下的流归纳输入、`CurrentData → GradedUnitary` 及 `GradedUnitary →` 原题两项结论的全参数形式。九条传递公理报告均只含标准三项。两箭头各有其余结构前提，见具体打印。核心上游 11 个模块已通过，和 Fock 入口合并计 19 个，其中有 1 个新拆分模块。
 * 默认 [Atlas28](../output/Atlas28.lean) 汇总入口 04:57:52 编译通过，实际 2.39 秒。逐项通过的 18 个本地证明模块 5,280 行。另有两个独立入口 `Atlas28.Exhaustive`、`Atlas28.Connection` 使用精简的上游依赖。未进行整套清洁构建。
-* 全题接续稿在 [Actual](../draft/Atlas28/Actual.lean)、[Joint](../draft/Atlas28/Joint.lean) 与 [Virasoro](../output/Atlas28/Virasoro.lean) 改为调用已核查的连接引理。所有入口的静态依赖重算成功，完整转移仍需 1,300 个上游原文件。实际商的实例及末端解答均未验收。
+* 全题接续稿在 [Actual](../output/Atlas28/Actual.lean)、[Joint](../draft/Atlas28/Joint.lean) 与 [Virasoro](../output/Atlas28/Virasoro.lean) 改为调用已核查的连接引理。所有入口的静态依赖重算成功，完整转移仍需 1,300 个上游原文件。实际商的实例及末端解答均未验收。
 
 ## 05:08 UTC 接续
 
@@ -106,7 +102,7 @@
 
 * [Separation](../output/Atlas28/Separation.lean) 在 05:47:08 编译通过，6.44 秒，60 行。见[简单目标分离与正流核](verification/Separation.txt)，两条本地和两条上游定理只用允许的三项公理。[Compact](../output/Atlas28/Compact.lean) 在 05:53:38 编译通过，4.90 秒，115 行。[三项实际结论](verification/Compact.txt)由流真空生成与伴随推出，其中对合与共轭公式还需实结构的流作用。已编译本地证明 25 个模块，6,396 行。
 * `VirasoroLengthTwoArithmetic` 原版直接导入 `Mathlib`，本机实耗 28.67 秒、最大驻留 3,368,566,784 字节。保持声明与证明不变换为八个具体导入，实耗 3.30 秒、1,394,868,224 字节。两次负载不同。后续 `VirasoroLengthTwoTowers` 首次提示缺少正交族线性无关引理，补导 `Mathlib.LinearAlgebra.BilinearForm.Orthogonal` 后通过。两件原版文件另存 [input](../input/README.md)。缩减候选为 1,095 项、308,991 行，直接依赖的 231 个 mathlib 模块均有本机对象。兼容原结构可复用候选数更新为 93。
-* 短入口已编译 105/115，当前成功轮次合计 452.54 秒。05:59 UTC 协调端同意在 96 项净余全部完成后接续额外 26 项。通过 [prepare_current.py](prepare_current.py) 静态校验，完整仿射小入口 80 个上游模块，54 个复用，新增 26 个、12,260 行。未开始该批次。上游移植的 [20 条声明](README.md) 共 297 行含文件头与检查命令，另计。实际商上的 [of_gap](../output/Atlas28/AffineStep.lean) 和边界的 [affine_input](../draft/Atlas28/Actual.lean) 是待验源码。大规模转移和 Comparator 仍未启动。
+* 短入口已编译 105/115，当前成功轮次合计 452.54 秒。05:59 UTC 协调端同意在 96 项净余全部完成后接续额外 26 项。通过 [prepare_current.py](prepare_current.py) 静态校验，完整仿射小入口 80 个上游模块，54 个复用，新增 26 个、12,260 行。未开始该批次。上游移植的 [20 条声明](README.md) 共 297 行含文件头与检查命令，另计。实际商上的 [of_gap](../output/Atlas28/AffineStep.lean) 和边界的 [affine_input](../output/Atlas28/Actual.lean) 是待验源码。大规模转移和 Comparator 仍未启动。
 
 ## 06:10 UTC 接续
 
@@ -129,7 +125,7 @@
 
 ## 06:50 UTC 接续
 
-* 06:41:44 [Rank](verification/Rank.txt) 的六条公理报告合格，148 行，实耗 2.69 秒。只在 $r=p+1$ 调用 `rank_le`。保留两个实例写法的风格提示。当前 [Spectrum](../draft/Atlas28/Spectrum.lean) 中真正取得该不等式的调用尚未编译。
+* 06:41:44 [Rank](verification/Rank.txt) 的六条公理报告合格，148 行，实耗 2.69 秒。只在 $r=p+1$ 调用 `rank_le`。保留两个实例写法的风格提示。当前 [Spectrum](../output/Atlas28/Spectrum.lean) 中真正取得该不等式的调用尚未编译。
 * 原版真空泛性质和流实现两项共 426 行，直接依赖均已有对象，分别实跑 2.40、3.41 秒。[上游抽取](verification/ConjugationSource.txt) 首轮缺少零分布化简，增加局部等式后 06:45:48 通过，7.46 秒。06:49:33 [商上的紧共轭和唯一性](verification/Conjugation.txt) 通过，130 行，3.25 秒，最大驻留 1,954,480,128 字节。两件共十一项公理查询只含三项标准公理。
 * 已从固化源码和分叉重建 `conjugation` 的源码树，其中 82 个上游模块。总计本地已验 45 个模块、9,297 行，扣除三件抽取的 829 行得 42 个本地模块、8,468 行。另有 144 个上游模块、57,517 行。缩减转移的静态净余 953 个上游文件，未构建。
 
@@ -137,7 +133,7 @@
 
 * 将 `AffineSl2BoundarySingularFamily` 的算术部分原样移出。首项替换已弃用的 mathlib 导入后实耗 5.29 秒，`TwoSeriesLevels` 的原证明实耗 21.74 秒。06:56:16 [Link](verification/Link.txt) 编译通过，113 行，2.85 秒，十条公理报告只有标准三项。参数采用真正的 `twoSeriesLevels`。原本要先验收 100 个额外上游文件才会到达该参数文件。
 * 06:55 UTC 另获准全称转移所需的至多 100 个上游模块，逐个错峰。07:00:05 完成首四个多项式模块，净增 1,365 行，实耗 14.61 秒。按直接上游版本核对两个公开仓的 HEAD，仍为 `faedf8eb` 和 `72b113f9`。在四项中，Vandermonde 文件取原版，词典序文件取兼容分叉，两份抽取保留原声明和证明。07:02:03 [Arrangement](verification/Arrangement.txt) 通过，51 行，1.42 秒，六条公理报告均符合三项限制。
-* 目前已验 47 个本地模块、9,461 行，扣除 829 行上游声明后净计 44 件、8,632 行。已验 150 个上游模块、59,181 行。缩减转移 1,097 个上游文件，剩余 949 个，尚未获准整树构建。本轮已分别恢复 `link` 和 `arrangement`。尚需证明 `Link.Rank` 和 `Link.Transfer`，接续见 [Actual](../draft/Atlas28/Actual.lean)。
+* 目前已验 47 个本地模块、9,461 行，扣除 829 行上游声明后净计 44 件、8,632 行。已验 150 个上游模块、59,181 行。缩减转移 1,097 个上游文件，剩余 949 个，尚未获准整树构建。本轮已分别恢复 `link` 和 `arrangement`。尚需证明 `Link.Rank` 和 `Link.Transfer`，接续见 [Actual](../output/Atlas28/Actual.lean)。
 
 ## 07:09 UTC 接续
 
@@ -170,13 +166,13 @@
 
 * [Coset](verification/Coset.txt) 于 08:22:37 通过。69 行，1.80 秒，四条定义相等及两项双向对照均已核验。12 项传递公理检查只见标准三项，含筛选最高向量、仿射真空行列式的消失阶、无墙引理、低于临界等级的普遍模分级幺正性以及实际辅助因子。
 * 自 08:07 节点新增 137 件上游文件、21,810 行，142 次命令实耗 350.08 秒，含排队 352.28 秒，成功合计 337.12 秒，最大驻留 2,306,703,360 字节，最高 footprint 621,213,440 字节。补回双数求值、复数有理代数、两件多元多项式减法和实部求和的直接依赖。累计上游 507 件、145,423 行，本地 54 件、9,993 行，扣除抽取为 51 件、9,164 行。
-* [矩阵支线](matrix.py) 只需通用行列式引理。[严格性支线](squeeze.py) 按维数比较的实际方向，仅需上界。前者的仿射部分已核验，后者及切片调用待验。缩减候选静态闭包 874 件，已核验其中 504 件。其余三个上游文件服务于既有低权或短入口。完整核验仍需 [Transport](../output/Atlas28/Transport.lean) 和 [Spectrum](../draft/Atlas28/Spectrum.lean)。
+* [矩阵支线](matrix.py) 只需通用行列式引理。[严格性支线](squeeze.py) 按维数比较的实际方向，仅需上界。前者的仿射部分已核验，后者及切片调用待验。缩减候选静态闭包 874 件，已核验其中 504 件。其余三个上游文件服务于既有低权或短入口。完整核验仍需 [Transport](../output/Atlas28/Transport.lean) 和 [Spectrum](../output/Atlas28/Spectrum.lean)。
 
 ## 08:33 UTC 内存压力恢复点
 
 * 08:26:27 与 08:26:35 在独立目录中分别编译、导出 72201c4 的原题，见[验收过程](verification/judge.json)。原题定义和声明与该提交逐字节一致。题面的占位只在独立题面编译时出现，解答的查找路径不含题面对象。导出量 29,586,642 字节。尚未比较解答。
 * 08:32:54 已完成 `TwoSeriesHodge`。从 08:22 节点新增 73 件、17,102 行。73 次全部成功，实耗 316.74 秒，含排队 317.93 秒，最大驻留 2,442,149,888 字节，最高 footprint 599,399,736 字节。最慢一件 `TwoSeriesCoset` 52.08 秒。已核验 580 件上游文件、162,525 行，其中原版 477 件、分叉 35 件、本端整理 60 件、拆分 8 件。主线 874 件中已核验 577 件，待验 297 件。
-* 当时共享机内存压力升为 2，已停新增，所有运行中的检查均已自然结束。恢复后依次检查 `TwoSeriesHodgeBG`、`TwoSeriesSocleDual`、[Transport](../output/Atlas28/Transport.lean)、`TwoSeriesArakawaUnconditional`，再验 [Spectrum](../draft/Atlas28/Spectrum.lean)、[Actual](../draft/Atlas28/Actual.lean) 和总入口。上游用 [forward.py](forward.py) 在每件前重查系统压力与队列。
+* 当时共享机内存压力升为 2，已停新增，所有运行中的检查均已自然结束。恢复后依次检查 `TwoSeriesHodgeBG`、`TwoSeriesSocleDual`、[Transport](../output/Atlas28/Transport.lean)、`TwoSeriesArakawaUnconditional`，再验 [Spectrum](../output/Atlas28/Spectrum.lean)、[Actual](../output/Atlas28/Actual.lean) 和总入口。上游用 [forward.py](forward.py) 在每件前重查系统压力与队列。
 
 ## 08:39 UTC 内存压力恢复点
 
@@ -205,3 +201,16 @@
 * [Membership](verification/Membership.txt) 已在 09:24:51 通过。44 行，1.85 秒，五项公理查询只含标准三项。对每个正指标、每个长度得到模型谱，包括秩界及横截性。实际简单商还需要切片检测。已验上游 855 件、231,835 行，其中原版 702 件、分叉 55 件、移植整理 90 件、拆分 8 件。已验本端 56 件、10,131 行，扣除三件逐字抽取为 53 件、9,302 行。
 * 09:13 节点后净增 42 件上游、14,362 行。49 次命令实耗 257.37 秒，含排队 258.35 秒，成功用时 205.91 秒，最大驻留 2,421,702,656 字节，最高 footprint 445,174,008 字节。共享机器高压力时在自然模块边界暂停。
 * 首验 `TwoSeriesStrictLevelOne` 时缺少特例级数引理。逐个引用核查后，直接用 `fermSeries_eq_product` 与 `fermSeries_le_model` 得到所有正指标的模型特征标界。最初拟略去五件，实测其中 `TwoSeriesModelCharLower` 的有限维实例必需，故保留此文件的通用部分。另补入对称幂计数、多元幂级数重命名及二项式级数三个直接导入，标明负多项式的系数环，在射流生成元上直接求值商提升，见 [socle.py](socle.py) 与 [compat.py](compat.py)。主线上游净减四件，共 866 件，已验 852 件，余下 14 件为切片检测。
+
+## 09:28 UTC 全参数定理
+
+* 09:27:21 完成 `TwoSeriesArakawaUnconditional`，14 件切片模块全部通过，新增 4,990 行，合计 67.68 秒，含排队 67.91 秒，最大驻留 2,412,167,168 字节，最高 footprint 460,746,792 字节。随后 [Spectrum](verification/Spectrum.txt) 与 [Actual](verification/Actual.txt) 先后通过，81 行与 67 行，分别 2.64 与 3.76 秒，15 和 8 项传递公理查询均在许可范围。
+* 09:28:05 编译 [Solution](../output/Solution.lean)，用时 1.83 秒。09:28:13 首次检查 [Audit](../output/Audit.lean)，用时 1.65 秒。09:28:59 在正式输出目录仅用正式对象和固定依赖重复核对，2.76 秒。27 项传递公理查询及所有类型输出与首次相同。最终声明与 72201c4 的声明正文逐字一致。
+* 主线 912 件源码、243,514 行，包括上游 866 件、235,083 行，原题定义 87 行、本地 44 个证明模块 8,329 行及解答 15 行。本地模块中三件为逐字抽取的上游声明，共 829 行，扣除它们后为 41 件、7,500 行，含解答为 7,515 行。该统计含适配和注释，不能等同于原创数学行数。上游主线包含原版 709 件、兼容分叉 54 件、本端整理 95 件和拆分 8 件。
+* 计入早期独立组件后共验 869 件上游文件、236,825 行，58 件 `Atlas28.*`、10,279 行，扣除抽取为 55 件、9,450 行。解答、原题定义、抽象入口和审计文件另计。未重编原版全树或无关组件。
+* 09:30:18 用锁定工具链的 `leanexport` 生成解答导出流 823,277,342 字节，实耗 59.96 秒，含队列 59.98 秒，最大驻留 3,800,350,720 字节，最高 footprint 1,360,125,392 字节。与 08:26:35 的独立题面导出采用同一组 34 项目标。文件摘要与实参见 [judge.json](verification/judge.json)。
+
+## 09:34 UTC 锁版 Comparator 验收
+
+* 09:34:03 `lake comparator` 退出码为 0，[原始报告](verification/comparator.json)中 `judgement` 为 `accepted`。`compare_statements`、`check_axioms` 和 `kernel_reports.Lean default` 均为 `success`。报告 SHA-256 为 `04e955dbf2647c966fcffa0817bfe6c56dd81c152e46bb02dcbcaa620b91ed1b`。本地用时 183.55 秒，含排队 183.56 秒，`time -l` 记录最大驻留 1,409,335,296 字节，最高 footprint 1,358,448,392 字节。
+* 输入为未修改的 72201c4 原声明与定义。Lean 4.37.0-rc1 自带的 `leanexport` 在隔离题面目录和正式解答目录分别运行。比较器从两份原样导出流取输入，故报告内的依赖解析、构建与导出步骤均为 `skipped`，这五项在比较器外已单独处理。本机 macOS 取 `sandboxed=false`。只用默认 Lean 内核，未运行额外内核或无缓存整树重建。[四步命令及摘要](verification/judge.json)与[构建范围](verification/scope.tsv)分别归档。

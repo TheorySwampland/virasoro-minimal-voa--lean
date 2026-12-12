@@ -1,6 +1,8 @@
 # Atlas 28 proof map
 
-Read the [verification record](STATE.md) before citing this work. The final model instantiation and Comparator acceptance remain open. The following account explains how the source is organized and which assumptions each theorem consumes.
+Read the [verification record](STATE.md) before citing this work. The [solution](../output/Solution.lean) proves both tests for every odd $q\ge5$ and all weights and lengths. [Lean’s output](verification/Final.txt) lists the full type and its three transitive axioms. The following account explains how the source is organized and which assumptions each theorem consumes.
+
+The pinned [Comparator report](verification/comparator.json) accepts the original statement. It records successful statement comparison, axiom inspection and replay by the default Lean kernel. The two modules were built and exported separately. This macOS check ran without a sandbox, using incrementally compiled objects. No additional kernel or clean rebuild was used.
 
 ## Virasoro side
 
@@ -35,7 +37,7 @@ For $c=c_q<0$ every $B_{0,m,j}$ is nonpositive, including $m=0$ where the factor
 
 ## Current side
 
-Take $Q=2t+5$, $m=t+1$, $k=-2+2/(2m+1)$. The [transfer](../draft/Atlas28/Transfer.lean) is the final Popov–Rastelli conditional theorem applied at $t$. It requires the simple affine vacuum module with the corrected filtration counting a current and the Sugawara state as one factor each.
+Take $Q=2t+5$, $m=t+1$, $k=-2+2/(2m+1)$. The [transfer](../output/Atlas28/Transport.lean) applies the upstream socle-spectrum theorem at $m$ and proves its inputs separately. It requires the simple affine vacuum module with the corrected filtration counting a current and the Sugawara state as one factor each.
 
 The [current induction](../output/Atlas28/Affine.lean) first derives separation at weight $h>0$. A vector in the radical of a restricted step has all its positive-current images in the same layer of strictly lower weights. The Sugawara sum paired with the vector is zero because its value preserves that step. The common signs of the lower images force every positive current to kill the vector. The joint kernel is trivial in positive weight by negative-current spanning and the simple quotient radical theorem.
 
@@ -48,9 +50,9 @@ $$
 $$
 The square estimate contradicts the positivity of $a(v,v)$. This scaling also works at zero gap.
 
-The required [symbol result](../draft/Atlas28/Spectrum.lean) is built without assuming affine positivity. The rank bound counts labels whose degree is $j+\sum_{s=1}^{m-1}(c_s^2+c_s)+\mathrm{inv}$. A descending pair maps injectively to the pair with threshold the value of its first letter. The rectangle at threshold $s$ has $c_s(j-c_s)$ elements. This yields $h\le j+(m-1)j(j+1)$ and the required strict inequality for $h>0$.
+The required [symbol result](../output/Atlas28/Spectrum.lean) is built without assuming affine positivity. The rank bound counts labels whose degree is $j+\sum_{s=1}^{m-1}(c_s^2+c_s)+\mathrm{inv}$. A descending pair maps injectively to the pair with threshold the value of its first letter. The rectangle at threshold $s$ has $c_s(j-c_s)$ elements. This yields $h\le j+(m-1)j(j+1)$ and the required strict inequality for $h>0$.
 
-## Attribution and limit
+## Attribution
 
 The upstream library is [LeanVOA v1.1](https://github.com/Fedor-Popov/Lean_VOA/tree/faedf8eb9e3fe275d3ac09e645aac694e496e965) by Fedor K. Popov and Leonardo Rastelli, under [Apache-2.0](../input/leanvoa/LICENSE). Its [paper](https://arxiv.org/abs/2611.06616v5) states the affine-to-Virasoro implication. The additional argument comes from the [fixed filtered-sign manuscript](../input/atlas/attempt/20261211-filtered-sign/proof.md) and its [independent review](../input/review/virasoro-proof.md). The distinction between these sources and the proven Lean statements is material. A proof of the implication alone leaves its premise open.
 
@@ -90,7 +92,7 @@ In the proof of existence of a positive-current singular vector, take a nonzero 
 
 [Separation](../output/Atlas28/Separation.lean) combines simplicity and Li’s homogeneous radical criterion directly in the target. Pair the proposed singular vector with a negative current image. Its positive current vanishes, so by adjunction the pairing is zero. Spanning of the positive grade then gives zero. This reasoning requires no comparison of the two canonical invariant forms along the quotient map.
 
-[Compact](../output/Atlas28/Compact.lean) uses cyclic generation by the negative currents. Both vacuum matrix elements vanish on a nonempty creation word. Moving one current across the pairing proves symmetry by induction. In the conjugation calculation the two minus signs come from the compact action and adjunction. Interchanging the two root colours twice gives the identity. The [concrete calculation](../output/Atlas28/AffineStep.lean) applies these identities on the maximal graded ideal quotient. Its pending inputs are recorded in the [verification status](STATE.md).
+[Compact](../output/Atlas28/Compact.lean) uses cyclic generation by the negative currents. Both vacuum matrix elements vanish on a nonempty creation word. Moving one current across the pairing proves symmetry by induction. In the conjugation calculation the two minus signs come from the compact action and adjunction. Interchanging the two root colours twice gives the identity. The [concrete calculation](../output/Atlas28/AffineStep.lean) applies these identities on the maximal graded ideal quotient. The [level and compact involution](../output/Atlas28/Conjugation.lean) and the [singular spectrum](verification/Spectrum.txt) supply the inputs used in [Actual](verification/Actual.txt).
 
 ## Converse comparison
 
@@ -110,7 +112,7 @@ Use the images $a,b,c',t$ of the four universal basis elements for the partition
 
 [ConjugationSource](../output/Atlas28/ConjugationSource.lean) uses the universal vacuum representation to construct the Chevalley map and the conjugate representation. Their composite $C$ fixes the vacuum and the stress vector and acts on the current generators by $(E,F,H)\mapsto(-F,-E,-H)$. For the maximal graded ideal $I$, $C^{-1}I$ is an ideal missing the vacuum. Maximality gives $C^{-1}I\subseteq I$. Applying this inclusion to $Cx$ for $x\in I$ and using $C^2=1$ proves stability. [Conjugation](../output/Atlas28/Conjugation.lean) descends this semilinear map to the simple quotient. Cyclicity determines its additive map uniquely for the stated action on the currents.
 
-For $r=p+1$ let $F_r$ be the supremum over all weights of the corrected step. [Rank](../output/Atlas28/Rank.lean) works on $F_r/(F_p\cap F_r)$ and takes the image of the degree-$d$ subspace in that quotient. Independence of the grading identifies the kernel on degree $d$. Each image is finite dimensional, so a nonzero singular class implies positive rank. An upper bound by the number of socle labels at the same degree and charge then gives a label and the strict Sugawara inequality. Only the rank clause is used in this implication. The representation-theoretic work still required for the full theorem is to certify the rank estimate and the coset transfer from the upstream sources.
+For $r=p+1$ let $F_r$ be the supremum over all weights of the corrected step. [Rank](../output/Atlas28/Rank.lean) works on $F_r/(F_p\cap F_r)$ and takes the image of the degree-$d$ subspace in that quotient. Independence of the grading identifies the kernel on degree $d$. Each image is finite dimensional, so a nonzero singular class implies positive rank. An upper bound by the number of socle labels at the same degree and charge then gives a label and the strict Sugawara inequality. Only the rank clause is used in this implication. [Spectrum](verification/Spectrum.txt) certifies the rank estimate on this quotient. [Transport](verification/Transport.txt) also takes the full spectrum into the coset transfer.
 
 ## Level indexing and the arrangement argument
 
@@ -122,7 +124,7 @@ For $r=p+1$ let $F_r$ be the supremum over all weights of the corrected step. [R
 
 In $\mathbb C[T_0,T_1,\dots]$ let $J_n$ be the ideal generated by every coefficient of $(\sum_{i\ge0}T_i z^i)^n$. Fix the ordinary degree $k$ and the weight $E$ for $\mathrm{wt}(T_i)=i+1$. If each derivative of $F$ with respect to $T_i$ for $i\ge N$ belongs to $J_n$, then $F$ modulo $J_n$ lies in the span of products of $k$ letters of the same weight with all indices $<N$. [Poincare](verification/Poincare.txt) holds for all $n\ge1$ and all $N,k,E\ge0$. The polarization proof is Popov’s, with [the full arrangement input](verification/Arrangement.txt) supplying the singleton case as well.
 
-The candidate now constructs the actual spectrum once. Only the rank component enters the current proof. The coset step invokes the original `twoSeries_gradedUnitary_of_socleSpectrum`, which takes the complete spectrum, including transversality. No implication from rank alone to the transfer is assumed.
+The proof constructs the actual spectrum once. Only the rank component enters the current proof. The coset step invokes the original `twoSeries_gradedUnitary_of_socleSpectrum`, which takes the complete spectrum, including transversality. No implication from rank alone to the transfer is assumed.
 
 ## Length in the simple quotient
 
@@ -159,3 +161,17 @@ The auxiliary factor is a universal vacuum representation at a real level strict
 [Transport](verification/Transport.txt) identifies the graded piece, induced current action and lowest singular space by definitional equality. For the first factor at $m=t+1$ we use the rank bound only for steps $r=p+1$. The vacuum step is handled separately by the induction. The bound applies at every integral degree and every complex charge. The positivity proof obtains a label from a nonzero singular class, so no charge quantization hypothesis enters the theorem.
 
 The second use involves every $r$, including zero. At degree $d$ and charge $-2N$, transversality separates the singular space from the sum of the Cartan ideal image, the other degrees and the image of $h_0+2N$. With the rank bound this gives separating duals, hence the invariant count. The Koszul embedding bounds the rank of the leading cohomology in bidegree $(2r,0)$ by the rank of the diagonal current invariants in $\operatorname{gr}_r L_k\otimes L_1$. The comparison uses cardinal rank, so an infinite invariant space cannot satisfy a finite bound by convention. The Gordon coefficient and the Virasoro character then supply the dimension comparison in the Hodge argument. The target uses the same real structure that fixes real Virasoro words.
+
+## Detection, strictness and the two clauses of the spectrum
+
+Let $m=t+1$. The slice targets the Virasoro algebra at **index $t$**. The coset giving the final answer is at **index $m$**. In particular the detection calculation uses $t=0$ when the Atlas parameter is $5$. In [Spectrum](verification/Spectrum.txt) the slice theorem sends every component of a vector of the maximal affine ideal to the maximal Virasoro ideal. Composing with the Virasoro symbol maps therefore annihilates this whole ideal. The evaluation functional detects the leading symbol at the Drinfeld–Sokolov point and proves that it descends to the simple quotient.
+
+For a fixed conformal weight $H$, let $L_H$ denote the simple affine weight space, $S_{r,H}$ the degree-$r$ model image and $P_m$ the affine boundary product. The inequalities used in [the strict map](../output/VOA/Examples/TwoSeriesStrictEndpoint.lean) are
+$$
+ \dim L_H\ \le\ [z^H]P_m\ \le\
+ \sum_{r=0}^H\dim S_{r,H}\ \le\
+ \sum_{r=0}^H\dim (\operatorname{gr}_r L)_H\ \le\ \dim L_H .
+$$
+The first comparison comes from the Li filtration and the arc estimate. The second is the model character bound. The third follows from surjectivity on homogeneous images, and the last from the filtration. Equality forces injectivity on each piece in range. Further pieces vanish, and independence of the degree subspaces gives injectivity on the full symbol space. Thus the separate reverse bound on the affine character is unnecessary.
+
+In [Membership](verification/Membership.txt), write $r=N+k$ when $N<r$. The good lift in the model ring has all tail derivatives in $J_m$. Apply the same jet lemma to every positive $k$ at weight $d-r$. The upstream reduction also handles negative $d-r$ by vanishing. The resulting inclusion in the span with all indices below $N$ and the box count bound the membership rank. The cases $N\ge r$ come from the zero-degree and empty cases of the upstream theorem. This proves the membership condition for every $r$. The model argument gives both rank and transversality. The strict map preserves degree, intertwines the current action and takes the Cartan ideal image into the corresponding image. Pullback then supplies both clauses on the actual affine quotient without using its graded unitarity.

@@ -1,0 +1,23 @@
+Atlas28.actual_modes : ∀ (L : VOA.TwoSeries.CosetLevels), Atlas28.SimpleAffine.current L.kA ⋯ = VOA.TwoSeries.aMode L
+Atlas28.affine_input : ∀ (t : ℕ),
+  have L := VOA.TwoSeries.twoSeriesLevels (t + 1);
+  VOA.GradedUnitary (VOA.TwoSeries.affineForm L) (VOA.TwoSeries.affineRealStructure L) (VOA.TwoSeries.affineFlag L)
+Atlas28.virasoro_input : ∀ (t : ℕ),
+  have L := VOA.TwoSeries.twoSeriesLevels (t + 1);
+  VOA.VirGradedUnitarity.VirGradedUnitary L.c (VOA.TwoSeries.targetRealStructure L)
+Atlas28.on_quotient : ∀ (q : ℕ),
+  5 ≤ q →
+    Odd q →
+      ∀ (h p : ℕ),
+        have G := Atlas28.Descent.form (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+        (∀ x ∈ Atlas28.Descent.step q h p, (∀ y ∈ Atlas28.Descent.step q h p, G x y = 0) → x = 0) ∧
+          ∀ x ∈ Atlas28.Descent.step q h p,
+            x ≠ 0 → (∀ y ∈ Atlas28.Descent.earlier q h p, G x y = 0) → 0 < (-1) ^ p * (G x x).re
+'VOA.TwoSeries.aMode_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.actual_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.rank_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.to_upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.affine_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.transfer_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.virasoro_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.on_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]

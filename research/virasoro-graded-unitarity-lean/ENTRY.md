@@ -1,5 +1,9 @@
 # Lean 形式化
 
+## 成果入口
+
+[完整 Lean 解答](output/Solution.lean)和[同权商版本](output/Atlas28/Actual.lean)已通过锁定工具链的逐模块编译。原题 [Comparator 判定](work/verification/comparator.json)为 **`accepted`**，采用双导出、默认内核、无沙箱。[定理全文](work/theorem.md)列出所有参数和约定，[Lean 终检](work/verification/Final.txt)给出真实类型和公理。核验状态见[记录](work/STATE.md)，恢复工程见[操作说明](work/README.md)。[中文对应](work/transition.md)与[英文论证](work/argument.md)按原题和原稿展开。
+
 ## 任务
 
 ### 形式化目标

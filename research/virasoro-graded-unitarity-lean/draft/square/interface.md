@@ -55,10 +55,12 @@ Atlas28.Lowest.weightedEnergy h d S inc L v w =
 | (6) | `Pairing.split_energy`、`Pairing.lower_energy` | $a(v,w)-b(v,w)=G(Uv,w)$，以及当 $Pw=0$ 时 $G(Xv,w)=-b(v,w)$。 |
 | 最低权 | [水平伴随](../../output/Atlas28/Projected.lean) 的 `Covariant.X_comm`、`CurrentLaw.energy_adj` | 水平作用对普通基与对偶基的矩阵互为负转置。若 $Py=0$，则 $a+b$ 在 $x,y$ 上具有所需的零模伴随。 |
 
-[流模定号](../../output/Atlas28/Projected.lean) 将 `DualColours` 的有限检验和 Casimir 的最低权计算专用于 Chevalley 基。实际简单商仍需给出 `CurrentLaw`、逐权的过滤和伴随性质、Sugawara、低权的归纳起点，以及奇异向量和余核两个分支。平方和与单投影结果只在明确输入下成立。
+[流模定号](../../output/Atlas28/Projected.lean) 将 `DualColours` 的有限检验和 Casimir 的最低权计算专用于 Chevalley 基。实际简单商需给出 `CurrentLaw`、逐权的过滤和伴随性质、Sugawara、低权的归纳起点，以及奇异向量和余核两个分支。平方和与单投影结果只在明确输入下成立。
 
 ## 接续点
 
 完整依赖顺序为 [Square](../../output/Atlas28/Square.lean) 和 [Lowest](../../output/Atlas28/Lowest.lean)，再至[投影后的局部定号](../../output/Atlas28/Projected.lean)，最后至[未投影的流系统与逐权归纳](../../output/Atlas28/Affine.lean)。局部计算与归纳分别为可单独核验的模块，便于区分物理输入和有限维线性代数。每个模块都保留了上游署名与本地推导的边界。
 
 当前进度和公理检查见[核验记录](../../work/STATE.md)。局部定号单独成立时仍须检查分层参数和实际模型的所有输入。
+
+这些输入已在 [SimpleAffine](../../output/Atlas28/SimpleAffine.lean)、[AffineStep](../../output/Atlas28/AffineStep.lean) 和 [Spectrum](../../output/Atlas28/Spectrum.lean) 中接合。见[完整字段对应](../../work/transition.md)和[终检](../../work/verification/Final.txt)。
