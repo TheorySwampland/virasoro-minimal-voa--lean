@@ -19,6 +19,7 @@
 | `zero` | [Wakimoto](../output/Atlas28/Wakimoto.lean) | 29 个上游文件，净增 11 项。任意截断上界的零模公式 |
 | `current` | [Rank](../output/Atlas28/Rank.lean) 和 [AffineStep](../output/Atlas28/AffineStep.lean) | 80 个上游文件，与短入口共用 54 项，净增 26 项。给定紧实结构的流作用与奇异符号秩界时在实际仿射商上完成归纳 |
 | `conjugation` | [Conjugation](../output/Atlas28/Conjugation.lean) | 82 个上游文件。额外两件为真空模泛性质与流实现。实非临界等级上的紧共轭及其向商的下降 |
+| `transport` | [Transport](../output/Atlas28/Transport.lean) | 已在真实仿射商上核对奇异空间，给出从完整谱到原题的蕴涵，含 Hodge、Koszul 和不变量计数 |
 | `coset` | [Coset](../output/Atlas28/Coset.lean) | 424 件上游文件。真实陪集因子的双线性型、滤过、实结构与转移命题的双向对照 |
 | `factor` | [Factor](../output/Atlas28/Factor.lean) | 259 个上游模块，实际 BRST 因子的流模、实结构与秩界的对接 |
 | `link` | [Link](../output/Atlas28/Link.lean) | 143 个上游文件，实际参数、两个简单商、两个实结构、奇异秩和转移的完整合成 |

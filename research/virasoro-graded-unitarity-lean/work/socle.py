@@ -8,6 +8,10 @@ def socle_files(lib):
         s=lib[f].decode()
         if stop:
             s=s[:s.index(stop)].rstrip()+'\n'+end
+            # The upstream introduction also describes the removed special case.
+            intro=s.index('/-!\n')
+            after=s.index('\n-/\n',intro)+len('\n-/\n')
+            s=s[:intro]+s[after:]
         i=s.index('import ')
         s=s[:i]+'-- Atlas 28 '+why+'\n'+s[i:]
         for before,after in repl:
@@ -32,4 +36,7 @@ def socle_files(lib):
         [('import VOA.Examples.TwoSeriesSpectrumLeeYang','import VOA.Examples.TwoSeriesSpectrumCore\n'
           'import VOA.Examples.TwoSeriesSocleDual\nimport VOA.Examples.SymbolModelJet')],
         '/-- **The commutation facts with `e₀` on the jet image','\nend\nend VOA.TwoSeries\n')
+    model=EX/'TwoSeriesSpectrumModel.lean'
+    data[model]=data[model].replace('The model at `n = 1`: the jet image `A_r`'.encode(),
+        'Jet commutators used by the all-index model'.encode())
     return data

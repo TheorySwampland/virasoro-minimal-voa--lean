@@ -1,0 +1,81 @@
+Atlas28.Transport.singular : ∀ (L : VOA.TwoSeries.CosetLevels) (p : ℕ) (d : ℤ) (c : ℂ),
+  Atlas28.Socle.singular (Atlas28.SimpleAffine.action L.kA ⋯ (VOA.TwoSeries.aMode L) ⋯ p)
+      (Atlas28.SimpleAffine.atWeight L.kA ⋯ p) d c =
+    VOA.SocleDual.sing (VOA.TwoSeries.grRho L (p + 1)) (VOA.TwoSeries.grDeg L (p + 1)) d c
+Atlas28.Transport.target : ∀ (t : ℕ),
+  VOA.TwoSeries.TwoSeriesSocleSpectrum (t + 1) →
+    have L := VOA.TwoSeries.twoSeriesLevels (t + 1);
+    VOA.VirGradedUnitarity.VirGradedUnitary L.c (VOA.TwoSeries.targetRealStructure L)
+Atlas28.Transport.original : (∀ (t : ℕ), VOA.TwoSeries.TwoSeriesSocleSpectrum (t + 1)) →
+  ∀ (q : ℕ),
+    5 ≤ q →
+      Odd q →
+        ∀ (h p : ℕ),
+          have B :=
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+              (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+          (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                    ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → B a b = 0) →
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+            ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                  (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                      (∀ u ∈ b.support,
+                          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                        B a b = 0) →
+                    0 < (-1) ^ p * (B a a).re
+@VOA.TwoSeries.TwoSeriesSocleSpectrum.rank_le : ∀ {n : ℕ},
+  VOA.TwoSeries.TwoSeriesSocleSpectrum n →
+    ∀ (r : ℕ) (d : ℤ) (c : ℂ),
+      Module.finrank ℂ
+          ↥(VOA.SocleDual.sing (VOA.TwoSeries.grRho (VOA.TwoSeries.twoSeriesLevels n) r)
+              (VOA.TwoSeries.grDeg (VOA.TwoSeries.twoSeriesLevels n) r) d c) ≤
+        Nat.card { i // ↑(VOA.SocleEval.socleDegree ↑i.snd) = d ∧ c = -(2 * ↑↑i.fst) }
+@VOA.TwoSeries.TwoSeriesSocleSpectrum.transverse : ∀ {n : ℕ},
+  VOA.TwoSeries.TwoSeriesSocleSpectrum n →
+    ∀ (r : ℕ) (d : ℤ) (N : ℕ),
+      Disjoint
+        (VOA.SocleDual.sing (VOA.TwoSeries.grRho (VOA.TwoSeries.twoSeriesLevels n) r)
+          (VOA.TwoSeries.grDeg (VOA.TwoSeries.twoSeriesLevels n) r) d (-(2 * ↑N)))
+        (VOA.SocleDual.avoid (VOA.TwoSeries.grRho (VOA.TwoSeries.twoSeriesLevels n) r)
+          (VOA.TwoSeries.grDeg (VOA.TwoSeries.twoSeriesLevels n) r)
+          (VOA.TwoSeries.grCart (VOA.TwoSeries.twoSeriesLevels n) r) d N)
+VOA.TwoSeries.twoSeries_gradedUnitary_of_socleSpectrum : ∀ (n : ℕ),
+  VOA.GradedUnitary (VOA.TwoSeries.affineForm (VOA.TwoSeries.twoSeriesLevels n))
+      (VOA.TwoSeries.affineRealStructure (VOA.TwoSeries.twoSeriesLevels n))
+      (VOA.TwoSeries.affineFlag (VOA.TwoSeries.twoSeriesLevels n)) →
+    VOA.TwoSeries.TwoSeriesSocleSpectrum n →
+      VOA.VirGradedUnitarity.VirGradedUnitary (VOA.TwoSeries.twoSeriesLevels n).c
+        (VOA.TwoSeries.targetRealStructure (VOA.TwoSeries.twoSeriesLevels n))
+VOA.LevelOneUnitary.bUnitary : VOA.ConcreteHodge.Unitary VOA.ConcreteHodge.bForm VOA.ConcreteHodge.bRealStructure
+'VOA.LevelOneUnitary.bUnitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.auxiliaryGradedUnitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.creation_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.harmonicVacuumNormalized_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.harmonicCreationAdjoint_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.harmonicWordsReal_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.twoSeries_gradedUnitary_of_affine_hodgeFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.endpoint_oddZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.koszulResidual_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.rank_leadCohom_le_affineInvariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.twoSeries_gradedUnitary_of_affine_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.twoSeries_gradedUnitary_of_affine_invariants_gordon_final' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VOA.TwoSeries.twoSeries_affineInvariants_rank_le_socleWordCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VOA.TwoSeries.TwoSeriesSocleSpectrum.exists_duals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.twoSeries_gradedUnitary_of_socleSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Transport.modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Transport.grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Transport.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Transport.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Transport.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Transport.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Transport.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Transport.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Transport.original' depends on axioms: [propext, Classical.choice, Quot.sound]

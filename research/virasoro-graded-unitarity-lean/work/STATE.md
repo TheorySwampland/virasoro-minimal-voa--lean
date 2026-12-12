@@ -8,8 +8,9 @@
 * [原题中心荷的 Kac 公式](verification/Determinant.txt)和[逐权逐步精确维数](verification/ExactCount.txt)均已无条件通过。精确维数用于陪集转移中的 PBW 计数。它不能代替奇异子空间的秩界或正性。
 * [双向等价](verification/Comparison.txt)把全题与 LeanVOA 的 `VirGradedUnitary` 真正等同。[实准初级判据](verification/Residual.txt)给出等价的符号条件。两者都是归约。
 * [陪集的两端](verification/Coset.txt) 已实际核对。第一因子采用最大分次理想商上的修正滤过，辅助因子采用低于临界等级的普遍模和普通滤过，后者的分级幺正性无附加假设。
-* [第一因子的作用](verification/Factor.txt) 已在陪集使用的实际超顶点代数上核验。剩余的两个输入见 [Spectrum](../draft/Atlas28/Spectrum.lean) 与 [Actual](../draft/Atlas28/Actual.lean)。实际谱中的秩界和横截性分别供仿射正性与陪集转移使用。
-* [实际仿射商](verification/Conjugation.txt) 已完成紧共轭、商上的流作用和由[奇异秩界](verification/Rank.txt)到所有整数权、所有修正滤过步的分级幺正性。仍需实际取得该秩界并接入上游转移。[恢复说明](README.md)中的 `conjugation`、`current`、`comparison`、`residual`、`six` 使用已逐项核验的源码。[Link](verification/Link.txt) 已通过，恰有秩和转移两项待接。全称转移按最新窗口限额逐项继续，整套重放暂缓。未运行 Comparator。
+* [同一份谱的两次使用](verification/Transport.txt) 已把全题化为对每个正指标证明完整谱。该蕴涵在锁定工具链核对了 24 项传递公理，涵盖一级幺正性、Hodge 输入、Koszul 嵌入、不变量计数与转移。
+* [第一因子的作用](verification/Factor.txt) 已在陪集使用的实际超顶点代数上核验。余下谱的构造与最终接合见 [Spectrum](../draft/Atlas28/Spectrum.lean) 与 [Actual](../draft/Atlas28/Actual.lean)。实际谱中的秩界和横截性分别供仿射正性与陪集转移使用。
+* [实际仿射商](verification/Conjugation.txt) 已完成紧共轭、商上的流作用和由[奇异秩界](verification/Rank.txt)到所有整数权、所有修正滤过步的分级幺正性。仍需实际构造含秩界和横截性的谱。[恢复说明](README.md)中的 `conjugation`、`current`、`comparison`、`residual`、`six` 使用已逐项核验的源码。[Link](verification/Link.txt) 已通过，秩和转移两项均可由上述谱推出。全称转移按最新窗口限额逐项继续，整套重放暂缓。未运行 Comparator。
 
 ## 2026-12-12 UTC
 
@@ -169,15 +170,21 @@
 
 * [Coset](verification/Coset.txt) 于 08:22:37 通过。69 行，1.80 秒，四条定义相等及两项双向对照均已核验。12 项传递公理检查只见标准三项，含筛选最高向量、仿射真空行列式的消失阶、无墙引理、低于临界等级的普遍模分级幺正性以及实际辅助因子。
 * 自 08:07 节点新增 137 件上游文件、21,810 行，142 次命令实耗 350.08 秒，含排队 352.28 秒，成功合计 337.12 秒，最大驻留 2,306,703,360 字节，最高 footprint 621,213,440 字节。补回双数求值、复数有理代数、两件多元多项式减法和实部求和的直接依赖。累计上游 507 件、145,423 行，本地 54 件、9,993 行，扣除抽取为 51 件、9,164 行。
-* [矩阵支线](matrix.py) 只需通用行列式引理。[严格性支线](squeeze.py) 按维数比较的实际方向，仅需上界。前者的仿射部分已核验，后者及切片调用待验。缩减候选静态闭包 874 件，已核验其中 504 件。其余三个上游文件服务于既有低权或短入口。完整核验仍需 [Transport](../draft/Atlas28/Transport.lean) 和 [Spectrum](../draft/Atlas28/Spectrum.lean)。
+* [矩阵支线](matrix.py) 只需通用行列式引理。[严格性支线](squeeze.py) 按维数比较的实际方向，仅需上界。前者的仿射部分已核验，后者及切片调用待验。缩减候选静态闭包 874 件，已核验其中 504 件。其余三个上游文件服务于既有低权或短入口。完整核验仍需 [Transport](../output/Atlas28/Transport.lean) 和 [Spectrum](../draft/Atlas28/Spectrum.lean)。
 
 ## 08:33 UTC 内存压力恢复点
 
 * 08:26:27 与 08:26:35 在独立目录中分别编译、导出 72201c4 的原题，见[验收过程](verification/judge.json)。原题定义和声明与该提交逐字节一致。题面的占位只在独立题面编译时出现，解答的查找路径不含题面对象。导出量 29,586,642 字节。尚未比较解答。
 * 08:32:54 已完成 `TwoSeriesHodge`。从 08:22 节点新增 73 件、17,102 行。73 次全部成功，实耗 316.74 秒，含排队 317.93 秒，最大驻留 2,442,149,888 字节，最高 footprint 599,399,736 字节。最慢一件 `TwoSeriesCoset` 52.08 秒。已核验 580 件上游文件、162,525 行，其中原版 477 件、分叉 35 件、本端整理 60 件、拆分 8 件。主线 874 件中已核验 577 件，待验 297 件。
-* 当时共享机内存压力升为 2，已停新增，所有运行中的检查均已自然结束。恢复后依次检查 `TwoSeriesHodgeBG`、`TwoSeriesSocleDual`、[Transport](../draft/Atlas28/Transport.lean)、`TwoSeriesArakawaUnconditional`，再验 [Spectrum](../draft/Atlas28/Spectrum.lean)、[Actual](../draft/Atlas28/Actual.lean) 和总入口。上游用 [forward.py](forward.py) 在每件前重查系统压力与队列。
+* 当时共享机内存压力升为 2，已停新增，所有运行中的检查均已自然结束。恢复后依次检查 `TwoSeriesHodgeBG`、`TwoSeriesSocleDual`、[Transport](../output/Atlas28/Transport.lean)、`TwoSeriesArakawaUnconditional`，再验 [Spectrum](../draft/Atlas28/Spectrum.lean)、[Actual](../draft/Atlas28/Actual.lean) 和总入口。上游用 [forward.py](forward.py) 在每件前重查系统压力与队列。
 
 ## 08:39 UTC 内存压力恢复点
 
 * 在压力恢复正常后，先单独完成 `TwoSeriesAssembly`，再按段完成实际流模实结构的 `TwoSeriesHodgeBG` 及鬼系统共轭到 `BRSTConjIdentityRhoD`。08:39:22 后检查发现压力又升为 2，暂停新增。下一件 `BRSTConjIdentityCubic`，对应 `TwoSeriesHodgeInputs` 的 15 件剩余依赖。
 * 34 次上游检查全部通过，净增 9,976 行，实耗 160.97 秒，含队列 165.12 秒，最大驻留 2,444,197,888 字节，最高 footprint 499,999,952 字节。共验 614 件上游源码，其中 510 件为原版字节、36 件为兼容分叉、60 件为本端整理、8 件为拆分。主线 874 件已验 611 件，余 263 件。08:35 重查两个公开仓的 HEAD 均未变。所有 215 个直接 mathlib 导入均有 4.37.0-rc1 缓存。
+
+## 08:56 UTC 接续
+
+* [Transport](verification/Transport.txt) 通过，94 行，2.39 秒，无警告。24 项公理查询均在许可范围内。其 `original` 只要求各正指标的完整奇异谱，结论含原始的所有奇参数、权和长度。已核对上游第一因子分次商的作用、权空间和奇异子空间与本端构造定义相等。见[双语说明的中文部分](transition.md)和[英文部分](argument.md)。
+* 自 08:39 节点新增上游 81 件、22,662 行。83 次尝试合计 460.86 秒，含队列 462.14 秒，成功用时 401.11 秒，最大驻留 2,514,223,104 字节，最高 footprint 578,301,848 字节。`SymbolModelJetDual` 补入导子李括号的直接依赖，先在生成元上证明等式再用乘积法则，见 [compat.py](compat.py)。已验上游 695 件、195,163 行。原版 578 件、分叉 43 件、本端整理 66 件、拆分 8 件。已验本端模块 55 件、10,087 行，扣除上游抽取为 52 件、9,258 行。
+* `transport --port` 恢复的上游子图为 683 件。完整解答的 874 件中已验 692 件，余 182 件。先按段核验 `TwoSeriesStrictEndpoint` 的 118 件新依赖，再接特征标、射流与切片。完整题面已隔离导出，尚未导出解答或运行比较。

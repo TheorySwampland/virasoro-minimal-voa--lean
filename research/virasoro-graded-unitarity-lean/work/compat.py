@@ -29,4 +29,22 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 """)
     add('AffineSl2FockTopMatrices','Mathlib.Algebra.MvPolynomial.CommRing')
+    add('SymbolModelJetDual','Mathlib.RingTheory.Derivation.Lie')
+    update('SymbolModelJetDual','''  | mul_X p x hp =>
+    rw [Derivation.leibniz, map_mul, Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add,
+      map_mul, map_mul, hp, smul_eq_mul, smul_eq_mul]
+    congr 1
+    obtain ⟨b, j⟩ := x
+    congr 1
+    fin_cases b
+    · simp [jetDerVal, killU_shiftVar_zero]
+    · simp [jetDerVal, killU_shiftVar_one]''','''  | mul_X p x hp =>
+    -- Atlas 28 checks the identity on a generator before the product rule.
+    have hx : killU (jetDer (2, m) (X x)) = jetDer (2, m) (killU (X x)) := by
+      obtain ⟨b, j⟩ := x
+      fin_cases b
+      · simp [jetDerVal, killU_shiftVar_zero]
+      · simp [jetDerVal, killU_shiftVar_one]
+    rw [Derivation.leibniz, map_mul, Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add,
+      map_mul, map_mul, hp, smul_eq_mul, smul_eq_mul, hx]''')
     return changes

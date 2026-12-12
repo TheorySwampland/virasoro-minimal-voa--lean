@@ -64,6 +64,11 @@ end Atlas28
 
 #check @Atlas28.actual_spectrum
 #check @Atlas28.actual_rank
+#print axioms VOA.TwoSeries.SliceMap.twoSeries_sliceArakawa
+#print axioms VOA.TwoSeries.DSSlice.twoSeriesModelDetects_of_dsSlice
+#print axioms VOA.TwoSeries.ModelChar.twoSeriesModelCharacter_all
+#print axioms VOA.TwoSeries.StrictModel.twoSeriesSocleModel_of_strict
+#print axioms VOA.TwoSeries.StrictModel.HighEndpoint.modelSocleMembership_of_jetPoincare
 #print axioms Atlas28.actual_spectrum
 #print axioms Atlas28.actual_rank
 #print axioms Atlas28.gap_on_representative

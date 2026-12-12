@@ -6,9 +6,10 @@
 
 | 模块 | 结论与检验 |
 | --- | --- |
+| [Transport](Atlas28/Transport.lean) | [由完整奇异谱得到原题](../work/verification/Transport.txt)。同一谱的秩界给出仿射正性，横截性与秩界共同给出陪集转移。 |
 | [Coset](Atlas28/Coset.lean) | [陪集转移两端的定义相等](../work/verification/Coset.txt)，包括紧实结构、两套滤过和辅助因子的无条件分级幺正性。 |
 | [Factor](Atlas28/Factor.lean) | [陪集的第一因子](../work/verification/Factor.txt)。全部整数流模与原仿射商的流模按定义相等，实结构相容。 |
-| [Link](Atlas28/Link.lean) | [从两项上游输入到原结论](../work/verification/Link.txt)，固定 `twoSeriesLevels (t+1)`，包含指标一。尚需证成秩界与陪集转移。 |
+| [Link](Atlas28/Link.lean) | [从两项上游输入到原结论](../work/verification/Link.txt)，固定 `twoSeriesLevels (t+1)`，包含指标一。两个输入分别是奇异秩界和陪集转移。 |
 | [ExactCount](Atlas28/ExactCount.lean) | [精确的滤过维数](../work/verification/ExactCount.txt)，所有奇数 $q\ge5$ 及全部 $h,p$，在题面同权径向根所定义的商上。 |
 | [Determinant](Atlas28/Determinant.lean) | [原题中心荷的 Kac 行列式](../work/verification/Determinant.txt)，所有正参数、任意复最高权和所有相对层数。 |
 | [Count](Atlas28/Count.lean) | [商维数与奇异标号](../work/verification/Count.txt)给出每步以及全商的维数上界。逐权总维数下界与逐步等式等价。 |
