@@ -1,0 +1,32 @@
+# 证明对照
+
+以原题参数 $Q$ 记自然数奇数，$Q=2t+5$，仿射指标 $m=t+1$。仿射层的电荷用 $c$，Virasoro 中心荷用 $c_Q$。保留 [原证明](../input/atlas/attempt/20261211-filtered-sign/proof.md)、[接口](../input/atlas/attempt/20261211-filtered-sign/interface.md) 与[审查](../input/review/virasoro-proof.md) 的区分。以下是数学对应，编译证据单见[状态](STATE.md)。
+
+## 商与平面型
+
+| 原稿位置 | Lean 入口 | 精确范围 |
+| --- | --- | --- |
+| 接口稿，真空词的递归余量 | [VacuumData.commute_eq、vacuumMoment_go_eq、matrixElement_eq](../output/Atlas28/Moment.lean) | 对任意整数模列、任意插入成立。首负模由伴随杀真空。余量不小于词长即可，扫过的前缀保持正序。 |
+| 接口稿，字的线性延拓 | [realize_range、pairing_op_eq、nullAt_iff_orthogonal](../output/Atlas28/State.lean) | 对任意可能线性相关的字族。第一槽系数 $x$，第二槽系数 $\bar y$。径向根测试包括所有同权字。 |
+| 接口稿，式 (7) | [planeEntry_eq](../output/Atlas28/Moment.lean)、[PlaneData.op_form](../output/Atlas28/Plane.lean) | $D=L_{-1}$，$E=L_1$，$T_h=\sum_{s=0}^h D^sE^s/(s!)^2$，用 $\beta(T_hx,\rho y)$ 计算原平面型。 |
+| 接口稿，两个全局模保步 | [VacuumData.shift_word_mem](../output/Atlas28/Shift.lean)、[wordSpan_finite、rho_mem_wordSpan](../output/Atlas28/WordFinite.lean) | $L_1$ 遇首个 $L_{-2}$ 时用同一归纳处理 $L_{-1}$。每个滤过步由有界字母表上有界长度的字张成。 |
+| 接口稿，式 (7) 后的逐层定号 | [PlaneData.op_surjective、layer_pos、step_nondegenerate](../output/Atlas28/Plane.lean) | 以长度作归纳。前步上 $T_h$ 满射，把平面测试还原为径向测试。每个 $E^j$ 保持径向层，乘符号后各项非负，第零项严格正，遂得新步单射且满射。无需假设前步或当步平面非退化。 |
+| 原题两条量词 | [RealVacuum.of_radial、null_iff_of_radial](../output/Atlas28/Bridge.lean) | 要求真实表示公理及所有权上到当前步的径向层符号。显式给出 $\mathrm{NullAt}\iff\pi a=0$。任意奇参数的仿射输入仍待接。 |
+| 实际简单 Virasoro 商 | [Virasoro.span_eq、null_iff、of_graded_unitary](../draft/Atlas28/Virasoro.lean)与[独立的 through_two](../draft/Atlas28/ThroughTwo.lean) | 直接以 LeanVOA 的 $\mathrm{VirUniv}\,/\,\mathrm{maxIdealVir}$、$\mathrm{Bsimp}$、$\mathrm{virGradedFlag}$ 和实结构实例化。用上游的长度受控插入覆盖任意顺序，另用 Li 的根定理识别原商。 |
+| 参数与转移 | [from_affine](../draft/Atlas28/Transfer.lean) | 对 $t\ge0$ 取上游的最终转移。$Q=5$ 时仿射指标为 1。 |
+
+## 仿射端
+
+使用 $e,f,H$ 与其对偶 $f,e,H/2$，将 $1,1,1/2$ 保留为正权重。$G(v,w)=(-1)^p\beta(\rho v,w)$ 遵从上游的第一槽反线性约定，平面型中反过来对第二槽施加共轭。两者在对角上由 $\beta$ 对称性一致。详见[投影接口](../draft/square/interface.md)。
+
+| 原稿位置 | Lean 入口 | 内容 |
+| --- | --- | --- |
+| (1)–(2) | [Socle.inversions_le、degree_le、gap_of_label_count](../draft/Atlas28/Height.lean) | 逆序对 $(i,j)$ 送至阈值 $x_i$ 及同一对上的单射。逐阈值消去 $c_t^2$，得 $h\le j+(m-1)j(j+1)$，包括 $m=1$。 |
+| 实际奇异空间 | [actual_spectrum、actual_gap、gap_on_representative](../draft/Atlas28/Spectrum.lean) | 用切片检测、角色界和排列理想输入得到严格模型。以最低权、任意复电荷调用 $\mathrm{rank\_le}$，由非零符号抽出标号和自旋，不用仿射幺正性。 |
+| (3) | [SugawaraSum](../draft/Atlas28/SugawaraSum.lean) | 以两个半区间处理负模与正模，保留零模的 $1/2$，权 $t\le h$ 使用同一个上界 $h$。 |
+| 限制根与归纳 | [CurrentData.separated、by_weight](../draft/Atlas28/Induction.lean) | 限制根的正流像位于同层低权，平方和为零。从简单商正流公共核为零推出当权限制分离，之后才取投影。 |
+| (4)–(5) | [Square.contraction、square_identity、neg_energy_nonneg](../output/Atlas28/Square.lean) | 指标取全矩形，混合交换仅用于先降权的向量。换元和对偶颜色的转置关系消去两个额外和。 |
+| (6) 与最低权版本 | [exists_negative_lowest_real](../output/Atlas28/Lowest.lean)、[Lowest.LayerSign.positive](../draft/Atlas28/LowestSign.lean) | 以 $a+b$ 为内积，取负 Rayleigh 特征空间，再取最低电荷。用缩放后的特征向量等式，不除以 Casimir 差，覆盖零差。 |
+| 余核与最低权计数 | [CurrentData.kill_horizontal、singular、all_weights](../draft/Atlas28/Affine.lean) | 降层全零时只用 $H_0$ 的像落入前步与负流像之和。保层全零时仅对非零最低权符号调用计数。 |
+
+所有带显式假设的普通定理只能在相应前提另获证明后用于原题。上游自述、公理输出、当前机器的实际编译结果和 Comparator 验收分别记录。

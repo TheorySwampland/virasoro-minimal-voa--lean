@@ -1,0 +1,7 @@
+{
+  "challenge_module": "ResearchAtlas.Atlas0028VirasoroGradedUnitarity.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["ResearchAtlas.Atlas0028VirasoroGradedUnitarity.graded_unitary"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

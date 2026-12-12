@@ -1,0 +1,28 @@
+# 源码恢复和核验
+
+命令从单元根目录执行。依 [ENTRY](../ENTRY.md) 的实时资源约束，当前只允许必要的单项短验收。下述恢复操作只检查输入、哈希和导入路径，不执行 Lean 或联网。
+
+## 源码
+
+`uv run --no-project python work/restore.py <stage>` 核对所有输入 SHA-256、锁定版无占位的定义、mathlib 及其传递版本、最终声明原文和 1,302 个上游源文件。加 `--directory <name>` 时，生成 `work/cache/<name>/` 新源码树，写入逐模块依赖顺序 `order.txt`。同名目录不会覆盖。选择本机已有缓存时，可加 `--overrides output/.lake/package-overrides.json`，脚本按清单核对 Git 修订。新环境不传该参数即可使用原 Lake 锁文件。
+
+| stage | 入口 | 是否需要外部 LeanVOA 文件 |
+| --- | --- | --- |
+| `checked` | [Atlas28](../output/Atlas28.lean) | 无 |
+| `affine` | [Affine](../draft/Atlas28/Affine.lean)、[Height](../draft/Atlas28/Height.lean)、[SugawaraSum](../draft/Atlas28/SugawaraSum.lean) | 无。候选抽象归纳，不含实际 VOA |
+| `two` | [ThroughTwo](../draft/Atlas28/ThroughTwo.lean) | 单元内 114 个模块，沿用删节的 `VirasoroSelfDual` |
+| `solution` | [Solution](../draft/Solution.lean) | 单元内原版 1,300 个模块，包括原版 `VirasoroSelfDual`。排除只为长度二独立验收而加的两个模块 |
+
+原目录用 [lean-toolchain](../output/lean-toolchain)、[lakefile.toml](../output/lakefile.toml) 与 [lake-manifest.json](../output/lake-manifest.json) 固定构建。保留 `mathlib` 及其所有依赖，删除未被 #28 导入的 `constructive_qft_comparator` 依赖。脚本从未把 Lean 4.35 的 olean 注入 4.37。LeanVOA 原版及其许可证在 [input](../input/README.md) 内。工程无需访问私仓才能恢复源码。
+
+`work/prepare.py`、`work/trim.py` 和 `work/pack.py` 记录初次上游筛选、裁剪和归档过程。日常恢复只需 `work/restore.py`。若要重查原始归档，只在新的副本中复现初次过程，以免覆盖后续移植。
+
+## 编译
+
+已有共享缓存时，在原单元用 `uv run --no-project python work/serial.py <module>` 检查一个源模块，如 `Atlas28.Bridge`。该脚本只将锁和低优先级前缀加在实际 Lean 命令上，禁止再套锁。用 `--draft` 时读取 `draft/`，把 olean 放在独立的 `draft/.lake/`，不会加入已验收模块的搜索路径。`Audit` 指向[部分结论检查](Audit.lean)，`Audit --draft` 指向[未来的整题检查](../draft/Audit.lean)。每次退出都记录排队加运行秒数、实际命令墙钟秒数、CPU 和内存，临时日志在 `work/cache/`。
+
+在恢复的独立源码树中，常规环境下用 `lake build` 构建其入口，用 `lake env lean -j1 Audit.lean` 复核已附的审计入口。大规模依赖或复跑须先按 Owner 调度取得窗口，本机应按 `order.txt` 每次只取一个模块，在各项实际命令上加 [ENTRY](../ENTRY.md) 的前缀，不把全工程放在同一次持锁中。带缓存的直接 Lean 验收与从清洁源码重建分别记录。
+
+## Comparator
+
+仅 `solution` 阶段包含原题文件，题面模块与解答模块分别导出。使用 `lake comparator --config comparator.json --json`，允许公理只有 `propext`、`Classical.choice` 和 `Quot.sound`。在本机 macOS，依原仓[核验说明](https://github.com/ACACIA0047/research-atlas-comparator/blob/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/workflow/formalization.md#verification)，可信本地解答可加 `--inadvisably-no-sandbox`。须区分清洁构建、是否有沙箱、是否运行额外检查器，记录 JSON 中的真实判定。源码哈希一致和 Lean 编译成功均不能替代此项。
