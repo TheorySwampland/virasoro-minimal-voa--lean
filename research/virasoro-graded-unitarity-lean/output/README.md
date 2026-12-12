@@ -6,6 +6,8 @@
 
 | 模块 | 结论与检验 |
 | --- | --- |
+| [ThroughTwo](Atlas28/ThroughTwo.lean) | [两条原结论及商上版本](../work/verification/ThroughTwo.txt)已在全部奇数 $q\ge5$、所有权的 $p\le2$ 或 $\lfloor h/2\rfloor<p$ 上通过，特别包括 $h\le5$ 的所有步。使用 115 个上游文件。 |
+| [Virasoro](Atlas28/Virasoro.lean) | [实际商到原题](../work/verification/Virasoro.txt)在所有权和步上成立。整题转移仍需上游 `VirGradedUnitary` 前提。 |
 | [OneMoment](Atlas28/OneMoment.lean) | [原题两项测试](../work/verification/OneMoment.txt)已覆盖全部 $q\ge5$ 的 $p\le1$ 和 $h\le3$ 两个范围的并集。 |
 | [Exhaustive](Atlas28/Exhaustive.lean) | [任意参数的零测试等价](../work/verification/Exhaustive.txt)。$p\ge\lfloor h/2\rfloor$ 时给出原题第一条，$p>\lfloor h/2\rfloor$ 时给出两条。该独立入口另用 LeanVOA 的 14 个原文件。 |
 | [Descent](Atlas28/Descent.lean) | [商与实结构](../work/verification/Descent.txt)证明原题的两个代表元测试与相应商上命题等价，平面型在整个同权商上非退化。 |

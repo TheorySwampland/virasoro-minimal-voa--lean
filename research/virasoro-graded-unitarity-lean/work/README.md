@@ -18,8 +18,9 @@
 | `compact` | [Compact](../output/Atlas28/Compact.lean) | 11 个上游文件，含实结构的上游定义 |
 | `zero` | [Wakimoto](../draft/Atlas28/Wakimoto.lean) | 29 个上游文件，净增 11 项。任意截断上界的零模公式 |
 | `current` | [AffineStep](../draft/Atlas28/AffineStep.lean) | 80 个上游文件，与短入口共用 54 项，净增 26 项。目标为给定紧实结构的流作用与奇异符号界时在实际仿射商上完成归纳 |
-| `through` | [ThroughTwo](../draft/Atlas28/ThroughTwo.lean) | 与本机当前小段验收一致。115 个模块，含分次型拆分、七份兼容改动与自对偶删节 |
-| `two` | [ThroughTwo](../draft/Atlas28/ThroughTwo.lean) | 单元内 114 个模块，沿用删节的 `VirasoroSelfDual` |
+| `virasoro` | [Virasoro](../output/Atlas28/Virasoro.lean) | 99 个上游模块，不需要长度二符号结论。实际原商、实结构、严格前步、平面型与全参数条件转移 |
+| `through` | [ThroughTwo](../output/Atlas28/ThroughTwo.lean) | 与本机当前小段验收一致。115 个模块，含分次型拆分、七份兼容改动与自对偶删节 |
+| `two` | [ThroughTwo](../output/Atlas28/ThroughTwo.lean) | 单元内 114 个模块，沿用删节的 `VirasoroSelfDual` |
 | `solution` | [Solution](../draft/Solution.lean) | 单元内原版 1,300 个模块，包括原版 `VirasoroSelfDual`。排除只为长度二独立验收而加的两个模块 |
 
 对 `two` 和 `solution` 加 `--port`，即可同时核对 [4.37 分叉](../input/port/NOTICE.md) 的全部 Git blob 并应用该入口用到的兼容改动。其做法是逐文件核对原始行，逆序应用 [差分](../input/port/change.json)，复原 `VOA.Maintained` 导入路径以核对 Git blob，最后按原 LeanVOA 模块名输出，文件首部注明改动。仅 `VOA` 库沿用该分叉的 `allowNonModules` 和 2,000,000 心跳上限。编译选项不影响核验所允许的公理。本机单独排队时仍须逐模块安排。恢复 `solution` 不加 `--port` 可以获取原版基线。两者都不改动 `output/`。

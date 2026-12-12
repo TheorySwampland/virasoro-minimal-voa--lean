@@ -17,7 +17,11 @@ The [plane argument](../output/Atlas28/Plane.lean) works with finite-dimensional
 
 Surjectivity of $T_h$ on earlier steps now converts a plane test $\beta(T_hx,y)=0$ into a radial test $\beta(x,z)=0$ for every $z=T_h y$ there. If $T_h x=0$, the resulting radial layer sign forces $x=0$. Finite dimension gives surjectivity on the current step. This is induction on length, including zero and repeated steps. It yields `step_nondegenerate` and `layer_pos` without assuming nondegeneracy of the plane form. For the identification of the homogeneous kernel, every weight-$h$ word has length at most $h$. The forward direction uses all those tests, and the reverse direction is linearity.
 
-The [actual quotient adapter](../draft/Atlas28/Virasoro.lean) is a separate obligation. It uses the normalized simple form `Bsimp`, the quotient image of the sorted span and LeanVOA's length-preserving insertion theorem. In the comparison of layers, the conjugation appears on the first input in LeanVOA. Symmetry of the bilinear form identifies its signed diagonal with the diagonal used here. The formula for general complex representatives still has the conjugation on the second input.
+The [actual quotient adapter](../output/Atlas28/Virasoro.lean) has been checked on the pinned toolchain. It uses the normalized simple form `Bsimp`, the quotient image of the sorted span and LeanVOA's length-preserving insertion theorem. In the comparison of layers, the conjugation appears on the first input in LeanVOA. Symmetry of the bilinear form identifies its signed diagonal with the diagonal used here. The formula for general complex representatives still has the conjugation on the second input.
+
+## The length-two result
+
+[ThroughTwo](../output/Atlas28/ThroughTwo.lean) instantiates the preceding argument with LeanVOA’s boundary real structure at $q=2n+1$, $n\ge2$. The upstream theorem supplies the radial signs at lengths zero, one and two for every weight. These signs suffice for both Atlas assertions in this range. [The checked types](verification/ThroughTwo.txt) include the original tests on representatives and their quotient formulation. The separate stabilization argument also settles all $p>\lfloor h/2\rfloor$. These cases cover every step up to weight five.
 
 ## A direct check of the first two steps
 

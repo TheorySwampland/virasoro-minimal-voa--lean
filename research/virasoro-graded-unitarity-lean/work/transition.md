@@ -12,8 +12,12 @@
 | 接口稿，两个全局模保步 | [VacuumData.shift_word_mem](../output/Atlas28/Shift.lean)、[wordSpan_finite、rho_mem_wordSpan](../output/Atlas28/WordFinite.lean) | $L_1$ 遇首个 $L_{-2}$ 时用同一归纳处理 $L_{-1}$。每个滤过步由有界字母表上有界长度的字张成。 |
 | 接口稿，式 (7) 后的逐层定号 | [PlaneData.op_surjective、layer_pos、step_nondegenerate](../output/Atlas28/Plane.lean) | 以长度作归纳。前步上 $T_h$ 满射，把平面测试还原为径向测试。每个 $E^j$ 保持径向层，乘符号后各项非负，第零项严格正，遂得新步单射且满射。无需假设前步或当步平面非退化。 |
 | 原题两条量词 | [RealVacuum.of_radial、null_iff_of_radial](../output/Atlas28/Bridge.lean) | 要求真实表示公理及所有权上到当前步的径向层符号。显式给出 $\mathrm{NullAt}\iff\pi a=0$。任意奇参数的仿射输入仍待接。 |
-| 实际简单 Virasoro 商 | [Virasoro.span_eq、null_iff、of_graded_unitary](../draft/Atlas28/Virasoro.lean)与[独立的 through_two](../draft/Atlas28/ThroughTwo.lean) | 直接以 LeanVOA 的 $\mathrm{VirUniv}\,/\,\mathrm{maxIdealVir}$、$\mathrm{Bsimp}$、$\mathrm{virGradedFlag}$ 和实结构实例化。将上游长度受控插入移植到任意目标 VOA，见 [Boundary.span_eq_image](../output/Atlas28/Boundary.lean)。另用 Li 的根定理识别原商。 |
+| 实际简单 Virasoro 商 | [Virasoro.span_eq、null_iff、of_graded_unitary](../output/Atlas28/Virasoro.lean)与[独立的 through_two](../output/Atlas28/ThroughTwo.lean) | 直接以 LeanVOA 的 $\mathrm{VirUniv}\,/\,\mathrm{maxIdealVir}$、$\mathrm{Bsimp}$、$\mathrm{virGradedFlag}$ 和实结构实例化。将上游长度受控插入移植到任意目标 VOA，见 [Boundary.span_eq_image](../output/Atlas28/Boundary.lean)。另用 Li 的根定理识别原商。 |
 | 参数与转移 | [from_affine](../draft/Atlas28/Transfer.lean) | 对 $t\ge0$ 取上游的最终转移。$Q=5$ 时仿射指标为 1。 |
+
+## 已验的长度二边界
+
+[原题测试](verification/ThroughTwo.txt)的 `through_two` 中 $q=2n+1$，$n\ge2$，取 `boundaryVirasoroRealStructure n`。由 `boundary_gradedUnitaryThroughTwo` 得出每个整数权里前三级 $0,1,2$ 的层符号。平面步骤只消耗这些层符号。配合不带参数限制的 [graded_unitary_stabilized](../output/Atlas28/Exhaustive.lean)，`two_or_stabilized` 覆盖 $p\le2$ 或 $p>\lfloor h/2\rfloor$，`through_weight_five` 覆盖 $h\le5$ 的任意步。`two_on_quotient` 独立保留同权商上的两个测试，其范围是 $p\le2$。
 
 ## 直接核对真空和单字
 

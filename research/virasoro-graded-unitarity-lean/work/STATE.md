@@ -2,6 +2,11 @@
 
 目标仍为[完整原题](../input/comparator/Challenge.lean)。尚未提交 Comparator 验收。
 
+## 当前入口
+
+* 固定题面和全题候选见 [ENTRY](../ENTRY.md) 与 [Solution](../draft/Solution.lean)。已证明范围见[两条原结论的真实打印](verification/ThroughTwo.txt)。对所有奇数 $q\ge5$，两条同时只余 $3\le p\le\lfloor h/2\rfloor$。第一条已覆盖 $p=\lfloor h/2\rfloor$。完整全题转移和 Comparator 未验。
+* 短入口 115 个上游模块与 [Virasoro](../output/Atlas28/Virasoro.lean)、[ThroughTwo](../output/Atlas28/ThroughTwo.lean) 已按模块通过。按[恢复说明](README.md)复原 `through`。准许接续的仅为嵌入 [current](../draft/Atlas28/AffineStep.lean) 的小范围。见下方最新时间记录。
+
 ## 2026-12-12 UTC
 
 * 03:22 开始。核对题面、原稿、审查及网上源码。首批使用本机固定 mathlib 路径覆盖，未找到现成 LeanVOA olean。原题定义单独由 Lake 编译成功，2.8 秒，2,029 个任务只新构建 1 个。
@@ -97,3 +102,9 @@
 * [Separation](../output/Atlas28/Separation.lean) 在 05:47:08 编译通过，6.44 秒，60 行。见[简单目标分离与正流核](verification/Separation.txt)，两条本地和两条上游定理只用允许的三项公理。[Compact](../output/Atlas28/Compact.lean) 在 05:53:38 编译通过，4.90 秒，115 行。[三项实际结论](verification/Compact.txt)由流真空生成与伴随推出，其中对合与共轭公式还需实结构的流作用。已编译本地证明 25 个模块，6,396 行。
 * `VirasoroLengthTwoArithmetic` 原版直接导入 `Mathlib`，本机实耗 28.67 秒、最大驻留 3,368,566,784 字节。保持声明与证明不变换为八个具体导入，实耗 3.30 秒、1,394,868,224 字节。两次负载不同。后续 `VirasoroLengthTwoTowers` 首次提示缺少正交族线性无关引理，补导 `Mathlib.LinearAlgebra.BilinearForm.Orthogonal` 后通过。两件原版文件另存 [input](../input/README.md)。缩减候选为 1,095 项、308,991 行，直接依赖的 231 个 mathlib 模块均有本机对象。兼容原结构可复用候选数更新为 93。
 * 短入口已编译 105/115，当前成功轮次合计 452.54 秒。05:59 UTC 协调端同意在 96 项净余全部完成后接续额外 26 项。通过 [prepare_current.py](prepare_current.py) 静态校验，完整仿射小入口 80 个上游模块，54 个复用，新增 26 个、12,260 行。未开始该批次。上游移植的 [20 条声明](README.md) 共 297 行含文件头与检查命令，另计。实际商上的 [of_gap](../draft/Atlas28/AffineStep.lean) 和边界的 [affine_input](../draft/Atlas28/Actual.lean) 是待验源码。大规模转移和 Comparator 仍未启动。
+
+## 06:10 UTC 接续
+
+* 06:04:17 [Virasoro](verification/Virasoro.txt) 的实际字与商映射、滤过步、严格前步、实结构、平面型和条件转移全部通过，138 行，2.98 秒，十项公理查询均只含允许三项。单独恢复 `virasoro` 需要 99 个上游模块。
+* 06:07:46 完成 115/115，短入口上游共 44,015 行。05:06:15 至 06:07:46 的净增 96 项共 98 次命令，实跑 470.99 秒，计入排队 475.47 秒。驻留峰值 3,368,566,784 字节，最高内存占用指标 643,465,960 字节，均出现在改导入前的算术模块。全 115 项按各自最后一次成功计 527.81 秒。由原始归档恢复 `through` 的 115 个上游源码文件均逐字吻合。该项是单模块验收及源码比较，未执行整套清洁重建。
+* 06:10:03 [ThroughTwo](verification/ThroughTwo.txt) 通过，64 行，4.33 秒，驻留峰值 1,941,585,920 字节。含上游长度二结论的五条公理查询全为 `propext`、`Classical.choice`、`Quot.sound`。已验 27 个本地模块，6,598 行。全题仍待接，不以这些局部定理替代。

@@ -200,12 +200,12 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
             if __package__: from .current_word import NAME,extract
             else: from current_word import NAME,extract
             selection=extract(lib)
-    if stage in ('connection','model','through','separation','compact'):
+    if stage in ('connection','model','through','virasoro','separation','compact'):
         if __package__: from .partition import split
         else: from partition import split
         ported,changes=port_snapshot(lib)
         factored=split(lib,ported)
-        if stage in ('through','separation'):
+        if stage in ('through','virasoro','separation'):
             for m in (ROOT/'work/virasoro.txt').read_text().splitlines():
                 f=source(m)
                 if f in changes and f not in factored:
@@ -214,12 +214,12 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
         for n,data in factored.items():
             if (OUT/n).read_bytes()!=data: raise ValueError(f'changed core partition {n}')
             lib[n]=data
-    if stage in ('two','through'):
+    if stage in ('two','through','virasoro'):
         if __package__: from .narrow import selfdual,SELF
         else: from narrow import selfdual,SELF
         lib[SELF]=selfdual(lib[SELF].decode()).encode()
         if lib[SELF]!=(OUT/SELF).read_bytes(): raise ValueError(SELF)
-    if stage=='through':
+    if stage in ('through','virasoro'):
         if __package__: from .narrow import ARITH,arithmetic,direct
         else: from narrow import ARITH,arithmetic,direct
         lib[ARITH]=arithmetic(lib[ARITH].decode()).encode()
@@ -228,6 +228,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
             if data!=(OUT/n).read_bytes(): raise ValueError(n)
             lib[n]=data
     roots={'checked':['Atlas28'],'compact':['Atlas28.Compact'],'bottom':['Atlas28.Bottom'],'separation':['Atlas28.Separation'], 'two':['Atlas28.ThroughTwo'],'through':['Atlas28.ThroughTwo'],
+           'virasoro':['Atlas28.Virasoro'],
            'exhaustive':['Atlas28.Descent'],'connection':['Atlas28.Boundary'],'model':['Atlas28.Realization'],
            'affine':['Atlas28.Affine','Atlas28.Symbol','Atlas28.SugawaraSum'],
            'zero':['Atlas28.Wakimoto'],'current':['Atlas28.AffineStep'],
@@ -279,7 +280,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
     (dest/'VOA').mkdir(exist_ok=True)
     for n in ('LICENSE','NOTICE.md'):
         shutil.copyfile(OUT/'VOA'/n,dest/'VOA'/n)
-    if port or stage in ('connection','model','through','separation','compact'):
+    if port or stage in ('connection','model','through','virasoro','separation','compact'):
         shutil.copyfile(SRC/'port/NOTICE.md',dest/'VOA/PORT.md')
         with (dest/'VOA/NOTICE.md').open('a') as notice:
             notice.write('\nCompatibility edits and provenance are listed in [PORT.md](PORT.md).\n')
@@ -301,7 +302,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
         with (dest/'VOA/NOTICE.md').open('a') as f: f.write(NOTICE)
     if stage!='solution':
         (dest/'Audit.lean').write_text(audit_source(files))
-    write_readme(dest,stage,roots,total,port or stage in ('connection','model','through','separation','compact'))
+    write_readme(dest,stage,roots,total,port or stage in ('connection','model','through','virasoro','separation','compact'))
     if overrides:
         # The user may supply a verified local cache. Its package names must match.
         spec=json.loads(Path(overrides).read_text())
@@ -321,7 +322,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','model','two','through','bottom','separation','compact','zero','current','solution'])
+    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','model','two','through','virasoro','bottom','separation','compact','zero','current','solution'])
     parser.add_argument('--directory',help='new directory name under work/cache')
     parser.add_argument('--overrides',type=Path,help='optional existing package-overrides.json')
     parser.add_argument('--port',action='store_true',help='apply the checked source diff from the Lean 4.37 fork')

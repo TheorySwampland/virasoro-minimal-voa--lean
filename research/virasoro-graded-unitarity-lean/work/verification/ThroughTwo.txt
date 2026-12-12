@@ -1,0 +1,77 @@
+Atlas28.Virasoro.through_two : ∀ (q : ℕ),
+  5 ≤ q →
+    Odd q →
+      ∀ (h p : ℕ),
+        p ≤ 2 →
+          have B :=
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+              (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+          (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                    ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → B a b = 0) →
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+            ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                  (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                      (∀ u ∈ b.support,
+                          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                        B a b = 0) →
+                    0 < (-1) ^ p * (B a a).re
+Atlas28.Virasoro.two_or_stabilized : ∀ (q : ℕ),
+  5 ≤ q →
+    Odd q →
+      ∀ (h p : ℕ),
+        p ≤ 2 ∨ h / 2 < p →
+          have B :=
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+              (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+          (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                    ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → B a b = 0) →
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+            ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                  (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                      (∀ u ∈ b.support,
+                          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                        B a b = 0) →
+                    0 < (-1) ^ p * (B a a).re
+Atlas28.Virasoro.through_weight_five : ∀ (q : ℕ),
+  5 ≤ q →
+    Odd q →
+      ∀ (h p : ℕ),
+        h ≤ 5 →
+          have B :=
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+              (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+          (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                    ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → B a b = 0) →
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+            ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                  (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                      (∀ u ∈ b.support,
+                          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                        B a b = 0) →
+                    0 < (-1) ^ p * (B a a).re
+Atlas28.Virasoro.two_on_quotient : ∀ (q : ℕ),
+  5 ≤ q →
+    Odd q →
+      ∀ (h p : ℕ),
+        p ≤ 2 →
+          have G := Atlas28.Descent.form (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+          (∀ x ∈ Atlas28.Descent.step q h p, (∀ y ∈ Atlas28.Descent.step q h p, G x y = 0) → x = 0) ∧
+            ∀ x ∈ Atlas28.Descent.step q h p,
+              x ≠ 0 → (∀ y ∈ Atlas28.Descent.earlier q h p, G x y = 0) → 0 < (-1) ^ p * (G x x).re
+'VOA.VirGradedUnitarity.boundary_gradedUnitaryThroughTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.through_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.two_or_stabilized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.through_weight_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.two_on_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]

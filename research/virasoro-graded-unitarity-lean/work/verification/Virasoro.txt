@@ -1,0 +1,59 @@
+@Atlas28.Virasoro.quotientEquiv : {q : ℕ} →
+  {c : ℂ} →
+    ↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q) = c →
+      VOA.RealStructure (VOA.VirSimple.virasoroSimple c) →
+        (h : ℕ) → Atlas28.Descent.Simple q h ≃ₗ[ℂ] ↥((VOA.VirSimple.virasoroSimple c).grading ↑h)
+@Atlas28.Virasoro.quotient_step : ∀ {q : ℕ} {c : ℂ}
+  (hc : ↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q) = c)
+  (R : VOA.RealStructure (VOA.VirSimple.virasoroSimple c)) (h p : ℕ),
+  Submodule.map (↑(Atlas28.Virasoro.quotientEquiv hc R h)) (Atlas28.Descent.step q h p) =
+    (VOA.VirGoodFil.virGradedFlag c).pieceIn p ↑h
+@Atlas28.Virasoro.quotient_earlier : ∀ {q : ℕ} {c : ℂ}
+  (hc : ↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q) = c)
+  (R : VOA.RealStructure (VOA.VirSimple.virasoroSimple c)) (h p : ℕ),
+  Submodule.map (↑(Atlas28.Virasoro.quotientEquiv hc R h)) (Atlas28.Descent.earlier q h p) =
+    (VOA.VirGoodFil.virGradedFlag c).pieceLT p ↑h
+@Atlas28.Virasoro.quotient_conj : ∀ {q : ℕ} {c : ℂ}
+  (hc : ↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q) = c)
+  (R : VOA.RealStructure (VOA.VirSimple.virasoroSimple c)) (h : ℕ) (x : Atlas28.Descent.Simple q h),
+  ↑((Atlas28.Virasoro.quotientEquiv hc R h) (Atlas28.Descent.rho x)) =
+    R.rho ↑((Atlas28.Virasoro.quotientEquiv hc R h) x)
+@Atlas28.Virasoro.quotient_plane : ∀ {q : ℕ} {c : ℂ}
+  (hc : ↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q) = c)
+  (R : VOA.RealStructure (VOA.VirSimple.virasoroSimple c)) (h : ℕ) (x y : Atlas28.Descent.Simple q h),
+  Atlas28.Descent.form (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h) x y =
+    ((VOA.VirQuotForm.Bsimp c).form
+        ((Atlas28.planeOp ((VOA.VirSimple.virasoroSimple c).L (-1)) ((VOA.VirSimple.virasoroSimple c).L 1) h)
+          ↑((Atlas28.Virasoro.quotientEquiv hc R h) x)))
+      (R.rho ↑((Atlas28.Virasoro.quotientEquiv hc R h) y))
+@Atlas28.Virasoro.of_graded_unitary : ∀ {q : ℕ} {c : ℂ},
+  ↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q) = c →
+    ∀ (R : VOA.RealStructure (VOA.VirSimple.virasoroSimple c)),
+      VOA.VirGradedUnitarity.VirGradedUnitary c R →
+        ∀ (h p : ℕ),
+          have B :=
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+              (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+          (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                    ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → B a b = 0) →
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+            ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                  (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                      (∀ u ∈ b.support,
+                          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                        B a b = 0) →
+                    0 < (-1) ^ p * (B a a).re
+'Atlas28.Virasoro.words_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.span_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.quotientEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.quotient_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.quotient_earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.quotient_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.quotient_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.null_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.of_graded_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
