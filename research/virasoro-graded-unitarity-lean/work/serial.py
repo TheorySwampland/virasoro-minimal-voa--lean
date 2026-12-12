@@ -45,6 +45,10 @@ names=sys.argv[1:]
 if names[0]=='--range':
     first,last=map(int,names[1:3])
     names=(unit/'work/cache/order.txt').read_text().splitlines()[first-1:last]
+status = 0
 for name in names:
-    if compile_one(name): sys.exit(1)
+    if compile_one(name):
+        status = 1
+        if name.startswith('VOA.'): break
     if (logs.parent/'pause').exists(): break
+sys.exit(status)
