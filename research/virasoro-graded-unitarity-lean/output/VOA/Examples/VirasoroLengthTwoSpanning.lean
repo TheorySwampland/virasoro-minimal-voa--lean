@@ -1,3 +1,5 @@
+-- Adapted for Atlas 28 from jcguu95/Lean_VOA at 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1.
+-- Original module paths restored from VOA/Maintained/Examples/Examples/VirasoroLengthTwoSpanning.lean. See VOA/NOTICE.md.
 /-
 Copyright (c) 2026 Leonardo Rastelli. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -118,10 +120,10 @@ def LengthLETwoTowerIndex (N : ℕ) := {m : ℕ // 1 ≤ m ∧ 2 * m ≤ N}
 instance (N : ℕ) : DecidableEq (LengthLETwoTowerIndex N) := Subtype.instDecidableEq
 
 noncomputable instance (N : ℕ) : Fintype (LengthLETwoTowerIndex N) := by
-  exact Fintype.ofFinset
+  exact Fintype.ofFinset (p := {m : ℕ | 1 ≤ m ∧ 2 * m ≤ N})
     ((Finset.range (N + 1)).filter fun m => 1 ≤ m ∧ 2 * m ≤ N) (by
       intro m
-      simp only [Finset.mem_filter, Finset.mem_range]
+      simp only [Finset.mem_filter, Finset.mem_range, Set.mem_ofPred_eq]
       constructor
       · rintro ⟨-, hm⟩
         exact hm

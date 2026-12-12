@@ -15,7 +15,7 @@
 ### 资源和权限
 
 * 仅写本单元。可读 Research 下的相关仓、工具和已有缓存，可联网查找文献、源码和依赖。保留并发工作和私仓同步机制，分批只提交本目录，不推送、不发布。
-* 在共享 M2 8 核、24 GB 内存上，优先使用已有 mathlib 和 Lake overrides。Lean 编译与重核验在原目录逐项加前缀 `/usr/bin/lockf -k /Users/Reiko/Project/Research/research-discussion/zoo/resource/ising.lock /usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1`。每次一条真实命令，每端至多一项排队，按模块释放，不嵌套。依最新调度，优先 Ising 全律唯一性，暂缓未启动的大批次、#28 全量转移及整套重放。只排确需的短编译或直接影响交付的验收，余下证明先保留接续源码。
+* 在共享 M2 8 核、24 GB 内存上，优先使用已有 mathlib 和 Lake overrides。Lean 编译与重核验在原目录逐项加前缀 `/usr/bin/lockf -k /Users/Reiko/Project/Research/research-discussion/zoo/resource/ising.lock /usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1`。每次一条真实命令，每端至多一项排队，按模块释放，不嵌套。依最新调度，优先 Ising 全律唯一性，暂缓未启动的大批次、#28 全量转移及整套重放。只排确需的短编译或直接影响交付的验收。2026-12-12 05:05 UTC 另获协调端批准，实际简单商及长度二入口的净余 96 个模块可分段错峰。出现等待时优先让给 Ising 或临交付短验收。1,300 模块的全量转移仍暂缓。
 * 可调度 GPT-6.3-Astra 原生子代理，不另开 hc。按 Owner 最新指令控制运行与报告范围。
 
 ## 证明推进

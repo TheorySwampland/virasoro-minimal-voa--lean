@@ -1,3 +1,5 @@
+-- Adapted for Atlas 28 from jcguu95/Lean_VOA at 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1.
+-- Original module paths restored from VOA/Maintained/Examples/Examples/VirasoroSpanning.lean. See VOA/NOTICE.md.
 /-
 Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -108,7 +110,7 @@ theorem Lop_negWord (m : ℤ) (ws : List ℕ) :
 /-! ## §4  The Virasoro generators span `𝔙𝔦𝔯`; `negSpan` is a `U(𝔙𝔦𝔯)`-submodule. -/
 
 /-- The standard generators of `𝔙𝔦𝔯`: all modes `Lₙ` together with the central `C`. -/
-def gensVir : Set Virasoro := (Set.range fun n : ℤ => L n) ∪ {C}
+noncomputable def gensVir : Set Virasoro := (Set.range fun n : ℤ => L n) ∪ {C}
 
 /-- The generators span `𝔙𝔦𝔯` as a `ℂ`-vector space (the modes `Lₙ` span the Witt part, `C` the
 central line). -/

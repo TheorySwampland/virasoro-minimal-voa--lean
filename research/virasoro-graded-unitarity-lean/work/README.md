@@ -1,6 +1,6 @@
 # 源码恢复和核验
 
-命令从单元根目录执行。依 [ENTRY](../ENTRY.md) 的实时资源约束，当前只允许必要的单项短验收。下述恢复操作只检查输入、哈希和导入路径，不执行 Lean 或联网。
+命令从单元根目录执行。依 [ENTRY](../ENTRY.md) 的实时资源约束，当前除必要的单项短验收外，另获批长度二入口净余 96 项的小段移植。下述恢复操作只检查输入、哈希和导入路径，不执行 Lean 或联网。
 
 ## 源码
 
@@ -11,13 +11,14 @@
 | `checked` | [Atlas28](../output/Atlas28.lean) | 无 |
 | `affine` | [Affine](../output/Atlas28/Affine.lean)、[Height](../output/Atlas28/Height.lean)、[SugawaraSum](../output/Atlas28/SugawaraSum.lean) | 无。抽象归纳和辅助公式，不含实际 VOA |
 | `exhaustive` | [Exhaustive](../output/Atlas28/Exhaustive.lean) | 14 个原版模块，Fock 真空表示 |
-| `connection` | [Connection](../output/Atlas28/Connection.lean) | 11 个模块，包含单独拆出的分次型和完整的分级幺正性定义 |
+| `connection` | [Boundary](../output/Atlas28/Boundary.lean) 和 [Connection](../output/Atlas28/Connection.lean) | 11 个模块，包含单独拆出的分次型和完整的分级幺正性定义 |
+| `through` | [ThroughTwo](../draft/Atlas28/ThroughTwo.lean) | 与本机当前小段验收一致。115 个模块，含分次型拆分、七份兼容改动与自对偶删节 |
 | `two` | [ThroughTwo](../draft/Atlas28/ThroughTwo.lean) | 单元内 114 个模块，沿用删节的 `VirasoroSelfDual` |
 | `solution` | [Solution](../draft/Solution.lean) | 单元内原版 1,300 个模块，包括原版 `VirasoroSelfDual`。排除只为长度二独立验收而加的两个模块 |
 
 对 `two` 和 `solution` 加 `--port`，即可同时核对 [4.37 分叉](../input/port/NOTICE.md) 的全部 Git blob 并应用该入口用到的兼容改动。其做法是逐文件核对原始行，逆序应用 [差分](../input/port/change.json)，复原 `VOA.Maintained` 导入路径以核对 Git blob，最后按原 LeanVOA 模块名输出，文件首部注明改动。仅 `VOA` 库沿用该分叉的 `allowNonModules` 和 2,000,000 心跳上限。编译选项不影响核验所允许的公理。本机单独排队时仍须逐模块安排。恢复 `solution` 不加 `--port` 可以获取原版基线。两者都不改动 `output/`。
 
-`connection` 单独采用 [分次型拆分](partition.py)。先从未改动源码提取 `gradedForm` 和 `gradedForm_apply` 两条声明，放入 [GradedForm](../output/VOA/Core/GradedForm.lean)，在 [GradedUnitarity](../output/VOA/Core/GradedUnitarity.lean) 改为只导入这两条所需的文件。后者包含原文件的全部声明和证明，采用分叉中已有的一处正交性化简更新。实际根定理所在文件从拆分的文件导入这两条声明。恢复脚本逐字比对这三个文件。完整转移和长度二恢复树保留上游原模块结构，无需这个拆分。
+`connection` 和 `through` 采用 [分次型拆分](partition.py)。先从未改动源码提取 `gradedForm` 和 `gradedForm_apply` 两条声明，放入 [GradedForm](../output/VOA/Core/GradedForm.lean)，在 [GradedUnitarity](../output/VOA/Core/GradedUnitarity.lean) 改为只导入这两条所需的文件。后者包含原文件的全部声明和证明，采用分叉中已有的一处正交性化简更新。实际根定理所在文件从拆分的文件导入这两条声明。恢复脚本逐字比对这三个文件。`solution` 和 `two` 的恢复树保留上游原模块结构，无需这个拆分。
 
 原目录用 [lean-toolchain](../output/lean-toolchain)、[lakefile.toml](../output/lakefile.toml) 与 [lake-manifest.json](../output/lake-manifest.json) 固定构建。保留 `mathlib` 及其所有依赖，删除未被 #28 导入的 `constructive_qft_comparator` 依赖。脚本从未把 Lean 4.35 的 olean 注入 4.37。LeanVOA 原版及其许可证在 [input](../input/README.md) 内。工程无需访问私仓才能恢复源码。
 
@@ -26,6 +27,8 @@
 ## 编译
 
 已有共享缓存时，在原单元用 `uv run --no-project python work/serial.py <module>` 检查一个源模块，如 `Atlas28.Bridge`。该脚本只将锁和低优先级前缀加在实际 Lean 命令上，禁止再套锁。用 `--draft` 时读取 `draft/`，把 olean 放在独立的 `draft/.lake/`，不会加入已验收模块的搜索路径。`Audit` 指向[部分结论检查](Audit.lean)，`Audit --draft` 指向[未来的整题检查](../draft/Audit.lean)。每次退出都记录排队加运行秒数、实际命令墙钟秒数、CPU 和内存，临时日志在 `work/cache/`。
+
+本机窗口内用 `uv run --no-project python work/segment.py 0` 只核对净余范围。正整数表示本次小段实际尝试的模块数。在每个模块前检查共享队列，发现占用即退出，模块由 `serial.py` 各自持锁。该入口只接受原 114 项及单独拆出的 `GradedForm`，不会转入 1,300 项主转移。原 `VirasoroSelfDual` 的删节来自 [trim.py](trim.py)，兼容修订来自 [port_two.py](port_two.py)，两条分次型声明的原文抽取见 [partition.py](partition.py)。未经窗口安排，不得把单模块命令串成整批重放。
 
 在恢复的独立源码树中，常规环境下用 `lake build` 构建其入口，用 `lake env lean -j1 Audit.lean` 复核已附的审计入口。大规模依赖或复跑须先按 Owner 调度取得窗口，本机应按 `order.txt` 每次只取一个模块，在各项实际命令上加 [ENTRY](../ENTRY.md) 的前缀，不把全工程放在同一次持锁中。带缓存的直接 Lean 验收与从清洁源码重建分别记录。
 

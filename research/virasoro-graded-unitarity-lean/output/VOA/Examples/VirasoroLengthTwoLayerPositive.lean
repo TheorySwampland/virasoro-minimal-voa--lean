@@ -1,3 +1,5 @@
+-- Adapted for Atlas 28 from jcguu95/Lean_VOA at 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1.
+-- Original module paths restored from VOA/Maintained/Examples/Examples/VirasoroLengthTwoLayerPositive.lean. See VOA/NOTICE.md.
 /-
 Copyright (c) 2026 Leonardo Rastelli. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -144,9 +146,11 @@ theorem restrict_span_nondegenerate_of_orthogonal_family {ι : Type*}
   apply LinearMap.IsOrthoᵢ.nondegenerate_of_not_isOrtho_basis_self e
   · rw [LinearMap.isOrthoᵢ_def]
     intro i j hij
-    simpa [e, LinearMap.IsOrtho] using! horth i j hij
+    change (β.restrict (Submodule.span ℂ (Set.range v))) (e i) (e j) = 0
+    simpa [e] using! horth i j hij
   · intro i
-    simpa [e, LinearMap.IsOrtho] using! hdiag i
+    change (β.restrict (Submodule.span ℂ (Set.range v))) (e i) (e i) ≠ 0
+    simpa [e] using! hdiag i
 
 end OrthogonalPositivity
 

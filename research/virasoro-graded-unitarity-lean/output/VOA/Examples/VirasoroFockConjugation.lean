@@ -1,3 +1,5 @@
+-- Adapted for Atlas 28 from jcguu95/Lean_VOA at 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1.
+-- Original module paths restored from VOA/Maintained/Examples/Examples/VirasoroFockConjugation.lean. See VOA/NOTICE.md.
 /-
 Copyright (c) 2026 Leonardo Rastelli. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -110,7 +112,6 @@ theorem fockConj_osc (k : ℂ) (n : ℤ) (p : Fock) :
   · rw [osc_apply_pos k hn, osc_apply_pos ((starRingEnd ℂ) k) hn,
       fockConj_smul, fockConj_smul, fockConj_pderiv]
     congr 1
-    simp
 
 /-- Conjugation transports each normal-ordered Sugawara summand. -/
 theorem fockConj_sugTerm (k : ℂ) (m j : ℤ) (p : Fock) :

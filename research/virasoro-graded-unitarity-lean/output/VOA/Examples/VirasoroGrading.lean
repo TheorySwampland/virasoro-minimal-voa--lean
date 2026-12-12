@@ -1,3 +1,5 @@
+-- Adapted for Atlas 28 from jcguu95/Lean_VOA at 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1.
+-- Original module paths restored from VOA/Maintained/Examples/Examples/VirasoroGrading.lean. See VOA/NOTICE.md.
 /-
 Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -200,10 +202,9 @@ theorem gradingVir_finiteDimensional (n : ℤ) : FiniteDimensional ℂ (gradingV
   rw [gradingVir]
   apply FiniteDimensional.span_of_finite
   rcases lt_or_ge n 0 with hn | hn
-  · convert Set.finite_empty
-    ext x
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_exists]
-    rintro ws ⟨hen, -⟩; omega
+  · apply Set.Finite.subset Set.finite_empty
+    rintro x ⟨ws, hen, -⟩
+    omega
   · apply Set.Finite.subset ((finite_energyEq n.toNat).image (negWordVir c))
     rintro x ⟨ws, hen, rfl⟩
     exact ⟨ws, by simp only [Set.mem_setOf_eq]; omega, rfl⟩

@@ -69,3 +69,9 @@
 * 已核验 [Connection](../output/Atlas28/Connection.lean)，283 行。04:56:51 本轮无警告，6.81 秒，含排队 41.94 秒，最大驻留 1,944,584,192 字节。[打印结果](verification/Connection.txt)列出齐次商核、紧实结构下的流归纳输入、`CurrentData → GradedUnitary` 及 `GradedUnitary →` 原题两项结论的全参数形式。九条传递公理报告均只含标准三项。两箭头各有其余结构前提，见具体打印。核心上游 11 个模块已通过，和 Fock 入口合并计 19 个，其中有 1 个新拆分模块。
 * 默认 [Atlas28](../output/Atlas28.lean) 汇总入口 04:57:52 编译通过，实际 2.39 秒。逐项通过的 18 个本地证明模块 5,280 行。另有两个独立入口 `Atlas28.Exhaustive`、`Atlas28.Connection` 使用精简的上游依赖。未进行整套清洁构建。
 * 全题接续稿在 [Actual](../draft/Atlas28/Actual.lean)、[Joint](../draft/Atlas28/Joint.lean) 与 [Virasoro](../draft/Atlas28/Virasoro.lean) 改为调用已核查的连接引理。所有入口的静态依赖重算成功，完整转移仍需 1,300 个上游原文件。实际商的实例及末端解答均未验收。
+
+## 05:08 UTC 接续
+
+* 05:01:05 [Boundary](../output/Atlas28/Boundary.lean) 通过。189 行，5.12 秒。[检查](verification/Boundary.txt)包括对任意 VOA 及线性商映射的降序字像等式、识别简单商的同权根判据、奇参数下标与中心荷。只要求被比较的提升字映至目标字，未用 PBW 独立性。05:03:48 [Symbol](../output/Atlas28/Symbol.lean) 通过。101 行，0.96 秒。[检查](verification/Symbol.txt)给出代表元的非零符号、最低权与任意电荷下由秩得严格间隙。两者共七条公理查询，均仅允许三项。
+* 本地已验收的证明源码现为 20 个模块、5,570 行，另有未验收稿。汇总入口新增 `Symbol` 后待复核。实际转接稿已改用上述引理。05:05 UTC 只获批此前净余的 96 个短入口上游模块分段运行。完整 1,300 项仍暂缓。
+* 当前长度二独立入口共 115 个上游文件，原 114 个加 `GradedForm`。直接采用分叉其余六个兼容改动，现有原版 105 文件与补充归档 1,197 文件合计仍为 1,302 个原文件。脚本 `work/restore.py through` 已按输出树进行恢复，另留 `two` 原结构供比较。运行 [segment.py](segment.py) 时逐项取得并释放共享锁，检测到竞争便结束该段，不在段末等锁。
