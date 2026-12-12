@@ -127,13 +127,58 @@ def port_snapshot(lib):
     print('matched fork Git blobs',len(lib),'source changes excluding import moves',len(edits))
     return result,edits
 
+def audit_source(files):
+    """Make an independent signature and axiom inspection for this source tree."""
+    checks={}
+    for path,data in files.items():
+        if path.parts[0]!='Atlas28': continue
+        for cmd in data.decode().splitlines():
+            if re.fullmatch(r'#(?:check @|print (?:axioms )?)(?:Atlas28|VOA)\.[\w.]+',cmd):
+                checks[cmd]=None
+    old=(ROOT/'work/Audit.lean').read_text()
+    if all(source(n) in files for n in imports(old)):
+        for cmd in old.splitlines():
+            if cmd.startswith(('#check @','#print ')): checks[cmd]=None
+    if not checks: raise ValueError('no checks for this tree')
+    return 'import Atlas28\n\nset_option pp.universes true\n\n'+'\n'.join(checks)+'\n'
+
+def write_readme(dest,stage,roots,total,port):
+    commit='faedf8eb9e3fe275d3ac09e645aac694e496e965'
+    src=f'https://github.com/Fedor-Popov/Lean_VOA/tree/{commit}'
+    notice=dest/'VOA/NOTICE.md'
+    notice.write_text(notice.read_text().replace('../../input/leanvoa/',src))
+    docs=[
+        '# Atlas 28 source snapshot','',
+        'This source tree is for the '+stage+' stage. Its entry is '+
+          ', '.join('`'+r+'`' for r in roots)+'. It contains '+str(total)+' LeanVOA modules.',
+        '',
+        'The [toolchain](lean-toolchain) and [dependency lock](lake-manifest.json) match the '+
+        '[comparator input](https://github.com/ACACIA0047/research-atlas-comparator/tree/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/lean/ResearchAtlas/Atlas0028VirasoroGradedUnitarity). '+
+        'The target definition is unmodified. The main upstream source is [LeanVOA]('+src+
+        ') by Fedor K. Popov and Leonardo Rastelli, under [Apache-2.0](VOA/LICENSE).',
+        '']
+    if port:
+        docs.extend(['Compatibility edits follow the [4.37 fork](VOA/PORT.md) while retaining the '+
+                     'comparator pin for mathlib.',''])
+    docs.extend(['Where local resource rules permit, use `lake build` for this entry and '+
+        '`lake env lean -j1 Audit.lean` to inspect types and transitive axioms. '+
+        'For a serial build the [module list](order.txt) places dependencies before dependents. '+
+        'The upstream source snapshot and the audit commands do not certify that these commands have run.',''])
+    if stage=='solution':
+        docs.extend(['This is a candidate for the full problem. Challenge and Solution belong to '+
+                     'separate elaborations. Their comparison requires '+
+                     '`lake comparator --config comparator.json --json`. No Comparator result is claimed here.',''])
+    else:
+        docs.extend(['This is an independent component of the proof. The all-parameter Atlas theorem is outside this entry.',''])
+    (dest/'README.md').write_text('\n'.join(docs))
+
 def project(stage, directory=None, overrides=None, port=False):
     pins=check_files()
     lib=upstream()
     if port:
         if stage not in ('two','solution'): raise ValueError('port requires an upstream stage')
         lib,edits=port_snapshot(lib)
-    if stage in ('connection','through'):
+    if stage in ('connection','model','through'):
         if __package__: from .partition import split
         else: from partition import split
         ported,changes=port_snapshot(lib)
@@ -153,7 +198,7 @@ def project(stage, directory=None, overrides=None, port=False):
         path=Path('VOA/Examples/VirasoroSelfDual.lean')
         lib[path]=(OUT/path).read_bytes()
     roots={'checked':['Atlas28'], 'two':['Atlas28.ThroughTwo'],'through':['Atlas28.ThroughTwo'],
-           'exhaustive':['Atlas28.Descent'],'connection':['Atlas28.Boundary'],
+           'exhaustive':['Atlas28.Descent'],'connection':['Atlas28.Boundary'],'model':['Atlas28.Realization'],
            'affine':['Atlas28.Affine','Atlas28.Symbol','Atlas28.SugawaraSum'],
            'solution':['Solution']}[stage]
     files={}
@@ -177,10 +222,10 @@ def project(stage, directory=None, overrides=None, port=False):
         files[f]=data
     for n in roots: visit(n)
     if any(re.search(r'\b(?:sorry|sorryAx|admit|axiom|native_decide|implemented_by)\b',
-                     without_comment(x.decode())) for f,x in files.items() if f.parts[0]!='VOA'):
-        raise ValueError('inspect local proof source')
+                     without_comment(x.decode())) for x in files.values()):
+        raise ValueError('inspect proof source')
     total=sum(f.parts[0]=='VOA' for f in files)
-    print(stage,'local',len(files)-total,'LeanVOA',total,'upstream digest checks',len(lib)-(stage in ('connection','through')))
+    print(stage,'local',len(files)-total,'LeanVOA',total,'upstream digest checks',len(lib)-(stage in ('connection','model','through')))
     if port: print('ported in this closure',len(edits.keys()&files.keys()))
     if directory is None: return files
     dest=(ROOT/'work/cache'/directory).resolve()
@@ -194,7 +239,7 @@ def project(stage, directory=None, overrides=None, port=False):
     (dest/'VOA').mkdir(exist_ok=True)
     for n in ('LICENSE','NOTICE.md'):
         shutil.copyfile(OUT/'VOA'/n,dest/'VOA'/n)
-    if port or stage in ('connection','through'):
+    if port or stage in ('connection','model','through'):
         shutil.copyfile(SRC/'port/NOTICE.md',dest/'VOA/PORT.md')
         with (dest/'VOA/NOTICE.md').open('a') as notice:
             notice.write('\nCompatibility edits and provenance are listed in [PORT.md](PORT.md).\n')
@@ -211,9 +256,10 @@ def project(stage, directory=None, overrides=None, port=False):
             shutil.copyfile(DRAFT/'Audit.lean',dest/'Audit.lean')
             lakefile=dest/'lakefile.toml'
             lakefile.write_text(lakefile.read_text().replace('defaultTargets = ["Atlas28"]',
-                'defaultTargets = ["Solution"]')+'\n[[lean_lib]]\nname = "Solution"\n')
-    else:
-        shutil.copyfile(ROOT/'work/Audit.lean',dest/'Audit.lean')
+                'defaultTargets = ["Solution"]')+'\n[[lean_lib]]\nname = "Solution"\nleanOptions.autoImplicit = false\nleanOptions.relaxedAutoImplicit = false\n')
+    if stage!='solution':
+        (dest/'Audit.lean').write_text(audit_source(files))
+    write_readme(dest,stage,roots,total,port or stage in ('connection','model','through'))
     if overrides:
         # The user may supply a verified local cache. Its package names must match.
         spec=json.loads(Path(overrides).read_text())
@@ -226,12 +272,14 @@ def project(stage, directory=None, overrides=None, port=False):
             if revision!=pins[p['name']]: raise ValueError('override revision mismatch '+str(d))
         (dest/'.lake').mkdir()
         shutil.copyfile(overrides,dest/'.lake/package-overrides.json')
-    (dest/'order.txt').write_text(''.join('.'.join(f.with_suffix('').parts)+'\n' for f in files))
+    order=['.'.join(f.with_suffix('').parts) for f in files]
+    if stage not in ('checked','solution'): order.append('Atlas28')
+    (dest/'order.txt').write_text('\n'.join(order)+'\n')
     return files
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','two','through','solution'])
+    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','model','two','through','solution'])
     parser.add_argument('--directory',help='new directory name under work/cache')
     parser.add_argument('--overrides',type=Path,help='optional existing package-overrides.json')
     parser.add_argument('--port',action='store_true',help='apply the checked source diff from the Lean 4.37 fork')

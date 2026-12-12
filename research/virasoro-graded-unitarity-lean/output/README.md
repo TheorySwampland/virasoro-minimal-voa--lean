@@ -13,6 +13,7 @@
 | [Connection](Atlas28/Connection.lean) | [上游分级幺正性的两个连接](../work/verification/Connection.txt)逐项列出所需的输入。独立入口使用 11 个上游模块。 |
 | [Boundary](Atlas28/Boundary.lean) | [字步比较与商](../work/verification/Boundary.txt)涵盖任意顺序、齐次根、奇参数指标和中心荷。 |
 | [Symbol](Atlas28/Symbol.lean) | [分次商非零奇异符号](../work/verification/Symbol.txt)从代表元和秩上界推出严格间隙。 |
+| [Realization](Atlas28/Realization.lean) | [同权商的线性同构](../work/verification/Realization.txt)逐一核对词向量、两个滤过步、实结构、两种型及当前流与转移定理的合成条件。 |
 | [Projected](Atlas28/Projected.lean) | [单层定号](../work/verification/Projected.txt)从投影流代数、低权符号与两个特殊分支的条件得到正性。 |
 | [Affine](Atlas28/Affine.lean) | [逐权归纳](../work/verification/Affine.txt)列出 `CurrentData` 的所有字段，证明每个整数权上的每步分离性与每层符号。 |
 | [Height](Atlas28/Height.lean) | [秩界推论](../work/verification/Height.txt)把奇异空间的秩上界转成非零向量的整自旋和严格 Casimir 界。 |

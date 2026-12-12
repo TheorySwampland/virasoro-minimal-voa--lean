@@ -1,0 +1,79 @@
+@Atlas28.Model.equiv : {V : Type u_1} →
+  [inst : AddCommGroup V] →
+    [inst_1 : Module ℂ V] →
+      {W : VOA.VertexOperatorAlgebra V} →
+        {q : ℕ} →
+          {B : W.InvariantForm} →
+            {R : VOA.RealStructure W} →
+              {F : VOA.GradedFlag W} →
+                Atlas28.Model q B R F → (h : ℕ) → Atlas28.Descent.Simple q h ≃ₗ[ℂ] ↥(W.grading ↑h)
+@Atlas28.Model.equiv_step : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} {q : ℕ} {B : W.InvariantForm} {R : VOA.RealStructure W} {F : VOA.GradedFlag W}
+  (A : Atlas28.Model q B R F) (h p : ℕ), Submodule.map (↑(A.equiv h)) (Atlas28.Descent.step q h p) = F.pieceIn p ↑h
+@Atlas28.Model.equiv_earlier : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} {q : ℕ} {B : W.InvariantForm} {R : VOA.RealStructure W} {F : VOA.GradedFlag W}
+  (A : Atlas28.Model q B R F) (h p : ℕ), Submodule.map (↑(A.equiv h)) (Atlas28.Descent.earlier q h p) = F.pieceLT p ↑h
+@Atlas28.Model.equiv_conj : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} {q : ℕ} {B : W.InvariantForm} {R : VOA.RealStructure W} {F : VOA.GradedFlag W}
+  (A : Atlas28.Model q B R F) (h : ℕ) (x : Atlas28.Descent.Simple q h),
+  ↑((A.equiv h) (Atlas28.Descent.rho x)) = R.rho ↑((A.equiv h) x)
+@Atlas28.Model.equiv_plane : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} {q : ℕ} {B : W.InvariantForm} {R : VOA.RealStructure W} {F : VOA.GradedFlag W}
+  (A : Atlas28.Model q B R F) (h : ℕ) (x y : Atlas28.Descent.Simple q h),
+  Atlas28.Descent.form (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h) x y =
+    (B.form ((Atlas28.planeOp (W.L (-1)) (W.L 1) h) ↑((A.equiv h) x))) (R.rho ↑((A.equiv h) y))
+@Atlas28.Model.rho_unique : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} {q : ℕ} {B : W.InvariantForm} {R : VOA.RealStructure W} {F : VOA.GradedFlag W},
+  Atlas28.Model q B R F → ∀ (R' : VOA.RealStructure W) (h : ℕ) (x : ↥(W.grading ↑h)), R.rho ↑x = R'.rho ↑x
+@Atlas28.Model.from_current : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} {q : ℕ} {B : W.InvariantForm} {R : VOA.RealStructure W} {F : VOA.GradedFlag W},
+  Atlas28.Model q B R F →
+    ∀ {U : Type u_2} [inst_2 : AddCommGroup U] [inst_3 : Module ℂ U] {W₀ : VOA.VertexOperatorAlgebra U}
+      {B₀ : W₀.InvariantForm} {R₀ : VOA.RealStructure W₀} {F₀ : VOA.GradedFlag W₀} {M : Fin 3 → ℤ → Module.End ℂ U}
+      {m : ℕ} {z : Fin 3 → Fin 3 → ℤ → ℂ},
+      (∀ (p : ℕ) (n : ℤ), ∀ x ∈ F₀.piece p n, R₀.rho x ∈ F₀.piece p n) →
+        B₀.IsSymmetric →
+          Atlas28.CurrentData m F₀.piece (VOA.sesqForm B₀ R₀) M z →
+            (VOA.GradedUnitary B₀ R₀ F₀ → VOA.GradedUnitary B R F) →
+              B.IsSymmetric →
+                ∀ (h p : ℕ),
+                  have P :=
+                    ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+                      (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+                  (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                      ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                        (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → P a b = 0) →
+                          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+                    ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                      ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                        ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                          (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                              (∀ u ∈ b.support,
+                                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                                P a b = 0) →
+                            0 < (-1) ^ p * (P a a).re
+structure Atlas28.Model.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℂ V] {W : VOA.VertexOperatorAlgebra V} (q : ℕ)
+  (B : W.InvariantForm) (R : VOA.RealStructure W) (F : VOA.GradedFlag W) : Prop
+number of parameters: 8
+fields:
+  Atlas28.Model.charge : ↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q) = W.centralCharge
+  Atlas28.Model.normalized : B.Normalized
+  Atlas28.Model.span : ∀ (h p : ℕ), Atlas28.wordSpan (Atlas28.Boundary.X W) h p = F.piece p ↑h
+  Atlas28.Model.separates : ∀ (h : ℕ), ∀ x ∈ W.grading ↑h, (∀ y ∈ W.grading ↑h, (B.form x) y = 0) → x = 0
+constructor:
+  Atlas28.Model.mk.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℂ V] {W : VOA.VertexOperatorAlgebra V} {q : ℕ}
+    {B : W.InvariantForm} {R : VOA.RealStructure W} {F : VOA.GradedFlag W}
+    (charge : ↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q) = W.centralCharge)
+    (normalized : B.Normalized) (span : ∀ (h p : ℕ), Atlas28.wordSpan (Atlas28.Boundary.X W) h p = F.piece p ↑h)
+    (separates : ∀ (h : ℕ), ∀ x ∈ W.grading ↑h, (∀ y ∈ W.grading ↑h, (B.form x) y = 0) → x = 0) : Atlas28.Model q B R F
+'Atlas28.Model.from_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.equiv_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.equiv_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.equiv_earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.equiv_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.equiv_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.equiv_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.rho_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.rho_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

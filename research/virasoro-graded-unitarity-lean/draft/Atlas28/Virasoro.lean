@@ -1,5 +1,5 @@
-import Atlas28.Boundary
-import VOA.Examples.VirasoroLengthTwoBoundary
+import Atlas28.Realization
+import VOA.Examples.VirasoroGradedUnitarity
 
 /-!
 # LeanVOA's simple quotient and the Atlas words
@@ -7,6 +7,7 @@ import VOA.Examples.VirasoroLengthTwoBoundary
 This transport allows any filtration bound. It does not import the optional
 length-two endpoint or the two-series transfer.
 -/
+set_option maxSynthPendingDepth 3
 noncomputable section
 
 namespace Atlas28.Virasoro
@@ -48,19 +49,57 @@ theorem real_vacuum {q : ℕ} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
     RealVacuum q (virasoroSimple c).L (virasoroSimple c).vacuum (Bsimp c).form R.rho :=
   Connection.real_vacuum (Bsimp c) R hc (Bsimp_normalized c)
 
-/-- The full homogeneous radial kernel agrees with vanishing in the quotient.
-This equivalence does not use any graded positivity. -/
-theorem null_iff {q h p : ℕ} {a : State} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
-    (R : RealStructure (virasoroSimple c)) (ha : InStep h p a) :
-    NullAt q h a ↔ realize (words c) a = 0 := by
-  refine Boundary.null_iff (virasoroSimple c) (virGradedFlag c) (span_eq c)
-    (Bsimp c) R hc (Bsimp_normalized c) ha ?_
+/-- Li's levelwise radical theorem applies on the actual simple space. -/
+theorem separates (c : ℂ) (h : ℕ) :
+    ∀ x ∈ (virasoroSimple c).grading h,
+      (∀ y ∈ (virasoroSimple c).grading h, (Bsimp c).form x y = 0) → x = 0 := by
   intro x hx ho
   have hm := (LiRadical.mem_maxGradedIdeal_iff_grading
     (Bsimp_isFullyInvariant c) (Bsimp_normalized c) hx).mpr ho
   rw [← LiRadical.leftRadical_eq_maxGradedIdeal (Bsimp_isFullyInvariant c)
     (Bsimp_normalized c), Bsimp_leftRadical] at hm
   exact hm
+
+theorem model {q : ℕ} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
+    (R : RealStructure (virasoroSimple c)) :
+    Atlas28.Model q (Bsimp c) R (virGradedFlag c) :=
+  ⟨hc, Bsimp_normalized c, span_eq c, separates c⟩
+
+/-- The comparison at each weight does not require graded positivity. -/
+def quotientEquiv {q : ℕ} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
+    (R : RealStructure (virasoroSimple c)) (h : ℕ) :
+    Descent.Simple q h ≃ₗ[ℂ] (virasoroSimple c).grading h :=
+  (model hc R).equiv h
+
+theorem quotient_step {q : ℕ} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
+    (R : RealStructure (virasoroSimple c)) (h p : ℕ) :
+    (Descent.step q h p).map (quotientEquiv hc R h).toLinearMap =
+      (virGradedFlag c).pieceIn p h :=
+  (model hc R).equiv_step h p
+
+theorem quotient_earlier {q : ℕ} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
+    (R : RealStructure (virasoroSimple c)) (h p : ℕ) :
+    (Descent.earlier q h p).map (quotientEquiv hc R h).toLinearMap =
+      (virGradedFlag c).pieceLT p h :=
+  (model hc R).equiv_earlier h p
+
+theorem quotient_conj {q : ℕ} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
+    (R : RealStructure (virasoroSimple c)) (h : ℕ) (x : Descent.Simple q h) :
+    (quotientEquiv hc R h (Descent.rho x)).val = R.rho (quotientEquiv hc R h x).val :=
+  (model hc R).equiv_conj h x
+
+theorem quotient_plane {q : ℕ} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
+    (R : RealStructure (virasoroSimple c)) (h : ℕ) (x y : Descent.Simple q h) :
+    Descent.form (planeEntry q h) x y =
+      (Bsimp c).form
+        (planeOp ((virasoroSimple c).L (-1)) ((virasoroSimple c).L 1) h
+          (quotientEquiv hc R h x).val) (R.rho (quotientEquiv hc R h y).val) :=
+  (model hc R).equiv_plane h x y
+
+theorem null_iff {q h p : ℕ} {a : State} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
+    (R : RealStructure (virasoroSimple c)) (ha : InStep h p a) :
+    NullAt q h a ↔ realize (words c) a = 0 :=
+  (model hc R).null_iff ha
 
 /-- Transfer just the signed radial diagonal. The plane argument establishes
 nondegeneracy on every step independently. -/
@@ -81,7 +120,21 @@ theorem of_graded_unitary {q : ℕ} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
   Connection.of_graded_unitary (Bsimp c) R (virGradedFlag c) (span_eq c)
     hc (Bsimp_normalized c) (Bsimp_isSymmetric c) hg h p
 
-theorem central_eq (n : ℕ) : (centralCharge (2*n+1) : ℂ) = boundaryCharge n :=
-  Boundary.charge n
-
 end Atlas28.Virasoro
+
+#check @Atlas28.Virasoro.quotientEquiv
+#check @Atlas28.Virasoro.quotient_step
+#check @Atlas28.Virasoro.quotient_earlier
+#check @Atlas28.Virasoro.quotient_conj
+#check @Atlas28.Virasoro.quotient_plane
+#check @Atlas28.Virasoro.of_graded_unitary
+#print axioms Atlas28.Virasoro.words_eq
+#print axioms Atlas28.Virasoro.span_eq
+#print axioms Atlas28.Virasoro.separates
+#print axioms Atlas28.Virasoro.quotientEquiv
+#print axioms Atlas28.Virasoro.quotient_step
+#print axioms Atlas28.Virasoro.quotient_earlier
+#print axioms Atlas28.Virasoro.quotient_conj
+#print axioms Atlas28.Virasoro.quotient_plane
+#print axioms Atlas28.Virasoro.null_iff
+#print axioms Atlas28.Virasoro.of_graded_unitary

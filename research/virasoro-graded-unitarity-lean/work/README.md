@@ -4,7 +4,7 @@
 
 ## 源码
 
-`uv run --no-project python work/restore.py <stage>` 核对所有输入 SHA-256、锁定版无占位的定义、mathlib 及其传递版本、最终声明原文和 1,302 个上游源文件。加 `--directory <name>` 时，生成 `work/cache/<name>/` 新源码树，写入逐模块依赖顺序 `order.txt`。同名目录不会覆盖。选择本机已有缓存时，可加 `--overrides output/.lake/package-overrides.json`，脚本按清单核对 Git 修订。新环境不传该参数即可使用原 Lake 锁文件。
+`uv run --no-project python work/restore.py <stage>` 核对所有输入 SHA-256、锁定版无占位的定义、mathlib 及其传递版本、最终声明原文和 1,302 个上游源文件。加 `--directory <name>` 时，生成 `work/cache/<name>/` 新源码树，写入逐模块依赖顺序 `order.txt`。同名目录不会覆盖。选择本机已有缓存时，可加 `--overrides output/.lake/package-overrides.json`，脚本按清单核对 Git 修订。新环境不传该参数即可使用原 Lake 锁文件。每棵源码树均附 `README.md`、`order.txt` 和 `Audit.lean`，审计命令只涉及该树内的模块。另见[直接上游声明](source.md)。
 
 | stage | 入口 | 是否需要外部 LeanVOA 文件 |
 | --- | --- | --- |
@@ -12,13 +12,14 @@
 | `affine` | [Affine](../output/Atlas28/Affine.lean)、[Height](../output/Atlas28/Height.lean)、[SugawaraSum](../output/Atlas28/SugawaraSum.lean) | 无。抽象归纳和辅助公式，不含实际 VOA |
 | `exhaustive` | [Descent](../output/Atlas28/Descent.lean) 和 [Exhaustive](../output/Atlas28/Exhaustive.lean) | 14 个原版模块，Fock 真空表示 |
 | `connection` | [Boundary](../output/Atlas28/Boundary.lean) 和 [Connection](../output/Atlas28/Connection.lean) | 11 个模块，包含单独拆出的分次型和完整的分级幺正性定义 |
+| `model` | [Realization](../output/Atlas28/Realization.lean) | 19 个上游模块，给出从原始商到上游权空间的等价和两条转移的合成 |
 | `through` | [ThroughTwo](../draft/Atlas28/ThroughTwo.lean) | 与本机当前小段验收一致。115 个模块，含分次型拆分、七份兼容改动与自对偶删节 |
 | `two` | [ThroughTwo](../draft/Atlas28/ThroughTwo.lean) | 单元内 114 个模块，沿用删节的 `VirasoroSelfDual` |
 | `solution` | [Solution](../draft/Solution.lean) | 单元内原版 1,300 个模块，包括原版 `VirasoroSelfDual`。排除只为长度二独立验收而加的两个模块 |
 
 对 `two` 和 `solution` 加 `--port`，即可同时核对 [4.37 分叉](../input/port/NOTICE.md) 的全部 Git blob 并应用该入口用到的兼容改动。其做法是逐文件核对原始行，逆序应用 [差分](../input/port/change.json)，复原 `VOA.Maintained` 导入路径以核对 Git blob，最后按原 LeanVOA 模块名输出，文件首部注明改动。仅 `VOA` 库沿用该分叉的 `allowNonModules` 和 2,000,000 心跳上限。编译选项不影响核验所允许的公理。本机单独排队时仍须逐模块安排。恢复 `solution` 不加 `--port` 可以获取原版基线。两者都不改动 `output/`。
 
-`connection` 和 `through` 采用 [分次型拆分](partition.py)。先从未改动源码提取 `gradedForm` 和 `gradedForm_apply` 两条声明，放入 [GradedForm](../output/VOA/Core/GradedForm.lean)，在 [GradedUnitarity](../output/VOA/Core/GradedUnitarity.lean) 改为只导入这两条所需的文件。后者包含原文件的全部声明和证明，采用分叉中已有的一处正交性化简更新。实际根定理所在文件从拆分的文件导入这两条声明。恢复脚本逐字比对这三个文件。`solution` 和 `two` 的恢复树保留上游原模块结构，无需这个拆分。
+`connection`、`model` 和 `through` 采用 [分次型拆分](partition.py)。先从未改动源码提取 `gradedForm` 和 `gradedForm_apply` 两条声明，放入 [GradedForm](../output/VOA/Core/GradedForm.lean)，在 [GradedUnitarity](../output/VOA/Core/GradedUnitarity.lean) 改为只导入这两条所需的文件。后者包含原文件的全部声明和证明，采用分叉中已有的一处正交性化简更新。实际根定理所在文件从拆分的文件导入这两条声明。恢复脚本逐字比对这三个文件。`solution` 和 `two` 的恢复树保留上游原模块结构，无需这个拆分。
 
 原目录用 [lean-toolchain](../output/lean-toolchain)、[lakefile.toml](../output/lakefile.toml) 与 [lake-manifest.json](../output/lake-manifest.json) 固定构建。保留 `mathlib` 及其所有依赖，删除未被 #28 导入的 `constructive_qft_comparator` 依赖。脚本从未把 Lean 4.35 的 olean 注入 4.37。LeanVOA 原版及其许可证在 [input](../input/README.md) 内。工程无需访问私仓才能恢复源码。
 

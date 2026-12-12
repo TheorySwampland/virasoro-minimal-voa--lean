@@ -75,3 +75,9 @@
 [Descent](../output/Atlas28/Descent.lean) 从同权代表空间 `Weight h` 出发，以所有同权径向测试为零为核 `kernel q h`，取模商 `Simple q h`。这里的核不依赖长度。转置不改变真空递归，故两种实字矩阵对称。先由第二槽系数取共轭得到 Hermitian 对称性，再用 `NullAt` 推出两个槽的换代表不变性。任一提升的取值向商下降，`Descends.form_mk` 表明所选提升不影响结果。`rho` 逐系数共轭，保步、固定各实字且为反线性对合。两个下降型在实结构下变成自身的共轭。
 
 `plane_nondegenerate` 证明整个同权商的非退化，`zero_tests` 给出每步上两种测试的等价。`quotient_iff` 将完整代表元命题与该商上相应的两项断言双向对应，滤过步和严格前步均取真实的商像。特别在 $p=0$ 时严格前步只有零向量。这些结果尚未给出一般步的符号。
+
+## 两个商之间的同构
+
+[Model](../output/Atlas28/Realization.lean) 的假设是中心荷一致、真空规范化、各步由指定字张成、整个同权空间的双线性型分离。末项只要求所有同权向量的测试，不要求任一中间滤过步非退化。由齐次实现映射的满射性及核等式，`Model.equiv` 使用 mathlib 的第一同构定理。它把实字类送到对应的产生模字，`equiv_step` 和 `equiv_earlier` 分别给当前步和严格前步的像，`equiv_radial` 和 `equiv_plane` 给两槽完整复配对，`equiv_conj` 给共轭交换。`rho_square` 和 `rho_unique` 证明任何两个上游实结构在这些权空间上一致且平方为一，因而接长度二与接全参数时不需要偷换实结构。
+
+[合成检查](verification/Realization.txt)中的 `Model.from_current` 把 [Connection](../output/Atlas28/Connection.lean) 的两个方向合并。输入仍包含满足条件的实际流数据，以及从该仿射分级幺正性到该 Virasoro 目标的转移定理。该局部引理本身不包含任一端分级幺正性的无条件结论。
