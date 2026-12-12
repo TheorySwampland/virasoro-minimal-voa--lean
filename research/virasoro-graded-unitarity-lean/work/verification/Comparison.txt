@@ -1,0 +1,25 @@
+@Atlas28.Virasoro.unitarity_iff : ∀ {q : ℕ} {c : ℂ},
+  ↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q) = c →
+    ∀ (R : VOA.RealStructure (VOA.VirSimple.virasoroSimple c)),
+      VOA.VirGradedUnitarity.VirGradedUnitary c R ↔
+        ∀ (h p : ℕ),
+          have G :=
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+              (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+          (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                    ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → G a b = 0) →
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+            ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                  (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                      (∀ u ∈ b.support,
+                          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                        G a b = 0) →
+                    0 < (-1) ^ p * (G a a).re
+'Atlas28.Model.diagonal_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.of_sign_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.graded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.unitarity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

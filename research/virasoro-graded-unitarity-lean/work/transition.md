@@ -19,6 +19,16 @@
 
 [原题测试](verification/ThroughTwo.txt)的 `through_two` 中 $q=2n+1$，$n\ge2$，取 `boundaryVirasoroRealStructure n`。由 `boundary_gradedUnitaryThroughTwo` 得出每个整数权里前三级 $0,1,2$ 的层符号。平面步骤只消耗这些层符号。配合不带参数限制的 [graded_unitary_stabilized](../output/Atlas28/Exhaustive.lean)，`two_or_stabilized` 覆盖 $p\le2$ 或 $p>\lfloor h/2\rfloor$，`through_weight_five` 覆盖 $h\le5$ 的任意步。`two_on_quotient` 独立保留同权商上的两个测试，其范围是 $p\le2$。
 
+## 双向核对
+
+[准初级判据](verification/Quasi.txt) 对任意固定上界 $p$ 同时处理所有权和 $i\le p$。记 $E=L_1,D=L_{-1}$，设 $x$ 在第 $i$ 径向层中，$E^{r+1}x=0$。正权时取 $r<h$ 即可，因不存在权一的模字。若 $r>0$ 且 $y=E^r x\ne0$，则 $y$ 仍在相应的第 $i$ 层，且 $Ey=0$。由 [GlobalConformalTowers](../output/VOA/Core/GlobalConformalTowers.lean) 得
+$$
+E^rD^ry=a y,\qquad a=r!\left(2(h-r)\right)_r>0.
+$$
+置 $z=D^r(y/a)$。由两个伴随方向，$x-z$ 与 $z$ 在含共轭的型中两个方向都正交，且 $E^r(x-z)=0$。$z$ 的对角值为 $y$ 的对角值除以 $a$，余项按深度归纳。零权直接是准初级。反向在 $Ex=0$ 时平面算子固定 $x$，用原商的核等式排除零向量。
+
+[完整等价](verification/Comparison.txt)进一步从径向层符号推出每步的双线性限制非退化。若非零根向量存在，以其共轭在当前步测试，便与层符号冲突。径向型在原商上为 Hermitian 型，故实部定号可恢复正实数见证。负整数权由正能量消去。由此得到任意指定实结构下的 `Virasoro.unitarity_iff`。这没有给出未验范围中的符号。
+
 ## 直接核对真空和单字
 
 [OneMoment](../output/Atlas28/OneMoment.lean) 独立使用原题有理数求值器。它不依赖任何表示或商的存在性。设 $B_{i,m,j}$ 为 $i$ 个 $1$、一个非负模 $m$、$j$ 个 $1$ 及末模 $-(i+m+j)$ 的真空矩。由首模 $1$ 的交换关系与末尾 $1$ 的个数归纳，得到 `block_law` 与 `block_step`，即 $B_{i+1,m,j}=0$ 及 $B_{0,m,j+1}=(m-1)B_{0,m+1,j}$。其中 $m=0$ 另用 $B_{0,1,j}=0$。由 `translation_head` 消去 $-1$，平面和的每个对角项非正，首项严格负。最后以原题的复系数配对和全体同权根测试证明以下范围。

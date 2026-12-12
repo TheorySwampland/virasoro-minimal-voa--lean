@@ -1,0 +1,31 @@
+@Atlas28.Model.sign_of_primary : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} {q : ℕ} {B : W.InvariantForm} {R : VOA.RealStructure W} {F : VOA.GradedFlag W},
+  Atlas28.Model q B R F →
+    ∀ {p : ℕ}, Atlas28.PrimarySign B R p → Atlas28.RadialSign (Atlas28.wordSpan (Atlas28.Boundary.X W)) B.form R.rho p
+@Atlas28.Model.primary_iff : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} {q : ℕ} {B : W.InvariantForm} {R : VOA.RealStructure W} {F : VOA.GradedFlag W},
+  Atlas28.Model q B R F →
+    ∀ (p : ℕ),
+      Atlas28.PrimarySign B R p ↔
+        ∀ (h i : ℕ),
+          i ≤ p →
+            have G :=
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+                (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+            (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h i a →
+                  (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                      ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h i b → G a b = 0) →
+                    ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+              ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h i a →
+                  ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                    (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                        (∀ u ∈ b.support,
+                            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < i) →
+                          G a b = 0) →
+                      0 < (-1) ^ i * (G a a).re
+'VOA.globalDescendantFactor_real_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.L1_pow_Lneg1_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.sign_of_primary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.primary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

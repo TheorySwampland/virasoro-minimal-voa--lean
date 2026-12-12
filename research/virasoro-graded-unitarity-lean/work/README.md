@@ -18,6 +18,7 @@
 | `compact` | [Compact](../output/Atlas28/Compact.lean) | 11 个上游文件，含实结构的上游定义 |
 | `zero` | [Wakimoto](../draft/Atlas28/Wakimoto.lean) | 29 个上游文件，净增 11 项。任意截断上界的零模公式 |
 | `current` | [AffineStep](../draft/Atlas28/AffineStep.lean) | 80 个上游文件，与短入口共用 54 项，净增 26 项。目标为给定紧实结构的流作用与奇异符号界时在实际仿射商上完成归纳 |
+| `comparison` | [Comparison](../output/Atlas28/Comparison.lean) | 100 个上游模块。任意实结构下与完整上游分级幺正性的双向等价，含准初级归约 |
 | `virasoro` | [Virasoro](../output/Atlas28/Virasoro.lean) | 99 个上游模块，不需要长度二符号结论。实际原商、实结构、严格前步、平面型与全参数条件转移 |
 | `through` | [ThroughTwo](../output/Atlas28/ThroughTwo.lean) | 与本机当前小段验收一致。115 个模块，含分次型拆分、七份兼容改动与自对偶删节 |
 | `two` | [ThroughTwo](../output/Atlas28/ThroughTwo.lean) | 单元内 114 个模块，沿用删节的 `VirasoroSelfDual` |

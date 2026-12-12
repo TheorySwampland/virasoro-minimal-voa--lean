@@ -106,4 +106,6 @@ end Atlas28.PrimarySource
 #check @Atlas28.PrimarySource.L1_grading_one
 #print axioms Atlas28.PrimarySource.weightOne_adj
 #print axioms Atlas28.PrimarySource.L1_grading_one
+#print axioms VOA.PBWTheorem.bottom_injective
+#print axioms VOA.pbw
 #print axioms VOA.AffineVOA.Inst.closed_vacuum_ne_zero

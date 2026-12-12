@@ -1,6 +1,6 @@
 # 上游声明索引
 
-各节名对应本单元的 Lean 模块。链接逐条指向 Fedor K. Popov 与 Leonardo Rastelli 的 [LeanVOA v1.1 固定源码](https://github.com/Fedor-Popov/Lean_VOA/tree/faedf8eb9e3fe275d3ac09e645aac694e496e965)，行号按原文件计算。共 109 个声明位置，包括目标定义、证明使用的引理及需要核对的上游数据。当前是否编译过相应声明，请查[模块范围](verification/scope.tsv)及[状态](STATE.md)。源码中有开放问题的旧注释，实际使用的前提以定理类型为准。
+各节名对应本单元的 Lean 模块。链接逐条指向 Fedor K. Popov 与 Leonardo Rastelli 的 [LeanVOA v1.1 固定源码](https://github.com/Fedor-Popov/Lean_VOA/tree/faedf8eb9e3fe275d3ac09e645aac694e496e965)，行号按原文件计算。共 153 个声明位置，包括目标定义、证明使用的引理及需要核对的上游数据。当前是否编译过相应声明，请查[模块范围](verification/scope.tsv)及[状态](STATE.md)。源码中有开放问题的旧注释，实际使用的前提以定理类型为准。
 
 * [输入与归属](../input/README.md)记录原版及兼容分叉的区别、许可和具体源码差分。
 * [本地证明对照](transition.md)说明每组声明的用途，特别是实际单商的秩界不需要仿射幺正性，最终转移则需要。
@@ -18,14 +18,31 @@
 * `RealStructure` 的 [`RealStructure`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/RealStructure.lean#L79)、[`rho_L`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/RealStructure.lean#L108)
 * `InvariantFormRadical` 的 [`gradedForm`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/InvariantFormRadical.lean#L364)、[`gradedForm_apply`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/InvariantFormRadical.lean#L367)
 
+## Separation
+
+* `InvariantFormRadical` 的 [`mem_maxGradedIdeal_iff_grading`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/InvariantFormRadical.lean#L344)、[`leftRadical_eq_maxGradedIdeal`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/InvariantFormRadical.lean#L278)、[`isSimple_iff_leftRadical_eq_bot`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/InvariantFormRadical.lean#L315)
+
+## Bottom
+
+* `QuotientVOA` 的 [`IsGradedIdeal`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/QuotientVOA.lean#L155)
+* `ZhuPolynomialSimplicity` 的 [`exists_nat_weight_ne_bot_of_ideal_ne_bot`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Modules/ZhuPolynomialSimplicity.lean#L65)
+* `AffineSl2BoundaryMaximalIdeal` 的 [`singularQuotientCurrentStable_isGraded`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2BoundaryMaximalIdeal.lean#L379)、[`exists_positiveCurrentSingular_of_currentStable`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2BoundaryMaximalIdeal.lean#L567)
+
+## Quasi
+
+* `GlobalConformalTowers` 的 [`globalDescendantFactor_real_pos`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/GlobalConformalTowers.lean#L55)、[`L1_pow_Lneg1_pow`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/GlobalConformalTowers.lean#L75)
+
+## Comparison
+
+* `GradedUnitarity` 的 [`GradedUnitaryAt`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/GradedUnitarity.lean#L542)
+
 ## Virasoro
 
 * `VirasoroGrading` 的 [`energyVir_cons`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroGrading.lean#L40)
 * `VirasoroSpanning` 的 [`negWordVir_cons`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroSpanning.lean#L58)
 * `LeeYangRigidity` 的 [`virasoroVOA_L_eq_Lop`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/LeeYangRigidity.lean#L78)
-* `VirasoroSimple` 的 [`virasoroSimple`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroSimple.lean#L221)
-* `VirasoroQuotientForm` 的 [`Bsimp`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroQuotientForm.lean#L64)、[`Bsimp_normalized`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroQuotientForm.lean#L69)、[`Bsimp_isSymmetric`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroQuotientForm.lean#L150)、[`Bsimp_isFullyInvariant`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroQuotientForm.lean#L75)、[`Bsimp_leftRadical`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroQuotientForm.lean#L80)、[`mkQ_L`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroQuotientForm.lean#L88)
-* `InvariantFormRadical` 的 [`mem_maxGradedIdeal_iff_grading`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/InvariantFormRadical.lean#L344)、[`leftRadical_eq_maxGradedIdeal`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/InvariantFormRadical.lean#L278)
+* `VirasoroSimple` 的 [`virasoroSimple`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroSimple.lean#L221)、[`virasoroSimple_isSimple`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroSimple.lean#L250)
+* `VirasoroQuotientForm` 的 [`Bsimp`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroQuotientForm.lean#L64)、[`Bsimp_normalized`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroQuotientForm.lean#L69)、[`Bsimp_isSymmetric`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroQuotientForm.lean#L150)、[`Bsimp_isFullyInvariant`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroQuotientForm.lean#L75)、[`mkQ_L`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroQuotientForm.lean#L88)
 * `VirasoroGoodFiltration` 的 [`virFil`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroGoodFiltration.lean#L76)、[`goodFil`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroGoodFiltration.lean#L84)、[`virGradedFlag`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroGoodFiltration.lean#L223)
 * `VirasoroGradedUnitarity` 的 [`VirGradedUnitary`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroGradedUnitarity.lean#L140)
 
@@ -35,6 +52,28 @@
 * `VirasoroLengthTwoBoundary` 的 [`boundaryCharge`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroLengthTwoBoundary.lean#L35)
 * `VirasoroBoundaryRealStructure` 的 [`boundaryVirasoroRealStructure`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroBoundaryRealStructure.lean#L65)
 * `VirasoroLengthTwoLayerPositive` 的 [`boundary_gradedUnitaryThroughTwo`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroLengthTwoLayerPositive.lean#L762)
+
+## PrimarySource
+
+* `AffineSl2Rigidity43` 的 [`weightOne_adj`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2Rigidity43.lean#L701)、[`wordDegA_nonneg`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2Rigidity43.lean#L717)、[`wordDegA_eq_nil_of_zero`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2Rigidity43.lean#L726)、[`wordDegA_eq_one`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2Rigidity43.lean#L735)、[`omega2_hspan_one`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2Rigidity43.lean#L752)、[`L1_grading_one`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2Rigidity43.lean#L767)
+* `Induced` 的 [`bottom_injective`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Foundations/PBWTheorem/Induced.lean#L88)
+* `AffineLie` 的 [`pbw`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Foundations/AffineLie.lean#L930)、[`vacuumVector_ne_zero`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Foundations/AffineLie.lean#L942)
+* `AffineSl2VOAInstance` 的 [`closed_vacuum_ne_zero`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2VOAInstance.lean#L207)
+
+## SimpleAffine
+
+* `QuotientVOA` 的 [`maxGradedIdeal`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/QuotientVOA.lean#L553)、[`isSimple_maxQuotientVOA'`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/QuotientVOA.lean#L723)、[`vacuum_not_mem_maxGradedIdeal`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/QuotientVOA.lean#L567)、[`quotientVOA_mkQ_smul`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/QuotientVOA.lean#L479)、[`maxQuotientVOA`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/QuotientVOA.lean#L586)
+* `InvariantFormFHL2` 的 [`canonicalInvariantForm`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/InvariantFormFHL2.lean#L564)、[`canonicalInvariantForm_normalized`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/InvariantFormFHL2.lean#L573)、[`canonicalInvariantForm_isFullyInvariant`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/InvariantFormFHL2.lean#L568)
+* `AffineSl2GoodFiltration` 的 [`correctedAffineRQuotientFlag`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2GoodFiltration.lean#L778)、[`correctedAffineRQuotientFlag_piece`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2GoodFiltration.lean#L785)、[`mode_piece_mem_piece_add`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2GoodFiltration.lean#L457)
+* `AffineSl2VOAInstance` 的 [`smul_currentState_eq_J`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2VOAInstance.lean#L167)、[`currentState_mem_grading`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2VOAInstance.lean#L173)
+* `AffineSl2GeneralWordRelations` 的 [`simpleCurrent`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2GeneralWordRelations.lean#L25)、[`simpleCurrent_mode_mkQ`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2GeneralWordRelations.lean#L32)、[`simple_quasiPrimary`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2GeneralWordRelations.lean#L42)、[`simpleForm`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2GeneralWordRelations.lean#L49)
+* `AffineSl2Reconstruction` 的 [`wordStateA_span`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2Reconstruction.lean#L173)
+* `AffineSl2VOA` 的 [`J_vacuum_nonneg`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2VOA.lean#L391)
+
+## AffineStep
+
+* `AffineSl2` 的 [`current_comm`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2.lean#L319)
+* `Sl2CosetConcreteSimple` 的 [`maxQuotientAffineAction`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/Sl2CosetConcreteSimple.lean#L37)、[`simpleAction_current`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/Sl2CosetConcreteSimple.lean#L96)
 
 ## Transfer
 
@@ -52,26 +91,28 @@
 * `AffineSl2` 的 [`fabc`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2.lean#L87)、[`kappa`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2.lean#L97)
 * `AffineSl2VermaDual` 的 [`adjointColour`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2VermaDual.lean#L22)
 
-## Joint
+## Creation
 
 * `AffineSl2BelowCriticalFlag` 的 [`grading_le_span_creation`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2BelowCriticalFlag.lean#L211)
-* `AffineSl2JointGram` 的 [`universalForm_invariant`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2JointGram.lean#L26)、[`universalForm_normalized`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2JointGram.lean#L31)
-* `ConcreteHodgeSymmetry` 的 [`simpleForm_mkQ`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/ConcreteHodgeSymmetry.lean#L64)
+* `AffineSl2Assembly` 的 [`gradingZA_le_hspan`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2Assembly.lean#L384)、[`wordDegA_cons`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2Assembly.lean#L301)
+* `AffineSl2VOA` 的 [`wordStateA_cons`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2VOA.lean#L431)、[`J_mem_gradingZA`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2VOA.lean#L209)、[`vacuumA_mem_gradingZA_zero`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2VOA.lean#L169)
 
-## Horizontal
+## CorrectedSource
 
+* `JetStrictSqueeze` 的 [`mem_of_mem_iSup_indep`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/JetStrictSqueeze.lean#L51)
 * `AdamovicSymbolDescent` 的 [`weightPiece_le_wordSpanWt`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AdamovicSymbolDescent.lean#L116)、[`wordWt`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AdamovicSymbolDescent.lean#L62)、[`letterWt`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AdamovicSymbolDescent.lean#L57)、[`correctedWordState_mem_grading`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AdamovicSymbolDescent.lean#L72)
 * `AdamovicSymbolWords` 的 [`letterOp`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AdamovicSymbolWords.lean#L59)、[`letterOp_current`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AdamovicSymbolWords.lean#L118)、[`letterOp_sugawara`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AdamovicSymbolWords.lean#L122)
+
+## Corrected
+
 * `AffineSl2GoodFiltration` 的 [`correctedAffineRFlag_modeCompatible`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2GoodFiltration.lean#L758)、[`correctedWordState_mem_piece`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2GoodFiltration.lean#L102)、[`conformalVector_mem_piece_one`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2GoodFiltration.lean#L187)
-* `BRSTGoodnessMatter` 的 [`correctedPiece_J_nonneg`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/BRSTGoodnessMatter.lean#L276)
+* `BRSTGoodnessMatter` 的 [`correctedPiece_J_nonneg`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/BRSTGoodnessMatter.lean#L276)、[`correctedWord_J_nonneg`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/BRSTGoodnessMatter.lean#L219)
 * `AffineSl2Virasoro` 的 [`Lcomm_J_apply`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2Virasoro.lean#L709)
 
-## Sugawara
+## Wakimoto
 
-* `AffineSl2VOA` 的 [`kappaInv`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2VOA.lean#L475)
-* `AffineSl2L0Cov` 的 [`Lsug0_eq_finsum_L0sum`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2L0Cov.lean#L882)、[`L0sum_apply`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2L0Cov.lean#L859)、[`sug0TermJ_apply`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2L0Cov.lean#L77)
-* `AffineSl2VOAInstance` 的 [`closed_L`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2VOAInstance.lean#L108)
-* `AffineSl2BelowCriticalFlag` 的 [`J_mem_grading`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2BelowCriticalFlag.lean#L183)
+* `AffineSl2VOA` 的 [`kappaInv`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2VOA.lean#L475)、[`J_gradingZA_eq_zero`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2VOA.lean#L218)
+* `AffineSl2L0Cov` 的 [`hYA_L0`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2L0Cov.lean#L1090)、[`Lsug0_eq_finsum_L0sum`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2L0Cov.lean#L882)、[`L0sum_apply`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2L0Cov.lean#L859)、[`sug0TermJ_apply`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2L0Cov.lean#L77)
 
 ## Spectrum
 

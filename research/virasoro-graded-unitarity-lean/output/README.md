@@ -7,6 +7,8 @@
 | 模块 | 结论与检验 |
 | --- | --- |
 | [ThroughTwo](Atlas28/ThroughTwo.lean) | [两条原结论及商上版本](../work/verification/ThroughTwo.txt)已在全部奇数 $q\ge5$、所有权的 $p\le2$ 或 $\lfloor h/2\rfloor<p$ 上通过，特别包括 $h\le5$ 的所有步。使用 115 个上游文件。 |
+| [Comparison](Atlas28/Comparison.lean) | [双向比较](../work/verification/Comparison.txt)证明 LeanVOA 的全参数 `VirGradedUnitary` 恰等价于所有权和滤过步的两项原题结论。 |
+| [Quasi](Atlas28/Quasi.lean) | [准初级判据](../work/verification/Quasi.txt)证明对每个长度上界只需定号被 $L_1$ 消去的径向层向量。 |
 | [Virasoro](Atlas28/Virasoro.lean) | [实际商到原题](../work/verification/Virasoro.txt)在所有权和步上成立。整题转移仍需上游 `VirGradedUnitary` 前提。 |
 | [OneMoment](Atlas28/OneMoment.lean) | [原题两项测试](../work/verification/OneMoment.txt)已覆盖全部 $q\ge5$ 的 $p\le1$ 和 $h\le3$ 两个范围的并集。 |
 | [Exhaustive](Atlas28/Exhaustive.lean) | [任意参数的零测试等价](../work/verification/Exhaustive.txt)。$p\ge\lfloor h/2\rfloor$ 时给出原题第一条，$p>\lfloor h/2\rfloor$ 时给出两条。该独立入口另用 LeanVOA 的 14 个原文件。 |

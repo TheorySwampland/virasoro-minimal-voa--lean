@@ -13,3 +13,5 @@ The short tree also takes the compatibility edits in InvariantFormCanonicalPStep
 Atlas28.Bottom adapts the occupied-weight argument of Fedor K. Popov's VOA.Modules.ZhuPolynomialSimplicity under Apache-2.0. It proves vanishing directly on the graded subspace using the mode degree. The source header describes this change.
 
 The short and reduced trees narrow the Mathlib umbrella in Leonardo Rastelli's VirasoroLengthTwoArithmetic and restore the direct Orthogonal import in VirasoroLengthTwoTowers. Neither file changes any declaration. Atlas28.CorrectedSource selects universal statements from Fedor Popov's JetStrictSqueeze, BRSTGoodnessMatter, AdamovicSymbolWords and AdamovicSymbolDescent. Atlas28.PrimarySource selects the weight-one arguments from Leonardo Rastelli's AffineSl2Rigidity43. Both selections keep the original proofs in separate namespaces.
+
+The affine entry includes PBWTheorem/Construction, LieRep and Induced from the release. Foundations/AffineLie uses the 4.37 compatibility changes from the same jcguu95 fork described above. Its original file and the sources of the 26-module addition are also preserved in the release supplement.
