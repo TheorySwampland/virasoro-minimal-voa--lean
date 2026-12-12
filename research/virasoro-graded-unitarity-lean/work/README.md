@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | `checked` | [Atlas28](../output/Atlas28.lean) | 无 |
 | `affine` | [Affine](../output/Atlas28/Affine.lean)、[Height](../output/Atlas28/Height.lean)、[SugawaraSum](../output/Atlas28/SugawaraSum.lean) | 无。抽象归纳和辅助公式，不含实际 VOA |
-| `exhaustive` | [Exhaustive](../output/Atlas28/Exhaustive.lean) | 14 个原版模块，Fock 真空表示 |
+| `exhaustive` | [Descent](../output/Atlas28/Descent.lean) 和 [Exhaustive](../output/Atlas28/Exhaustive.lean) | 14 个原版模块，Fock 真空表示 |
 | `connection` | [Boundary](../output/Atlas28/Boundary.lean) 和 [Connection](../output/Atlas28/Connection.lean) | 11 个模块，包含单独拆出的分次型和完整的分级幺正性定义 |
 | `through` | [ThroughTwo](../draft/Atlas28/ThroughTwo.lean) | 与本机当前小段验收一致。115 个模块，含分次型拆分、七份兼容改动与自对偶删节 |
 | `two` | [ThroughTwo](../draft/Atlas28/ThroughTwo.lean) | 单元内 114 个模块，沿用删节的 `VirasoroSelfDual` |
@@ -31,6 +31,8 @@
 本机窗口内用 `uv run --no-project python work/segment.py 0` 只核对净余范围。正整数表示本次小段实际尝试的模块数。在每个模块前检查共享队列，发现占用即退出，模块由 `serial.py` 各自持锁。该入口只接受原 114 项及单独拆出的 `GradedForm`，不会转入 1,300 项主转移。原 `VirasoroSelfDual` 的删节来自 [trim.py](trim.py)，兼容修订来自 [port_two.py](port_two.py)，两条分次型声明的原文抽取见 [partition.py](partition.py)。未经窗口安排，不得把单模块命令串成整批重放。
 
 在恢复的独立源码树中，常规环境下用 `lake build` 构建其入口，用 `lake env lean -j1 Audit.lean` 复核已附的审计入口。大规模依赖或复跑须先按 Owner 调度取得窗口，本机应按 `order.txt` 每次只取一个模块，在各项实际命令上加 [ENTRY](../ENTRY.md) 的前缀，不把全工程放在同一次持锁中。带缓存的直接 Lean 验收与从清洁源码重建分别记录。
+
+[运行范围](verification/scope.tsv)由 [report.py](report.py) 汇总已存在的 olean、对应成功命令与源码哈希，跳过工作缓存中的独立副本。最初两项 `lake` 取 Lake 报告的编译时间及 olean 时间，其余取实际单项命令的时间与退出时刻。`lean+hash` 还把源文件和原始日志摘要与当次记录逐项比较，`lean` 是启用这个记录前的单项检查。[历史](verification/build.tsv)保留实际失败轮次。范围统计只计每个模块最近的成功运行。传递公理的证据是各次实际 `#print axioms` 输出。
 
 ## Comparator
 

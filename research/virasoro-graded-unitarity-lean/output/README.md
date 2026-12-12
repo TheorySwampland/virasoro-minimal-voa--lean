@@ -8,6 +8,7 @@
 | --- | --- |
 | [OneMoment](Atlas28/OneMoment.lean) | [原题两项测试](../work/verification/OneMoment.txt)已覆盖全部 $q\ge5$ 的 $p\le1$ 和 $h\le3$ 两个范围的并集。 |
 | [Exhaustive](Atlas28/Exhaustive.lean) | [任意参数的零测试等价](../work/verification/Exhaustive.txt)。$p\ge\lfloor h/2\rfloor$ 时给出原题第一条，$p>\lfloor h/2\rfloor$ 时给出两条。该独立入口另用 LeanVOA 的 14 个原文件。 |
+| [Descent](Atlas28/Descent.lean) | [商与实结构](../work/verification/Descent.txt)证明原题的两个代表元测试与相应商上命题等价，平面型在整个同权商上非退化。 |
 | [Bridge](Atlas28/Bridge.lean) | [联合审计](../work/verification/Audit.txt)给出 `RealVacuum.of_radial` 的全部参数，含表示、真空、双线性型、共轭与径向分层符号。 |
 | [Connection](Atlas28/Connection.lean) | [上游分级幺正性的两个连接](../work/verification/Connection.txt)逐项列出所需的输入。独立入口使用 11 个上游模块。 |
 | [Boundary](Atlas28/Boundary.lean) | [字步比较与商](../work/verification/Boundary.txt)涵盖任意顺序、齐次根、奇参数指标和中心荷。 |

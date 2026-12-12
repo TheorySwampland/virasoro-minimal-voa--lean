@@ -153,7 +153,7 @@ def project(stage, directory=None, overrides=None, port=False):
         path=Path('VOA/Examples/VirasoroSelfDual.lean')
         lib[path]=(OUT/path).read_bytes()
     roots={'checked':['Atlas28'], 'two':['Atlas28.ThroughTwo'],'through':['Atlas28.ThroughTwo'],
-           'exhaustive':['Atlas28.Exhaustive'],'connection':['Atlas28.Boundary'],
+           'exhaustive':['Atlas28.Descent'],'connection':['Atlas28.Boundary'],
            'affine':['Atlas28.Affine','Atlas28.Symbol','Atlas28.SugawaraSum'],
            'solution':['Solution']}[stage]
     files={}

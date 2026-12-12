@@ -1,0 +1,36 @@
+Atlas28.Descent.quotient_iff : ∀ (q h p : ℕ),
+  (have B :=
+      ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+        (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+    (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+        ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+          (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → B a b = 0) →
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+      ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+        ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+          ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+            (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                (∀ u ∈ b.support, ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                  B a b = 0) →
+              0 < (-1) ^ p * (B a a).re) ↔
+    have G := Atlas28.Descent.form (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+    (∀ x ∈ Atlas28.Descent.step q h p, (∀ y ∈ Atlas28.Descent.step q h p, G x y = 0) → x = 0) ∧
+      ∀ x ∈ Atlas28.Descent.step q h p,
+        x ≠ 0 → (∀ y ∈ Atlas28.Descent.earlier q h p, G x y = 0) → 0 < (-1) ^ p * (G x x).re
+@Atlas28.Descent.plane_nondegenerate : ∀ {q h : ℕ} (x : Atlas28.Descent.Simple q h),
+  (∀ (y : Atlas28.Descent.Simple q h),
+      Atlas28.Descent.form (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h) x y = 0) →
+    x = 0
+'Atlas28.Descent.plane_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Descent.radial_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Descent.Descends.form_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Descent.Descends.smul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Descent.Descends.real_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Descent.rho_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Descent.rho_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Descent.rho_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Descent.rho_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Descent.plane_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Descent.zero_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Descent.quotient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
