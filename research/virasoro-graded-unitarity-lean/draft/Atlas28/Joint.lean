@@ -5,27 +5,21 @@ Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license in output/VOA/LICENSE.
 The version below uses the bilinear adjoint and the actual simple quotient.
 -/
-import Atlas28.Connection
+import Atlas28.Creation
 import VOA.Examples.TwoSeriesHodgeGoodness
-import VOA.Examples.AffineSl2BelowCriticalFlag
-import VOA.Examples.AffineSl2JointGram
-import VOA.Examples.ConcreteHodgeSymmetry
 
 /-!
 # Trivial positive-current kernel in positive weight
 
-A homogeneous lift of the vector pairs to zero against every creation image.
-The positive-mode hypothesis is used only in the quotient. Li's levelwise
-radical theorem then puts the lift in the maximal graded ideal.
+Apply the homogeneous creation result directly to the simple quotient.
+Its normalized fully invariant form separates each grade by simplicity.
 -/
 
 noncomputable section
-
 namespace Atlas28
 
 open VOA VOA.TwoSeries VOA.AffineVOA VOA.AffineSl2GeneralRigidity
-open VOA.AffineSl2BelowCritical
-open VOA.ConcreteHodge (simpleForm_mkQ)
+open VOA.VertexOperatorAlgebra
 
 variable (L : CosetLevels)
 
@@ -35,19 +29,12 @@ local notation "I" => QuotVOA.maxGradedIdeal (universal L.kA L.aNoncritical)
 theorem actual_joint_grade {h : ℤ} (hh : 0 < h) {x : ASpace L}
     (hx : x ∈ (AVOA L).grading h)
     (hkill : ∀ a (n : ℕ), 0 < n → aMode L a n x = 0) :
-    x = 0 := by
-  change x ∈ ((universal L.kA L.aNoncritical).grading h).map (I).mkQ at hx
-  refine Connection.joint_kernel (affineForm L)
-    (universal L.kA L.aNoncritical).grading (I).mkQ (J L.kA) (aMode L)
-    (grading_le_span_creation L.aNoncritical) ?_ (aMode_mkQ L) (aMode_adj L) hh hx hkill
-  intro n v hv htest
-  rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
-  apply (LiRadical.mem_maxGradedIdeal_iff_grading
-    (universalForm_invariant L.kA L.aNoncritical)
-    (universalForm_normalized L.kA L.aNoncritical) hv).mpr
-  intro y hy
-  rw [← simpleForm_mkQ L.kA L.aNoncritical]
-  exact htest y hy
+    x = 0 :=
+  wakimoto_joint (affineForm L) (simple_isSimple L.kA L.aNoncritical)
+    (canonicalInvariantForm_isFullyInvariant (simple_vacuum_ne_zero L.kA L.aNoncritical)
+      (simple_quasiPrimary L.kA L.aNoncritical))
+    (simpleForm_normalized L.kA L.aNoncritical) (k := L.kA) (I).mkQ (aMode L)
+    (fun _ => rfl) (aMode_mkQ L) (aMode_adj L) hh hx hkill
 
 /-- Exactly the `joint` field of `Atlas28.CurrentData` for the two-series affine factor. -/
 theorem actual_joint (p h : ℕ) (hh : 0 < h) :

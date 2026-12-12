@@ -51,6 +51,8 @@ def upstream():
             if not m.isfile() or n not in hashes or n in data: raise ValueError(m.name)
             data[n]=a.extractfile(m).read()
     for n,h in hashes.items():
+        if n.parent==Path('VOA/Examples') and (RELEASE/n.name).is_file():
+            data[n]=(RELEASE/n.name).read_bytes()
         if n not in data: data[n]=(OUT/n).read_bytes()
         if digest(data[n])!=h: raise ValueError(f'upstream digest mismatch for {n}')
     return data
@@ -176,22 +178,34 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
     pins=check_files()
     lib=upstream()
     count=len(lib)
+    if stage in ('current','zero'):
+        # These two stages have exactly the module variants of the reduced
+        # transfer. They do not depend on its special boundary ideal proof.
+        port=True
     if narrow and (not port or stage!='solution'):
         raise ValueError('narrow requires solution --port')
     if port:
-        if stage not in ('two','solution'): raise ValueError('port requires an upstream stage')
+        if stage not in ('two','solution','zero','current'): raise ValueError('port requires an upstream stage')
         original=lib
         lib,edits=port_snapshot(original)
         if narrow:
             if __package__: from .narrow import adapt,NOTICE
             else: from narrow import adapt,NOTICE
             lib=adapt(original,lib,OUT)
-    if stage in ('connection','model','through'):
+        if stage in ('zero','current'):
+            if __package__: from .partition import split
+            else: from partition import split
+            lib.update(split(original,lib))
+        if stage in ('current','solution'):
+            if __package__: from .current_word import NAME,extract
+            else: from current_word import NAME,extract
+            selection=extract(lib)
+    if stage in ('connection','model','through','separation','compact'):
         if __package__: from .partition import split
         else: from partition import split
         ported,changes=port_snapshot(lib)
         factored=split(lib,ported)
-        if stage=='through':
+        if stage in ('through','separation'):
             for m in (ROOT/'work/virasoro.txt').read_text().splitlines():
                 f=source(m)
                 if f in changes and f not in factored:
@@ -205,9 +219,18 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
         else: from narrow import selfdual,SELF
         lib[SELF]=selfdual(lib[SELF].decode()).encode()
         if lib[SELF]!=(OUT/SELF).read_bytes(): raise ValueError(SELF)
-    roots={'checked':['Atlas28'],'bottom':['Atlas28.Bottom'], 'two':['Atlas28.ThroughTwo'],'through':['Atlas28.ThroughTwo'],
+    if stage=='through':
+        if __package__: from .narrow import ARITH,arithmetic,direct
+        else: from narrow import ARITH,arithmetic,direct
+        lib[ARITH]=arithmetic(lib[ARITH].decode()).encode()
+        if lib[ARITH]!=(OUT/ARITH).read_bytes(): raise ValueError(ARITH)
+        for n,data in direct(lib).items():
+            if data!=(OUT/n).read_bytes(): raise ValueError(n)
+            lib[n]=data
+    roots={'checked':['Atlas28'],'compact':['Atlas28.Compact'],'bottom':['Atlas28.Bottom'],'separation':['Atlas28.Separation'], 'two':['Atlas28.ThroughTwo'],'through':['Atlas28.ThroughTwo'],
            'exhaustive':['Atlas28.Descent'],'connection':['Atlas28.Boundary'],'model':['Atlas28.Realization'],
            'affine':['Atlas28.Affine','Atlas28.Symbol','Atlas28.SugawaraSum'],
+           'zero':['Atlas28.Wakimoto'],'current':['Atlas28.AffineStep'],
            'solution':['Solution']}[stage]
     files={}
     active=set()
@@ -229,6 +252,15 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
         active.remove(f)
         files[f]=data
     for n in roots: visit(n)
+    if stage in ('current','solution'):
+        if not port:
+            if __package__: from .current_word import NAME,extract
+            else: from current_word import NAME,extract
+            selection=extract(lib)
+        if __package__: from .primary import NAME as primary_name,extract as primary
+        else: from primary import NAME as primary_name,extract as primary
+        if files[primary_name]!=primary(lib): raise ValueError('changed primary source')
+        if files[NAME]!=selection: raise ValueError('changed corrected-word source')
     if any(re.search(r'\b(?:sorry|sorryAx|admit|axiom|native_decide|implemented_by)\b',
                      without_comment(x.decode())) for x in files.values()):
         raise ValueError('inspect proof source')
@@ -247,7 +279,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
     (dest/'VOA').mkdir(exist_ok=True)
     for n in ('LICENSE','NOTICE.md'):
         shutil.copyfile(OUT/'VOA'/n,dest/'VOA'/n)
-    if port or stage in ('connection','model','through'):
+    if port or stage in ('connection','model','through','separation','compact'):
         shutil.copyfile(SRC/'port/NOTICE.md',dest/'VOA/PORT.md')
         with (dest/'VOA/NOTICE.md').open('a') as notice:
             notice.write('\nCompatibility edits and provenance are listed in [PORT.md](PORT.md).\n')
@@ -269,7 +301,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
         with (dest/'VOA/NOTICE.md').open('a') as f: f.write(NOTICE)
     if stage!='solution':
         (dest/'Audit.lean').write_text(audit_source(files))
-    write_readme(dest,stage,roots,total,port or stage in ('connection','model','through'))
+    write_readme(dest,stage,roots,total,port or stage in ('connection','model','through','separation','compact'))
     if overrides:
         # The user may supply a verified local cache. Its package names must match.
         spec=json.loads(Path(overrides).read_text())
@@ -289,7 +321,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','model','two','through','bottom','solution'])
+    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','model','two','through','bottom','separation','compact','zero','current','solution'])
     parser.add_argument('--directory',help='new directory name under work/cache')
     parser.add_argument('--overrides',type=Path,help='optional existing package-overrides.json')
     parser.add_argument('--port',action='store_true',help='apply the checked source diff from the Lean 4.37 fork')

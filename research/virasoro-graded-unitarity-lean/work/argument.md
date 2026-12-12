@@ -81,3 +81,9 @@ The two conditional arrows are composed in `Model.from_current`. Its hypotheses 
 ## Removing the ordinary-module detour
 
 In the proof of existence of a positive-current singular vector, take a nonzero graded subspace $Q$ stable under the currents. Its decomposition as a supremum of $Q \cap W_n$ gives a nonzero intersection. Negative grades vanish, so there is a least such $n$. A nonzero $v$ in that intersection has $u_{(m)}v$ in $Q \cap W_{n-m}$ for each weight-one current $u$. This space is zero for $m \ge 1$. [Bottom](../output/Atlas28/Bottom.lean) proves the argument without an ordinary-module structure on $Q$. The use at the specific affine singular quotient is in the [optional source reduction](narrow.py) and awaits compilation.
+
+## The current vacuum and the actual quotient
+
+[Separation](../output/Atlas28/Separation.lean) combines simplicity and Li’s homogeneous radical criterion directly in the target. Pair the proposed singular vector with a negative current image. Its positive current vanishes, so by adjunction the pairing is zero. Spanning of the positive grade then gives zero. This reasoning requires no comparison of the two canonical invariant forms along the quotient map.
+
+[Compact](../output/Atlas28/Compact.lean) uses cyclic generation by the negative currents. Both vacuum matrix elements vanish on a nonempty creation word. Moving one current across the pairing proves symmetry by induction. In the conjugation calculation the two minus signs come from the compact action and adjunction. Interchanging the two root colours twice gives the identity. The [concrete calculation](../draft/Atlas28/AffineStep.lean) applies these identities on the maximal graded ideal quotient. Its pending inputs are recorded in the [verification status](STATE.md).

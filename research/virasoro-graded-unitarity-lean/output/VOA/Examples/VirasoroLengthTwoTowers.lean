@@ -3,6 +3,8 @@ Copyright (c) 2026 Leonardo Rastelli. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Leonardo Rastelli
 -/
+-- Atlas 28 adds direct imports after narrowing the Mathlib dependency.
+import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import VOA.Examples.VirasoroLengthTwoQuasiPrimary
 import VOA.Core.GlobalConformalTowers
 

@@ -5,12 +5,8 @@ LeanVOA faedf8eb9e3fe275d3ac09e645aac694e496e965.
 Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license (see input/leanvoa/LICENSE).
 -/
-import Atlas28.SugawaraSum
-import Atlas28.Projected
+import Atlas28.Wakimoto
 import VOA.Examples.TwoSeriesHodgeGoodness
-import VOA.Examples.AffineSl2BelowCriticalFlag
-import VOA.Examples.AffineSl2L0Cov
-import Mathlib.Tactic.FinCases
 
 /-!
 # The Sugawara identity on the two-series affine simple quotient
@@ -28,19 +24,6 @@ namespace Atlas28
 open VOA VOA.TwoSeries VOA.AffineVOA VOA.AffineVOA.Inst
 open VOA.AffineVOA.SugawaraCov VOA.AffineSl2GeneralRigidity
 
-/-- Evaluate the normal-ordered zero mode before taking the quotient. -/
-theorem universal_sugawara {k : ℂ} (hk : k + 2 ≠ 0) {t : ℕ}
-    (x : WakModule k) (hx : x ∈ (universal k hk).grading t) :
-    (t : ℂ) • x =
-      (2 * (k + 2))⁻¹ • ∑ᶠ p : ℤ, SugawaraSum.normal (J k) x p := by
-  have hκ : kappaInv = SugawaraSum.inverseForm := by
-    funext a b
-    fin_cases a <;> fin_cases b <;> rfl
-  have hL := (universal k hk).L_zero_grading x hx
-  rw [closed_L k hk 0, Lsug0_eq_finsum_L0sum, Int.cast_natCast] at hL
-  simpa only [c0, dualCoxeter, L0sum_apply, sug0TermJ_apply, hκ, SugawaraSum.normal]
-    using hL.symm
-
 /-- On the actual corrected flag, each vector admits a homogeneous lift.
 Modes numbered above the weight vanish on that lift, including all excess
 terms when the induction cutoff strictly exceeds its weight. -/
@@ -49,15 +32,9 @@ theorem actual_sugawara_at (L : CosetLevels) (p t h : ℕ) (ht : t ≤ h)
     Lowest.contraction (aMode L) h x =
       ((L.kA + 2) * t) • x + (-1 / 2 : ℂ) • Lowest.casimir (aMode L) x := by
   obtain ⟨v, hv, rfl⟩ := Submodule.mem_map.mp hx
-  have hv' : v ∈ (universal L.kA L.aNoncritical).grading t := hv.2
-  have hcut : ∀ a (n : ℕ), t < n → J L.kA a n v = 0 := by
-    intro a n hn
-    have hy := AffineSl2BelowCritical.J_mem_grading L.aNoncritical a n hv'
-    rw [(universal L.kA L.aNoncritical).positivity _ (by omega)] at hy
-    exact (Submodule.mem_bot ℂ).mp hy
-  exact SugawaraSum.quotient_contraction (J L.kA) (aMode L)
+  exact wakimoto_contraction L.aNoncritical (aMode L)
     (QuotVOA.maxGradedIdeal (universal L.kA L.aNoncritical)).mkQ
-    (aMode_mkQ L) L.aNoncritical ht v hcut (universal_sugawara L.aNoncritical v hv')
+    (aMode_mkQ L) ht v hv.2
 
 /-- `CurrentData.sugawara` at the boundary level `k = -2 + 2/(2m+1)`.
 The numerical presentation of `twoSeriesLevels 1` is covered as well. -/

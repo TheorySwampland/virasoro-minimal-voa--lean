@@ -57,6 +57,10 @@ def main():
     entries=list(collect())
     for prefix in ('Atlas28.','VOA.'):
         selected=[e for e in entries if e[0].startswith(prefix)]
+        reuse=[e for e in selected if e[0] in ('Atlas28.CorrectedSource','Atlas28.PrimarySource')]
+        if reuse:
+            print('including',len(reuse),'extracted sources with',sum(e[1] for e in reuse),'lines')
+            print('local net lines',sum(e[1] for e in selected)-sum(e[1] for e in reuse))
         print(prefix,len(selected),'modules',sum(e[1] for e in selected),'lines',
             round(sum(float(e[-2]) for e in selected),2),'successful check seconds')
     with (DEST/'scope.tsv').open('w') as f:

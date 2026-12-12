@@ -12,7 +12,8 @@ def main():
     opts=parser.parse_args()
     tree=project('solution',port=True,narrow=opts.narrow)
     print('upstream lines',sum(len(d.splitlines()) for f,d in tree.items() if f.parts[0]=='VOA'))
-    local={p.relative_to(OUT):p.read_bytes() for p in (OUT/'VOA').rglob('*.lean')}
+    short=(ROOT/'work/virasoro.txt').read_text().splitlines()+['VOA.Core.GradedForm']
+    local={source(n):(OUT/source(n)).read_bytes() for n in short}
     pkgs=json.loads((OUT/'.lake/package-overrides.json').read_text())['packages']
     paths=[Path(p['dir'])/'.lake/build/lib/lean' for p in pkgs]
     seen=set()

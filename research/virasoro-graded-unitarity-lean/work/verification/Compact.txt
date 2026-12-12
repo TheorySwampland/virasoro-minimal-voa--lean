@@ -1,0 +1,18 @@
+@Atlas28.CurrentVacuum.symmetric : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} {B : W.InvariantForm} {M : Fin 3 → ℤ → Module.End ℂ V},
+  Atlas28.CurrentVacuum B M → B.IsSymmetric
+@Atlas28.CurrentVacuum.involutive : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} {B : W.InvariantForm} {M : Fin 3 → ℤ → Module.End ℂ V},
+  Atlas28.CurrentVacuum B M →
+    ∀ (R : VOA.RealStructure W),
+      (∀ (a : Fin 3) (n : ℤ) (x : V), R.rho ((M a n) x) = -(M (Atlas28.Lowest.adjointColour a) n) (R.rho x)) →
+        ∀ (x : V), R.rho (R.rho x) = x
+@Atlas28.CurrentVacuum.conjugate : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} {B : W.InvariantForm} {M : Fin 3 → ℤ → Module.End ℂ V},
+  Atlas28.CurrentVacuum B M →
+    ∀ (R : VOA.RealStructure W),
+      (∀ (a : Fin 3) (n : ℤ) (x : V), R.rho ((M a n) x) = -(M (Atlas28.Lowest.adjointColour a) n) (R.rho x)) →
+        ∀ (x y : V), (B.form (R.rho x)) (R.rho y) = (starRingEnd ℂ) ((B.form x) y)
+'Atlas28.CurrentVacuum.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.CurrentVacuum.involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.CurrentVacuum.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]

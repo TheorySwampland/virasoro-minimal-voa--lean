@@ -91,3 +91,9 @@
 * [Bottom](../output/Atlas28/Bottom.lean) 的最低权和正流公核两条引理已通过，64 行，1.45 秒，驻留峰值 1,524,498,432 字节。[实际类型和两次公理检查](verification/Bottom.txt)均保留。独立恢复 `bottom` 使用 24 个原模块。此处仅要求分次性与流稳定，实际仿射商已有所需前提，调用尚待编译。
 * [缩减候选](narrow.py) 通过原始文件和分叉 Git blob 核对，已在空目录恢复 `solution --port --narrow`，完整基线也保留。兼容基线为 1,300 个上游文件，缩减候选为 1,095 个。后者的 113 个共同文件与短入口的文件内容及传递依赖相同。两者直接导入的 248、228 个 mathlib 模块在锁定缓存中均有对应 olean。详见[逐文件对比](README.md#全题的缩减候选)。缩减候选有 982 项在短入口之外，仍受全题调度约束。
 * 已逐项验收本地 23 个证明模块、6,221 行，以及 86 个上游模块、33,625 行。后者最近成功轮次合计 336.08 秒，含最初一项 Lake 报时。短入口尚余 29 项，未进入全题构建。
+
+## 06:01 UTC 接续
+
+* [Separation](../output/Atlas28/Separation.lean) 在 05:47:08 编译通过，6.44 秒，60 行。见[简单目标分离与正流核](verification/Separation.txt)，两条本地和两条上游定理只用允许的三项公理。[Compact](../output/Atlas28/Compact.lean) 在 05:53:38 编译通过，4.90 秒，115 行。[三项实际结论](verification/Compact.txt)由流真空生成与伴随推出，其中对合与共轭公式还需实结构的流作用。已编译本地证明 25 个模块，6,396 行。
+* `VirasoroLengthTwoArithmetic` 原版直接导入 `Mathlib`，本机实耗 28.67 秒、最大驻留 3,368,566,784 字节。保持声明与证明不变换为八个具体导入，实耗 3.30 秒、1,394,868,224 字节。两次负载不同。后续 `VirasoroLengthTwoTowers` 首次提示缺少正交族线性无关引理，补导 `Mathlib.LinearAlgebra.BilinearForm.Orthogonal` 后通过。两件原版文件另存 [input](../input/README.md)。缩减候选为 1,095 项、308,991 行，直接依赖的 231 个 mathlib 模块均有本机对象。兼容原结构可复用候选数更新为 93。
+* 短入口已编译 105/115，当前成功轮次合计 452.54 秒。05:59 UTC 协调端同意在 96 项净余全部完成后接续额外 26 项。通过 [prepare_current.py](prepare_current.py) 静态校验，完整仿射小入口 80 个上游模块，54 个复用，新增 26 个、12,260 行。未开始该批次。上游移植的 [20 条声明](README.md) 共 297 行含文件头与检查命令，另计。实际商上的 [of_gap](../draft/Atlas28/AffineStep.lean) 和边界的 [affine_input](../draft/Atlas28/Actual.lean) 是待验源码。大规模转移和 Comparator 仍未启动。

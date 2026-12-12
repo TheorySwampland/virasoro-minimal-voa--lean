@@ -1,4 +1,5 @@
 import Atlas28.Realization
+import Atlas28.Separation
 import VOA.Examples.VirasoroGradedUnitarity
 
 /-!
@@ -54,11 +55,8 @@ theorem separates (c : ℂ) (h : ℕ) :
     ∀ x ∈ (virasoroSimple c).grading h,
       (∀ y ∈ (virasoroSimple c).grading h, (Bsimp c).form x y = 0) → x = 0 := by
   intro x hx ho
-  have hm := (LiRadical.mem_maxGradedIdeal_iff_grading
-    (Bsimp_isFullyInvariant c) (Bsimp_normalized c) hx).mpr ho
-  rw [← LiRadical.leftRadical_eq_maxGradedIdeal (Bsimp_isFullyInvariant c)
-    (Bsimp_normalized c), Bsimp_leftRadical] at hm
-  exact hm
+  exact simple_separates (Bsimp c) (virasoroSimple_isSimple c)
+    (Bsimp_isFullyInvariant c) (Bsimp_normalized c) hx ho
 
 theorem model {q : ℕ} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
     (R : RealStructure (virasoroSimple c)) :

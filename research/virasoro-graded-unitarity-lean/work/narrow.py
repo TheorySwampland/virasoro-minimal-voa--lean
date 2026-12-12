@@ -4,6 +4,7 @@ All changes are derived in memory. The full baseline and the release snapshot
 remain available. Each cut needs validation at its own original call site.
 """
 from pathlib import Path
+import json
 
 if __package__:
     from .partition import split
@@ -13,6 +14,7 @@ else:
 VOA=Path('VOA')
 EXAMPLES=VOA/'Examples'
 SELF=EXAMPLES/'VirasoroSelfDual.lean'
+ARITH=EXAMPLES/'VirasoroLengthTwoArithmetic.lean'
 MAIN=EXAMPLES/'AffineSl2BoundaryMainTheorems.lean'
 MAXIMAL=EXAMPLES/'AffineSl2BoundaryMaximalIdeal.lean'
 INPUTS=VOA/'Classification/COne/Inputs.lean'
@@ -20,6 +22,30 @@ INPUTS=VOA/'Classification/COne/Inputs.lean'
 def replace_once(text,old,new):
     if text.count(old)!=1: raise ValueError('unexpected source at '+old)
     return text.replace(old,new,1)
+
+def arithmetic(src):
+    return replace_once(src,'import Mathlib\n',"""-- Atlas 28 replaces the Mathlib umbrella with the imports used below.
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Data.Nat.Choose.Cast
+import Mathlib.Order.Interval.Set.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+""")
+
+def direct(files):
+    table=json.loads(Path(__file__).with_name('direct.json').read_text())
+    changed={}
+    for name,mods in table.items():
+        p=Path(name)
+        src=files[p].decode()
+        i=src.index('import ')
+        extra='-- Atlas 28 adds direct imports after narrowing the Mathlib dependency.\n'
+        extra+=''.join('import '+n+'\n' for n in mods)
+        changed[p]=(src[:i]+extra+src[i:]).encode()
+    return changed
 
 def selfdual(src):
     # Same cut as trim.py, now also checked when restoring a short source tree.
@@ -73,7 +99,8 @@ def vir_input(src):
 def adapt(original,ported,out):
     files=ported.copy()
     files.update(split(original,ported))
-    for path,change in [(SELF,selfdual),(MAIN,character),(MAXIMAL,currents),(INPUTS,vir_input)]:
+    files.update(direct(ported))
+    for path,change in [(SELF,selfdual),(ARITH,arithmetic),(MAIN,character),(MAXIMAL,currents),(INPUTS,vir_input)]:
         files[path]=change(ported[path].decode()).encode()
     for file in (out/'VOA').rglob('*.lean'):
         path=file.relative_to(out)

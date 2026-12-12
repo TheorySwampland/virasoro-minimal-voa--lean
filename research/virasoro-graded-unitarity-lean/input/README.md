@@ -8,7 +8,7 @@
 
 ## 离线恢复
 
-[LeanVOA 源码清单](leanvoa/upstream.sha256)按依赖顺序列出 1,302 个原文件及 SHA-256。原版中的 105 个未改模块已在 [输出目录](../output/VOA/) 中。[补充源码](leanvoa/supplement.tar.gz)只含余下 1,197 个原版 Lean 文件，包括删节前的 `VirasoroSelfDual.lean`、拆分前的 `InvariantFormRadical.lean`、`GradedUnitarity.lean` 及另六个移植前的原版模块。两者合用可以离线恢复原依赖闭包，仍需所选工具链和 mathlib 缓存。归档不含可执行文件、编译产物、私有路径或无关的 MoonshineCFSG 工程。
+[LeanVOA 源码清单](leanvoa/upstream.sha256)按依赖顺序列出 1,302 个原文件及 SHA-256。短入口保留 103 个未改原件。另存两个只改导入的文件的原件 [Arithmetic](leanvoa/VirasoroLengthTwoArithmetic.lean) 和 [Towers](leanvoa/VirasoroLengthTwoTowers.lean)。[补充源码](leanvoa/supplement.tar.gz)只含余下 1,197 个原版 Lean 文件，包括删节前的 `VirasoroSelfDual.lean`、拆分前的 `InvariantFormRadical.lean`、`GradedUnitarity.lean` 及另六个移植前的原版模块。三处合用可以离线恢复原依赖闭包，仍需所选工具链和 mathlib 缓存。归档不含可执行文件、编译产物、私有路径或无关的 MoonshineCFSG 工程。
 
 上游原始提交的 [GitHub 归档](https://codeload.github.com/Fedor-Popov/Lean_VOA/tar.gz/faedf8eb9e3fe275d3ac09e645aac694e496e965)在本次下载中的 SHA-256 为 `dd36f0f9d5490b5d870da0b08ef930cb82c6675e41e2f808361c84513f07f129`。单个模块以源码清单核验。原作者和许可见 [LICENSE](leanvoa/LICENSE) 与各源码文件头。
 

@@ -1,6 +1,6 @@
 # 源码恢复和核验
 
-命令从单元根目录执行。依 [ENTRY](../ENTRY.md) 的实时资源约束，当前除必要的单项短验收外，另获批长度二入口净余 96 项的小段移植。下述恢复操作只检查输入、哈希和导入路径，不执行 Lean 或联网。
+命令从单元根目录执行。依 [ENTRY](../ENTRY.md) 的实时资源约束，当前除必要的单项短验收外，另获批先完成长度二入口净余 96 项，随后错峰验收仿射商入口 26 项。下述恢复操作只检查输入、哈希和导入路径，不执行 Lean 或联网。
 
 ## 源码
 
@@ -14,6 +14,10 @@
 | `connection` | [Boundary](../output/Atlas28/Boundary.lean) 和 [Connection](../output/Atlas28/Connection.lean) | 11 个模块，包含单独拆出的分次型和完整的分级幺正性定义 |
 | `model` | [Realization](../output/Atlas28/Realization.lean) | 19 个上游模块，给出从原始商到上游权空间的等价和两条转移的合成 |
 | `bottom` | [Bottom](../output/Atlas28/Bottom.lean) | 24 个原文件。不经过 Zhu 代数选择最低权 |
+| `separation` | [Separation](../output/Atlas28/Separation.lean) | 50 个上游文件，含 Li 根判据 |
+| `compact` | [Compact](../output/Atlas28/Compact.lean) | 11 个上游文件，含实结构的上游定义 |
+| `zero` | [Wakimoto](../draft/Atlas28/Wakimoto.lean) | 29 个上游文件，净增 11 项。任意截断上界的零模公式 |
+| `current` | [AffineStep](../draft/Atlas28/AffineStep.lean) | 80 个上游文件，与短入口共用 54 项，净增 26 项。目标为给定紧实结构的流作用与奇异符号界时在实际仿射商上完成归纳 |
 | `through` | [ThroughTwo](../draft/Atlas28/ThroughTwo.lean) | 与本机当前小段验收一致。115 个模块，含分次型拆分、七份兼容改动与自对偶删节 |
 | `two` | [ThroughTwo](../draft/Atlas28/ThroughTwo.lean) | 单元内 114 个模块，沿用删节的 `VirasoroSelfDual` |
 | `solution` | [Solution](../draft/Solution.lean) | 单元内原版 1,300 个模块，包括原版 `VirasoroSelfDual`。排除只为长度二独立验收而加的两个模块 |
@@ -26,22 +30,24 @@
 
 `work/prepare.py`、`work/trim.py` 和 `work/pack.py` 记录初次上游筛选、裁剪和归档过程。日常恢复只需 `work/restore.py`。若要重查原始归档，只在新的副本中复现初次过程，以免覆盖后续移植。
 
+`through` 和 `solution --port --narrow` 用 [arithmetic](narrow.py) 精简有理数计算所需的 mathlib 导入，补充的下游导入见 [direct.json](direct.json)。[current_word.py](current_word.py) 和 [primary.py](primary.py) 逐字恢复两个单独命名空间中的上游声明，供 `current` 和 `solution` 使用。两组共 20 条原声明，源码行数单列，均不计入本机新增证明。
+
 ## 全题的缩减候选
 
-在 `solution --port` 后加 `--narrow`，由 [narrow.py](narrow.py) 对通过原件哈希校验的源文件作以下操作，保留全题原声明和六个本地转接文件的原文。各项都要经过实际 Lean 编译。只恢复源码时，不能据此认定移植完成。
+在 `solution --port` 后加 `--narrow`，由 [narrow.py](narrow.py) 对通过原件哈希校验的源文件作以下操作，保留全题原声明和本地转接文件的原文。各项都要经过实际 Lean 编译。只恢复源码时，不能据此认定移植完成。
 
 * 保留短入口的分次型拆分和 `VirasoroSelfDual` 的两个引理，复用共同部分。长度二专用的两个文件不在全题调用路径中。
 * `AffineSl2BoundaryMainTheorems` 只取第一命名空间，保留上下界和全部特征标等式，直接导入它们使用的 `AffineSl2BoundaryVacuumCharacter`。略去后面的泊松等价。
 * `AffineSl2BoundaryMaximalIdeal` 中的 `exists_positiveCurrentSingular_of_currentStable` 原声明和商中的权一证明不变。改用已编译的 [current_bottom](verification/Bottom.txt) 选最低权，免除通过普通模与 Zhu 代数的构造。具体调用未验收。
 * `Classification/COne/Inputs` 保留 `vacuumSeries`、`eulerSeries`、`IVirasoro` 三个定义的全文及其必需的权与特征标定义，略去格点和模数据分类分支。`IVirasoro` 仍是命题的定义，未把其成立加入前提。
 
-`uv run --no-project python work/reuse.py` 逐项核对短入口与兼容版全题的源码及其传递导入。以 `--narrow` 切换到缩减候选，`--record` 写出[基线](verification/reuse.tsv)和[缩减版](verification/reuse-narrow.tsv)对应的表。兼容版 1,300 项、370,291 行，短入口中 94 项字节和依赖相同。缩减候选 1,095 项、308,981 行，短入口中 113 项字节和依赖相同，另需 982 项。此数是源文件级静态比较结果。实际对象还须逐个检查来源、工具链、选项、依赖和本机编译记录。两种全题入口均暂缓编译。
+`uv run --no-project python work/reuse.py` 逐项核对短入口与兼容版全题的源码及其传递导入。以 `--narrow` 切换到缩减候选，`--record` 写出[基线](verification/reuse.tsv)和[缩减版](verification/reuse-narrow.tsv)对应的表。兼容版 1,300 项、370,291 行，短入口中 93 项字节和依赖相同。缩减候选 1,095 项、308,991 行，短入口中 113 项字节和依赖相同，另需 982 项。此数是源文件级静态比较结果。实际对象还须逐个检查来源、工具链、选项、依赖和本机编译记录。两种全题入口均暂缓编译。
 
 ## 编译
 
 已有共享缓存时，在原单元用 `uv run --no-project python work/serial.py <module>` 检查一个源模块，如 `Atlas28.Bridge`。该脚本只将锁和低优先级前缀加在实际 Lean 命令上，禁止再套锁。用 `--draft` 时读取 `draft/`，把 olean 放在独立的 `draft/.lake/`，不会加入已验收模块的搜索路径。`Audit` 指向[部分结论检查](Audit.lean)，`Audit --draft` 指向[未来的整题检查](../draft/Audit.lean)。每次退出都记录排队加运行秒数、实际命令墙钟秒数、CPU 和内存，临时日志在 `work/cache/`。
 
-本机窗口内用 `uv run --no-project python work/segment.py 0` 只核对净余范围。正整数表示本次小段实际尝试的模块数。在每个模块前检查共享队列，发现占用即退出，模块由 `serial.py` 各自持锁。该入口只接受原 114 项及单独拆出的 `GradedForm`，不会转入 1,300 项主转移。原 `VirasoroSelfDual` 的删节来自 [trim.py](trim.py)，兼容修订来自 [port_two.py](port_two.py)，两条分次型声明的原文抽取见 [partition.py](partition.py)。未经窗口安排，不得把单模块命令串成整批重放。
+本机窗口内用 `uv run --no-project python work/segment.py 0` 只核对净余范围。正整数表示本次小段实际尝试的模块数。在每个模块前检查共享队列，发现占用即退出，模块由 `serial.py` 各自持锁。默认只接受原 114 项及单独拆出的 `GradedForm`。该范围已通过后才可用 `uv run --no-project python work/prepare_current.py --install` 补齐允许的[额外 26 项](current.txt)，再用 `work/segment.py <数目> --current` 同样逐项核验。这两个入口均不会扩展到全题转移。原 `VirasoroSelfDual` 的删节来自 [trim.py](trim.py)，兼容修订来自 [port_two.py](port_two.py)，两条分次型声明的原文抽取见 [partition.py](partition.py)。未经窗口安排，不得把单模块命令串成整批重放。
 
 在恢复的独立源码树中，常规环境下用 `lake build` 构建其入口，用 `lake env lean -j1 Audit.lean` 复核已附的审计入口。大规模依赖或复跑须先按 Owner 调度取得窗口，本机应按 `order.txt` 每次只取一个模块，在各项实际命令上加 [ENTRY](../ENTRY.md) 的前缀，不把全工程放在同一次持锁中。带缓存的直接 Lean 验收与从清洁源码重建分别记录。
 

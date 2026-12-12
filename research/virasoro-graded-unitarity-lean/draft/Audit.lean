@@ -1,6 +1,6 @@
 import Solution
 
-#check @Atlas28.Actual.data
+#check @Atlas28.SimpleAffine.of_gap
 #check @Atlas28.CurrentData.all_weights
 #check @Atlas28.affine_input
 #check @Atlas28.from_affine
@@ -10,10 +10,11 @@ import Solution
 #print axioms Atlas28.actual_spectrum
 #print axioms Atlas28.Socle.gap_on_class
 #print axioms Atlas28.gap_on_representative
-#print axioms Atlas28.actual_joint
-#print axioms Atlas28.actual_sugawara
-#print axioms Atlas28.horizontal_image
-#print axioms Atlas28.Actual.data
+#print axioms Atlas28.SimpleAffine.joint
+#print axioms Atlas28.SimpleAffine.sugawara
+#print axioms Atlas28.SimpleAffine.horizontal
+#print axioms Atlas28.actual_modes
+#print axioms Atlas28.SimpleAffine.of_gap
 #print axioms Atlas28.CurrentData.all_weights
 #print axioms Atlas28.affine_input
 #print axioms Atlas28.Virasoro.null_iff

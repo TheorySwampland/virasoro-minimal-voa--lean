@@ -46,7 +46,7 @@
 
 ## 仿射归纳的字段与来源
 
-[实际 Lean 打印结果](verification/Affine.txt)中的 `CurrentData` 只对原空间给条件，参数依次是边界指标 $m$、步空间 $R$、第一槽反线性的型 $G$、整数流 $M$、中心项 $z$。在 [Connection](../output/Atlas28/Connection.lean) 中，`current_of_compact` 负责流代数、伴随、分次和真空，`of_current` 负责到上游分级幺正性的提升，`of_graded_unitary` 负责从 Virasoro 端返回原测试。见[实际类型](verification/Connection.txt)。以下对应 [Actual.data](../draft/Atlas28/Actual.lean) 的待验实例化。实际分层结论在 `all_weights` 中由这些字段推出。
+[实际 Lean 打印结果](verification/Affine.txt)中的 `CurrentData` 只对原空间给条件，参数依次是边界指标 $m$、步空间 $R$、第一槽反线性的型 $G$、整数流 $M$、中心项 $z$。在 [Connection](../output/Atlas28/Connection.lean) 中，`current_of_compact` 负责流代数、伴随、分次和真空，`of_current` 负责到上游分级幺正性的提升，`of_graded_unitary` 负责从 Virasoro 端返回原测试。见[实际类型](verification/Connection.txt)。以下对应 [Direct.data](../draft/Atlas28/Direct.lean) 的待验实例化。实际分层结论在 `all_weights` 中由这些字段推出。
 
 | 字段 | 模型来源及使用处 |
 | --- | --- |
@@ -85,3 +85,11 @@
 ## 边界仿射商的最低权
 
 [Bottom](../output/Atlas28/Bottom.lean) 对非零分次流稳定子空间 $Q$ 选出 $Q \cap W_n \ne 0$ 的最小 $n$。权一流的正模将该交中的向量送入更低的交，故全部为零。该引理对应上游 `AffineSl2BoundaryMaximalIdeal.exists_positiveCurrentSingular_of_currentStable` 的选取步骤。应用时所需的分次性由该文件已有的 `singularQuotientCurrentStable_isGraded` 给出，流在商中属于权一的证明保持原文。实际调用在[缩减稿](narrow.py)中。此处得到正流奇异向量的存在性，最高权条件仍需原来的水平升算子论证。
+
+## 实际流与紧实结构
+
+主入口转为 [SimpleAffine](../draft/Atlas28/SimpleAffine.lean) 和 [AffineStep](../draft/Atlas28/AffineStep.lean)。载体是 `affineSl2VOA_closed` 除以 `maxGradedIdeal`，滤过来自 `correctedAffineRQuotientFlag`。两类字母都计一步。保留 [Direct](../draft/Atlas28/Direct.lean) 用于与上表对读。
+
+* [simple_joint](verification/Separation.txt) 用 Li 的逐权根判据和简单性，直接在目标商上搬移流。[Creation](../draft/Atlas28/Creation.lean) 只需齐次字的张成性。
+* [CurrentVacuum](verification/Compact.txt) 将型的对称性、共轭相容性和共轭平方归约到负流生成、伴随、真空及共轭在流上的作用。共轭换色和取负各用两次。
+* [实际调用](../draft/Atlas28/Actual.lean) 只从两系列端取等级、紧实结构对各流的作用以及最低权奇异符号的不等式，再将结论送入转移。具体调用及全题均需实际验收。核验范围以[状态](STATE.md)为准。

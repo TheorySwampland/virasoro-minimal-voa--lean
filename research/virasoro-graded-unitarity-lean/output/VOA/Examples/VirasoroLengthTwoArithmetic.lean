@@ -3,7 +3,15 @@ Copyright (c) 2026 Leonardo Rastelli. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Leonardo Rastelli
 -/
-import Mathlib
+-- Atlas 28 replaces the Mathlib umbrella with the imports used below.
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Data.Nat.Choose.Cast
+import Mathlib.Order.Interval.Set.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Arithmetic for the length-two Virasoro quasi-primary norms

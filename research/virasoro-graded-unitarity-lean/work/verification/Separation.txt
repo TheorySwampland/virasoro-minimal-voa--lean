@@ -1,0 +1,22 @@
+@Atlas28.simple_separates : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} (B : W.InvariantForm),
+  W.IsSimple →
+    B.IsFullyInvariant →
+      B.Normalized → ∀ {h : ℤ} {x : V}, x ∈ W.grading h → (∀ y ∈ W.grading h, (B.form x) y = 0) → x = 0
+@Atlas28.simple_joint : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {W : VOA.VertexOperatorAlgebra V}
+  (B : W.InvariantForm),
+  W.IsSimple →
+    B.IsFullyInvariant →
+      B.Normalized →
+        ∀ {U : Type u_2} [inst_2 : AddCommGroup U] [inst_3 : Module ℂ U] (S : ℤ → Submodule ℂ U) (π : U →ₗ[ℂ] V)
+          (J : Fin 3 → ℤ → Module.End ℂ U) (M : Fin 3 → ℤ → Module.End ℂ V),
+          (∀ (n : ℤ), W.grading n = Submodule.map π (S n)) →
+            (∀ {n : ℤ}, 0 < n → S n ≤ Submodule.span ℂ {x | ∃ a m y, 0 < m ∧ y ∈ S (n - ↑m) ∧ x = (J a (-↑m)) y}) →
+              (∀ (a : Fin 3) (n : ℤ) (x : U), (M a n) (π x) = π ((J a n) x)) →
+                (∀ (a : Fin 3) (n : ℤ) (x y : V), (B.form ((M a n) x)) y = -(B.form x) ((M a (-n)) y)) →
+                  ∀ {h : ℤ},
+                    0 < h → ∀ {x : V}, x ∈ W.grading h → (∀ (a : Fin 3) (n : ℕ), 0 < n → (M a ↑n) x = 0) → x = 0
+'VOA.LiRadical.isSimple_iff_leftRadical_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.LiRadical.mem_maxGradedIdeal_iff_grading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.simple_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.simple_joint' depends on axioms: [propext, Classical.choice, Quot.sound]

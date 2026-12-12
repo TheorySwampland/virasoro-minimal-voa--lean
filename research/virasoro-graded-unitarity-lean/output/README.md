@@ -15,6 +15,8 @@
 | [Symbol](Atlas28/Symbol.lean) | [分次商非零奇异符号](../work/verification/Symbol.txt)从代表元和秩上界推出严格间隙。 |
 | [Realization](Atlas28/Realization.lean) | [同权商的线性同构](../work/verification/Realization.txt)逐一核对词向量、两个滤过步、实结构、两种型及当前流与转移定理的合成条件。 |
 | [Bottom](Atlas28/Bottom.lean) | [最低权与正流核](../work/verification/Bottom.txt)直接在非零分次流稳定子空间中选出被正流消去的非零向量。 |
+| [Separation](Atlas28/Separation.lean) | [逐权分离和正流核](../work/verification/Separation.txt)直接使用简单商上规范化的完全不变型。 |
+| [Compact](Atlas28/Compact.lean) | [双线性型对称、共轭相容与对合](../work/verification/Compact.txt)只用负流生成、流的伴随、真空和实结构对流的作用。 |
 | [Projected](Atlas28/Projected.lean) | [单层定号](../work/verification/Projected.txt)从投影流代数、低权符号与两个特殊分支的条件得到正性。 |
 | [Affine](Atlas28/Affine.lean) | [逐权归纳](../work/verification/Affine.txt)列出 `CurrentData` 的所有字段，证明每个整数权上的每步分离性与每层符号。 |
 | [Height](Atlas28/Height.lean) | [秩界推论](../work/verification/Height.txt)把奇异空间的秩上界转成非零向量的整自旋和严格 Casimir 界。 |
