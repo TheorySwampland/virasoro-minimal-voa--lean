@@ -12,7 +12,7 @@
 | 接口稿，两个全局模保步 | [VacuumData.shift_word_mem](../output/Atlas28/Shift.lean)、[wordSpan_finite、rho_mem_wordSpan](../output/Atlas28/WordFinite.lean) | $L_1$ 遇首个 $L_{-2}$ 时用同一归纳处理 $L_{-1}$。每个滤过步由有界字母表上有界长度的字张成。 |
 | 接口稿，式 (7) 后的逐层定号 | [PlaneData.op_surjective、layer_pos、step_nondegenerate](../output/Atlas28/Plane.lean) | 以长度作归纳。前步上 $T_h$ 满射，把平面测试还原为径向测试。每个 $E^j$ 保持径向层，乘符号后各项非负，第零项严格正，遂得新步单射且满射。无需假设前步或当步平面非退化。 |
 | 原题两条量词 | [RealVacuum.of_radial、null_iff_of_radial](../output/Atlas28/Bridge.lean) | 要求真实表示公理及所有权上到当前步的径向层符号。显式给出 $\mathrm{NullAt}\iff\pi a=0$。任意奇参数的仿射输入仍待接。 |
-| 实际简单 Virasoro 商 | [Virasoro.span_eq、null_iff、of_graded_unitary](../draft/Atlas28/Virasoro.lean)与[独立的 through_two](../draft/Atlas28/ThroughTwo.lean) | 直接以 LeanVOA 的 $\mathrm{VirUniv}\,/\,\mathrm{maxIdealVir}$、$\mathrm{Bsimp}$、$\mathrm{virGradedFlag}$ 和实结构实例化。用上游的长度受控插入覆盖任意顺序，另用 Li 的根定理识别原商。 |
+| 实际简单 Virasoro 商 | [Virasoro.span_eq、null_iff、of_graded_unitary](../draft/Atlas28/Virasoro.lean)与[独立的 through_two](../draft/Atlas28/ThroughTwo.lean) | 直接以 LeanVOA 的 $\mathrm{VirUniv}\,/\,\mathrm{maxIdealVir}$、$\mathrm{Bsimp}$、$\mathrm{virGradedFlag}$ 和实结构实例化。将上游长度受控插入移植到任意目标 VOA，见 [Boundary.span_eq_image](../output/Atlas28/Boundary.lean)。另用 Li 的根定理识别原商。 |
 | 参数与转移 | [from_affine](../draft/Atlas28/Transfer.lean) | 对 $t\ge0$ 取上游的最终转移。$Q=5$ 时仿射指标为 1。 |
 
 ## 直接核对真空和单字
@@ -35,7 +35,7 @@
 | 原稿位置 | Lean 入口 | 内容 |
 | --- | --- | --- |
 | (1)–(2) | [Socle.inversions_le、degree_le、gap_of_label_count](../output/Atlas28/Height.lean) | 逆序对 $(i,j)$ 送至阈值 $x_i$ 及同一对上的单射。逐阈值消去 $c_t^2$，得 $h\le j+(m-1)j(j+1)$，包括 $m=1$。 |
-| 实际奇异空间 | [actual_spectrum、actual_gap、gap_on_representative](../draft/Atlas28/Spectrum.lean) | 用切片检测、角色界和排列理想输入得到严格模型。以最低权、任意复电荷调用 $\mathrm{rank\_le}$，由非零符号抽出标号和自旋，不用仿射幺正性。 |
+| 实际奇异空间 | [actual_spectrum、gap_on_representative](../draft/Atlas28/Spectrum.lean) | 用切片检测、角色界和排列理想输入得到严格模型。由 [gap_on_class](../output/Atlas28/Symbol.lean) 对最低权、任意复电荷调用 $\mathrm{rank\_le}$，由非零符号抽出标号和自旋，不用仿射幺正性。 |
 | (3) | [SugawaraSum](../output/Atlas28/SugawaraSum.lean) | 以两个半区间处理负模与正模，保留零模的 $1/2$，权 $t\le h$ 使用同一个上界 $h$。 |
 | 限制根与归纳 | [CurrentData.separated、by_weight](../output/Atlas28/Affine.lean) | 限制根的正流像位于同层低权，平方和为零。从简单商正流公共核为零推出当权限制分离，之后才取投影。 |
 | (4)–(5) | [Square.contraction、square_identity、neg_energy_nonneg](../output/Atlas28/Square.lean) | 指标取全矩形，混合交换仅用于先降权的向量。换元和对偶颜色的转置关系消去两个额外和。 |

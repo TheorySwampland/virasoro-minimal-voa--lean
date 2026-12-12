@@ -1,0 +1,30 @@
+@Atlas28.Socle.gap_on_class : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {m h p : ℕ},
+  0 < h →
+    1 ≤ m →
+      ∀ (R : ℕ → ℤ → Submodule ℂ V) (M : Fin 3 → ℤ → Module.End ℂ V) (U P : Submodule ℂ V),
+        R (p + 1) ↑h ≤ U →
+          (∀ (d : ℤ), R p d ≤ P) →
+            (∀ v ∈ R (p + 1) ↑h, v ∈ P → v ∈ R p ↑h) →
+              ∀ (A : Fin 3 × ℕ → Module.End ℂ (Atlas28.Socle.Gr U P))
+                (stable : ∀ (a : Fin 3) (n : ℕ), ∀ y ∈ U, (M a ↑n) y ∈ U),
+                (∀ (i : Fin 3 × ℕ) (y : ↥U),
+                    (A i) (Submodule.Quotient.mk y) = Submodule.Quotient.mk ⟨(M i.1 ↑i.2) ↑y, ⋯⟩) →
+                  FiniteDimensional ℂ ↥(Atlas28.Socle.grade U P (R (p + 1) ↑h)) →
+                    ∀ {ι : Type u_2} (len : ι → ℕ) (letter : (i : ι) → Fin (len i) → Fin m)
+                      (S : ℂ → Submodule ℂ (Atlas28.Socle.Gr U P)),
+                      (∀ (c : ℂ) (s : Atlas28.Socle.Gr U P),
+                          s ∈ S c ↔
+                            s ∈ Atlas28.Socle.grade U P (R (p + 1) ↑h) ∧
+                              (∀ (a : Fin 3) (j : ℕ), (A (a, j + 1)) s = 0) ∧ (A (1, 0)) s = 0 ∧ (A (2, 0)) s = c • s) →
+                        (∀ (c : ℂ),
+                            Module.finrank ℂ ↥(S c) ≤
+                              Nat.card { i // ↑(Atlas28.Socle.socleDegree (letter i)) = ↑h ∧ c = -(2 * ↑(len i)) }) →
+                          ∀ x ∈ R (p + 1) ↑h,
+                            x ∉ R p ↑h →
+                              ∀ (c : ℂ),
+                                (M 1 0) x = 0 →
+                                  (M 2 0) x = c • x →
+                                    (∀ (a : Fin 3) (n : ℕ), 0 < n → (M a ↑n) x ∈ R p (↑h - ↑n)) →
+                                      ∃ j, c = -(2 * ↑j) ∧ 2 * ↑h < (2 * ↑m + 1) * (↑j * (↑j + 1))
+'Atlas28.Socle.singular_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Socle.gap_on_class' depends on axioms: [propext, Classical.choice, Quot.sound]

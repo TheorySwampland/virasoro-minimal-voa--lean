@@ -4,7 +4,7 @@ VOA/Examples/TwoSeriesSocleDualCore.lean, lines 338–346.
 Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license in output/VOA/LICENSE.
 -/
-import Atlas28.Height
+import Atlas28.Symbol
 import VOA.Examples.TwoSeriesGenIncl
 
 /-!
@@ -38,19 +38,6 @@ theorem actual_spectrum (t : ℕ) : TwoSeriesSocleSpectrum (t+1) := by
   exact twoSeriesSocleModel_of_strict hn hd (twoSeriesModelCharacter_all _ hn) p
     (modelSocleSpectrum_of_membership (modelSocleMembership_of_jetPoincare hn hh p))
 
-theorem actual_gap (t p h : ℕ) (hh : 0 < h) (c : ℂ)
-    (s : GrA (twoSeriesLevels (t+1)) p)
-    (hs : s ∈ sing (grRho (twoSeriesLevels (t+1)) p)
-      (grDeg (twoSeriesLevels (t+1)) p) h c) (hne : s ≠ 0) :
-    ∃ j : ℕ, c = -(2 * (j : ℂ)) ∧
-      2 * (h : ℝ) < (2 * ((t+1 : ℕ) : ℝ) + 1) * (j * ((j : ℝ) + 1)) := by
-  let L := twoSeriesLevels (t+1)
-  let S := sing (grRho L p) (grDeg L p) h c
-  haveI := grDeg_finiteDimensional L p h
-  exact Socle.gap_of_rank_bound hh (Nat.succ_pos t) c
-    (fun i : SocleIndex (t+1) p => i.1.val) (fun i => i.2.val)
-    (grDeg L p h) S (fun _ hx => hx.1) ((actual_spectrum t).rank_le p h c) hs hne
-
 /-- A representative of the new step whose positive currents all drop a
 step has nonzero singular class. The charge is not assumed integral. -/
 theorem gap_on_representative (t p h : ℕ) (hh : 0 < h)
@@ -64,30 +51,17 @@ theorem gap_on_representative (t p h : ℕ) (hh : 0 < h)
     ∃ j : ℕ, c = -(2 * (j : ℂ)) ∧
       2 * (h : ℝ) < (2 * ((t+1 : ℕ) : ℝ) + 1) * (j * ((j : ℝ) + 1)) := by
   let L := twoSeriesLevels (t+1)
-  let y : aFil L (p+1) := ⟨x, piece_le_aFil' L (p+1) h hx⟩
-  let s : GrA L (p+1) := Submodule.Quotient.mk y
-  have hs : s ≠ 0 := by
-    intro he
-    have hy : y ∈ grKer L (p+1) := Submodule.Quotient.mk_eq_zero _ |>.mp he
-    exact hn (mem_piece_of_mem_aFilL L ((affineFlag L).le_grading (p+1) h hx) hy)
-  apply actual_gap t (p+1) h hh c s _ hs
-  refine ⟨Submodule.mem_map.mpr ⟨y, hx, rfl⟩, ?_, ?_, ?_⟩
-  · intro a i
-    rw [show s = Submodule.Quotient.mk y from rfl, grRho_mk,
-      Submodule.Quotient.mk_eq_zero]
-    exact piece_le_aFil' L p _ (hkill a (i+1) (Nat.succ_pos i))
-  · rw [show s = Submodule.Quotient.mk y from rfl, grRho_mk,
-      Submodule.Quotient.mk_eq_zero]
-    change aMode L 1 (↑(0 : ℕ)) x ∈ aFil L p
-    rw [Nat.cast_zero, hf]
-    exact Submodule.zero_mem _
-  · rw [show s = Submodule.Quotient.mk y from rfl, grRho_mk,
-      ← Submodule.Quotient.mk_smul]
-    congr 1
-    exact Subtype.ext hc
+  exact Socle.gap_on_class (p := p) hh (Nat.succ_pos t)
+    (affineFlag L).piece (aMode L) (aFil L (p+1)) (aFil L p)
+    (piece_le_aFil' L (p+1) h) (piece_le_aFil' L p)
+    (fun _ hv => mem_piece_of_mem_aFilL L ((affineFlag L).le_grading (p+1) h hv))
+    (grRho L (p+1)) (fun a n => aMode_aFil L a n (p+1)) (grRho_mk L (p+1))
+    (grDeg_finiteDimensional L (p+1) h)
+    (fun i : SocleIndex (t+1) (p+1) => i.1.val) (fun i => i.2.val)
+    (sing (grRho L (p+1)) (grDeg L (p+1)) h) (fun _ _ => Iff.rfl)
+    ((actual_spectrum t).rank_le (p+1) h) x hx hn c hf hc hkill
 
 end Atlas28
 
 #print axioms Atlas28.actual_spectrum
-#print axioms Atlas28.actual_gap
 #print axioms Atlas28.gap_on_representative

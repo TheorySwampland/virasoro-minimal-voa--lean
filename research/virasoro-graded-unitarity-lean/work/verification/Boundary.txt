@@ -1,0 +1,28 @@
+@Atlas28.Boundary.span_eq_image : ∀ {V : Type u_1} {U : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  [inst_2 : AddCommGroup U] [inst_3 : Module ℂ U] (W : VOA.VertexOperatorAlgebra V) (π : U →ₗ[ℂ] V)
+  (Y : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.Word → U)
+  (E : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.Word → ℕ),
+  (∀ (w : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.Word),
+      E w = ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight w) →
+    (∀ (w : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.Word), Atlas28.Boundary.X W w = π (Y w)) →
+      ∀ (h p : ℕ),
+        Atlas28.wordSpan (Atlas28.Boundary.X W) h p =
+          Submodule.map π
+            (Submodule.span ℂ
+              {y | ∃ w, List.Pairwise (fun x1 x2 => x1 ≥ x2) w ∧ ↑(E w) = ↑h ∧ List.length w ≤ p ∧ Y w = y})
+@Atlas28.Boundary.null_iff : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  (W : VOA.VertexOperatorAlgebra V) (F : VOA.GradedFlag W),
+  (∀ (h p : ℕ), Atlas28.wordSpan (Atlas28.Boundary.X W) h p = F.piece p ↑h) →
+    ∀ {q h p : ℕ} {a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State} (B : W.InvariantForm)
+      (R : VOA.RealStructure W),
+      ↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q) = W.centralCharge →
+        B.Normalized →
+          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+            (∀ x ∈ W.grading ↑h, (∀ y ∈ W.grading ↑h, (B.form x) y = 0) → x = 0) →
+              (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a ↔
+                (Atlas28.realize (Atlas28.Boundary.X W)) a = 0)
+'Atlas28.Boundary.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Boundary.odd_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Boundary.arbitrary_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Boundary.span_eq_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Boundary.null_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

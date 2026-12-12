@@ -10,6 +10,8 @@
 | [Exhaustive](Atlas28/Exhaustive.lean) | [任意参数的零测试等价](../work/verification/Exhaustive.txt)。$p\ge\lfloor h/2\rfloor$ 时给出原题第一条，$p>\lfloor h/2\rfloor$ 时给出两条。该独立入口另用 LeanVOA 的 14 个原文件。 |
 | [Bridge](Atlas28/Bridge.lean) | [联合审计](../work/verification/Audit.txt)给出 `RealVacuum.of_radial` 的全部参数，含表示、真空、双线性型、共轭与径向分层符号。 |
 | [Connection](Atlas28/Connection.lean) | [上游分级幺正性的两个连接](../work/verification/Connection.txt)逐项列出所需的输入。独立入口使用 11 个上游模块。 |
+| [Boundary](Atlas28/Boundary.lean) | [字步比较与商](../work/verification/Boundary.txt)涵盖任意顺序、齐次根、奇参数指标和中心荷。 |
+| [Symbol](Atlas28/Symbol.lean) | [分次商非零奇异符号](../work/verification/Symbol.txt)从代表元和秩上界推出严格间隙。 |
 | [Projected](Atlas28/Projected.lean) | [单层定号](../work/verification/Projected.txt)从投影流代数、低权符号与两个特殊分支的条件得到正性。 |
 | [Affine](Atlas28/Affine.lean) | [逐权归纳](../work/verification/Affine.txt)列出 `CurrentData` 的所有字段，证明每个整数权上的每步分离性与每层符号。 |
 | [Height](Atlas28/Height.lean) | [秩界推论](../work/verification/Height.txt)把奇异空间的秩上界转成非零向量的整自旋和严格 Casimir 界。 |

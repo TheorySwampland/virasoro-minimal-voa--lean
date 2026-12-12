@@ -1,4 +1,4 @@
-import Atlas28.Connection
+import Atlas28.Boundary
 import VOA.Examples.VirasoroLengthTwoBoundary
 
 /-!
@@ -36,32 +36,12 @@ theorem words_eq (c : ℂ) (w : Word) :
     rw [wordVector_cons, ih, negWordVir_cons, ← virasoroVOA_L_eq_Lop, mkQ_L,
       show -(2 + (n : ℤ)) = -(n : ℤ) - 2 by omega]
 
-/-- Use the upstream length-preserving insertion result. No order condition
-on the input list is needed. -/
-theorem word_mem (c : ℂ) (w : Word) :
-    negWordVir c w ∈ virFil c w.length (energyVir w : ℤ) := by
-  induction w with
-  | nil =>
-    exact Submodule.subset_span ⟨[], sortedWord_nil, rfl, le_rfl, rfl⟩
-  | cons n w ih =>
-    have hi := Lop_creation_virFil c (energyVir w) w.length n ih
-    rw [show energyVir w + n + 2 = energyVir (n :: w) by rw [energyVir_cons]; omega] at hi
-    exact hi
-
+/-- The target-side commutator straightens every word, without invoking
+linear independence in the universal or simple representation. -/
 theorem span_eq (c : ℂ) (h p : ℕ) :
-    wordSpan (words c) h p = goodFil c p (h : ℤ) := by
-  apply le_antisymm
-  · rw [wordSpan, Submodule.span_le]
-    rintro x ⟨w, hw, hl, rfl⟩
-    rw [words_eq]
-    refine Submodule.mem_map.mpr ⟨negWordVir c w, ?_, rfl⟩
-    have hv := word_mem c w
-    rw [energy, hw] at hv
-    exact virFil_mono c _ hl hv
-  · rw [goodFil, virFil, Submodule.map_span, Submodule.span_le]
-    rintro _ ⟨_, ⟨w, _, he, hl, rfl⟩, rfl⟩
-    rw [energy] at he
-    exact Submodule.subset_span ⟨w, by exact_mod_cast he, hl, words_eq c w⟩
+    wordSpan (words c) h p = goodFil c p (h : ℤ) :=
+  Boundary.span_eq_image (virasoroSimple c) (maxIdealVir c).mkQ (negWordVir c)
+    energyVir energy (words_eq c) h p
 
 theorem real_vacuum {q : ℕ} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
     (R : RealStructure (virasoroSimple c)) :
@@ -73,10 +53,8 @@ This equivalence does not use any graded positivity. -/
 theorem null_iff {q h p : ℕ} {a : State} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
     (R : RealStructure (virasoroSimple c)) (ha : InStep h p a) :
     NullAt q h a ↔ realize (words c) a = 0 := by
-  have d := real_vacuum hc R
-  refine nullAt_iff_realize_eq_zero (words c) (Bsimp c).form R.rho R.antilinear
-    d.fix_word d.toVacuumData.radial_eq ha ?_
-  rw [span_eq, goodFil_eq_grading_of_le c (le_refl h)]
+  refine Boundary.null_iff (virasoroSimple c) (virGradedFlag c) (span_eq c)
+    (Bsimp c) R hc (Bsimp_normalized c) ha ?_
   intro x hx ho
   have hm := (LiRadical.mem_maxGradedIdeal_iff_grading
     (Bsimp_isFullyInvariant c) (Bsimp_normalized c) hx).mpr ho
@@ -103,13 +81,7 @@ theorem of_graded_unitary {q : ℕ} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
   Connection.of_graded_unitary (Bsimp c) R (virGradedFlag c) (span_eq c)
     hc (Bsimp_normalized c) (Bsimp_isSymmetric c) hg h p
 
-theorem central_eq (n : ℕ) : (centralCharge (2*n+1) : ℂ) = boundaryCharge n := by
-  unfold boundaryCharge
-  congr 1
-  unfold centralCharge boundaryMinimalCentralCharge
-  push_cast
-  have hn : (2*(n : ℚ)+1) ≠ 0 := by positivity
-  field_simp [hn]
-  ring
+theorem central_eq (n : ℕ) : (centralCharge (2*n+1) : ℂ) = boundaryCharge n :=
+  Boundary.charge n
 
 end Atlas28.Virasoro

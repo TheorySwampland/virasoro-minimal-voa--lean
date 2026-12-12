@@ -19,9 +19,7 @@ theorem from_affine (ha : ∀ t : ℕ, AffineInput t)
     (∀ a : State, InStep h p a → ¬ NullAt q h a →
       (∀ b : State, (∀ u ∈ b.support, weight u = h ∧ u.length < p) → B a b = 0) →
       0 < (-1 : ℝ) ^ p * (B a a).re) := by
-  obtain ⟨n, rfl⟩ := hodd
-  obtain ⟨t, ht⟩ : ∃ t : ℕ, n = t+1+1 := ⟨n-2, by omega⟩
-  subst n
+  obtain ⟨t, rfl⟩ := Boundary.odd_parameter q hq hodd
   have hc : (centralCharge (2*(t+1+1)+1) : ℂ) = (twoSeriesLevels (t+1)).c :=
     (Virasoro.central_eq _).trans (twoSeriesLevels_c _).symm
   exact Virasoro.of_graded_unitary hc _

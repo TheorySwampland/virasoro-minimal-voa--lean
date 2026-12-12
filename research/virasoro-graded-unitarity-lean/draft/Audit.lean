@@ -8,7 +8,7 @@ import Solution
 
 #print axioms VOA.TwoSeries.JetPoincareTwo.twoSeries_gradedUnitary_of_affine_final
 #print axioms Atlas28.actual_spectrum
-#print axioms Atlas28.actual_gap
+#print axioms Atlas28.Socle.gap_on_class
 #print axioms Atlas28.gap_on_representative
 #print axioms Atlas28.actual_joint
 #print axioms Atlas28.actual_sugawara

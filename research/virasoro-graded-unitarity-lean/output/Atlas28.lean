@@ -10,6 +10,7 @@ public import Atlas28.OneMoment
 public import Atlas28.Projected
 public import Atlas28.Square
 public import Atlas28.SugawaraSum
+public import Atlas28.Symbol
 public import Atlas28.Tests
 
 /-!
