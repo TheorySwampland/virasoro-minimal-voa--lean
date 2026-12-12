@@ -1,0 +1,39 @@
+Atlas28.Determinant.charge : ∀ (q : ℕ),
+  0 < q →
+    ↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q) =
+      VOA.InverseDS.VirasoroVerma.vermaBSACharge (2 / ↑q)
+Atlas28.Determinant.gram : ∀ (q : ℕ),
+  0 < q →
+    ∀ (h : ℂ) (d : ℕ),
+      (VOA.InverseDS.VirasoroVerma.vermaGramMatrix (↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q)) h
+            d).det =
+        (∏ w, VOA.InverseDS.VirasoroVerma.vermaDiagonalContraction ↑w) *
+          Polynomial.eval h (VOA.InverseDS.VirasoroVerma.kacWeightProduct (2 / ↑q) d)
+VOA.InverseDS.VirasoroVerma.vermaLevel_finrank : ∀ (c h : ℂ) (n : ℕ),
+  Module.finrank ℂ ↥(VOA.InverseDS.VirasoroVerma.sortedSpan c h n) =
+    Fintype.card (VOA.InverseDS.VirasoroVerma.VermaPartitions n)
+VOA.VirasoroScreening.screening_nonreal_kac_singular : ∀ (t : ℂ),
+  t.im ≠ 0 →
+    ∀ (r s : ℕ),
+      0 < r →
+        0 < s →
+          ∃ v,
+            v ≠ 0 ∧
+              (VOA.InverseDS.VirasoroVerma.vermaMode (VOA.InverseDS.VirasoroVerma.vermaBSACharge t)
+                      (VOA.InverseDS.VirasoroVerma.fusionKacWeight (↑r) (↑s) t) 1)
+                    ↑v =
+                  0 ∧
+                (VOA.InverseDS.VirasoroVerma.vermaMode (VOA.InverseDS.VirasoroVerma.vermaBSACharge t)
+                      (VOA.InverseDS.VirasoroVerma.fusionKacWeight (↑r) (↑s) t) 2)
+                    ↑v =
+                  0
+'VOA.InverseDS.VirasoroVerma.highestVector_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.InverseDS.VirasoroVerma.vermaLevel_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.VirasoroScreening.integer_screening_nonzero_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.VirasoroScreening.screening_nonreal_kac_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.InverseDS.VirasoroVerma.verma_kac_all_of_nonreal_singular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VOA.Classification.COne.kac_determinant_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Determinant.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Determinant.gram' depends on axioms: [propext, Classical.choice, Quot.sound]

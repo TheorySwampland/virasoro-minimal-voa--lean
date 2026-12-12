@@ -135,3 +135,11 @@ The boundary singular-vector recursion gives all the jet relations. The Gordon s
 [Count](verification/Count.txt) checks the definitional equality of the label cardinalities in the local affine rank bound and in LeanVOA. Popov's length-refined identity expresses the number of Gordon words at weight $h$ and length $r$ as the sum of the gap-two counts over the socle labels of size $r$. Its sum over $0\le r\le h$ equals the finite alternating Rocha–Caridi coefficient.
 
 Transport along the actual realization identifies the dimensions of the homogeneous Atlas quotient and its steps with the corresponding VOA dimensions. Spanning gives an upper bound by the cumulative count at every step. The converse requires only the lower bound for the **total** dimension in each weight. The checked equivalence `Count.refined_iff` spells out exactly this input. It is separate from both the combinatorial identity and positivity.
+
+## The determinant and refined character
+
+[Determinant.gram](verification/Determinant.txt) specializes the Kac determinant to $t=2/q$ with $q>0$, every complex highest weight and every level. The polynomial argument goes through the nonreal screening construction before evaluation. In particular it does not assume distinct roots at the rational point.
+
+In the vacuum curve proof the nonvanishing complement and the shifted Verma determinant supply orders $a$ and $b$. The kernel dimension $k$ of the complement block contributes an additional determinant factor. If $b+k>a$, cancelling the common power away from $t_0$ leaves the nonzero factor equal to a continuous function times a positive power of $t-t_0$. Taking the limit gives a contradiction. The local extraction `order_of_curve` preserves this argument and supplies the actual determinants only after the continuous-function calculation.
+
+The resulting rank bound gives the opposite inequality in [Count.refined_iff](verification/Count.txt). [ExactCount.original](verification/ExactCount.txt) counts a basis of the image of each Atlas step using precisely the sorted Gordon words of energy $h$ and length at most $p$. The proof works on the image of **all** ordered words by the previously verified realization. Dimension equality does not determine the signature.

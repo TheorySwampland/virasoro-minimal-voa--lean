@@ -1,6 +1,6 @@
 # 上游声明索引
 
-各节名对应本单元的 Lean 模块。链接逐条指向 Fedor K. Popov 与 Leonardo Rastelli 的 [LeanVOA v1.1 固定源码](https://github.com/Fedor-Popov/Lean_VOA/tree/faedf8eb9e3fe275d3ac09e645aac694e496e965)，行号按原文件计算。共 251 个声明位置，包括目标定义、证明使用的引理及需要核对的上游数据。当前是否编译过相应声明，请查[模块范围](verification/scope.tsv)及[状态](STATE.md)。源码中有开放问题的旧注释，实际使用的前提以定理类型为准。
+各节名对应本单元的 Lean 模块。链接逐条指向 Fedor K. Popov 与 Leonardo Rastelli 的 [LeanVOA v1.1 固定源码](https://github.com/Fedor-Popov/Lean_VOA/tree/faedf8eb9e3fe275d3ac09e645aac694e496e965)，行号按原文件计算。共 268 个声明位置，包括目标定义、证明使用的引理及需要核对的上游数据。当前是否编译过相应声明，请查[模块范围](verification/scope.tsv)及[状态](STATE.md)。源码中有开放问题的旧注释，实际使用的前提以定理类型为准。
 
 * [输入与归属](../input/README.md)记录原版及兼容分叉的区别、许可和具体源码差分。
 * [本地证明对照](transition.md)说明每组声明的用途，特别是实际单商的秩界不需要仿射幺正性，最终转移则需要。
@@ -117,6 +117,24 @@
 * `TwoSeriesCharacterReduction` 的 [`goodFil_top'`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterReduction.lean#L181)、[`goodFil_eq_span_gFamily`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterReduction.lean#L127)
 * `TwoSeriesCharacterEndpoint` 的 [`twoSeries_hasJetRelations_all`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterEndpoint.lean#L67)
 * `TwoSeriesCharacterAGCombinatorics` 的 [`gordonGood_tail`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterAGCombinatorics.lean#L33)
+
+## Determinant
+
+* `VirasoroVermaNonvanishing` 的 [`highestVector_ne_zero`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroVermaNonvanishing.lean#L94)
+* `VirasoroVermaBasis` 的 [`vermaLevel_finrank`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroVermaBasis.lean#L232)
+* `VirasoroScreeningSingular` 的 [`integer_screening_nonzero_singular`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroScreeningSingular.lean#L111)
+* `VirasoroScreeningKacRoots` 的 [`screening_nonreal_kac_singular`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroScreeningKacRoots.lean#L90)
+* `VirasoroKacSingularTransfer` 的 [`verma_kac_all_of_nonreal_singular`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroKacSingularTransfer.lean#L27)
+* `VirasoroCOne` 的 [`kac_determinant_eval`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Classification/COne/VirasoroCOne.lean#L171)
+
+## ExactCount
+
+* `FeiginFuchsLower` 的 [`curve_identity`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Classification/COne/FeiginFuchsLower.lean#L587)、[`dc_linIndep`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Classification/COne/FeiginFuchsLower.lean#L1244)
+* `LYGramRank` 的 [`pow_dvd_det_of_ker`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/LYGramRank.lean#L143)
+* `TwoSeriesCharacterKacOrders` 的 [`kwpRest_eval_q`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterKacOrders.lean#L273)、[`gram_shift_det_q`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterKacOrders.lean#L284)
+* `TwoSeriesCharacterKacCount` 的 [`rcq_eq_orders`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterKacCount.lean#L290)
+* `TwoSeriesCharacterGramRank` 的 [`rank_boundQ`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterGramRank.lean#L79)、[`rcq_le_gramRank`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterGramRank.lean#L223)、[`rcq_le_finrank`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterGramRank.lean#L238)
+* `TwoSeriesCharacterAGIdentity` 的 [`twoSeries_character`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterAGIdentity.lean#L334)、[`twoSeries_hpbw`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterAGIdentity.lean#L345)
 
 ## Count
 

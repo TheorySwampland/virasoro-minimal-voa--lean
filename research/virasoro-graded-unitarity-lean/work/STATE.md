@@ -5,6 +5,7 @@
 ## 当前入口
 
 * 固定题面和全题候选见 [ENTRY](../ENTRY.md) 与 [Solution](../draft/Solution.lean)。锁定工具链上已经证明所有奇数 $q\ge5$ 的 [任意权的两步和稳定步](verification/ThroughTwo.txt) 以及 [权至七的所有步](verification/Six.txt)。另由 [Gordon](verification/Gordon.txt) 证明如下统一范围。令 $q=2n+3$，若某个 $s\ge0$ 满足 $2p(s+1)>h+ns(s+1)$，则两条结论都成立。仅需第一条时可将此判别中的 $p$ 换为 $p+1$。全题尚余的范围满足 $h\ge8$、$3\le p\le\lfloor h/2\rfloor$ 且 $p(p+n)\le nh$。
+* [原题中心荷的 Kac 公式](verification/Determinant.txt)和[逐权逐步精确维数](verification/ExactCount.txt)均已无条件通过。精确维数用于陪集转移中的 PBW 计数。它不能代替奇异子空间的秩界或正性。
 * [双向等价](verification/Comparison.txt)把全题与 LeanVOA 的 `VirGradedUnitary` 真正等同。[实准初级判据](verification/Residual.txt)给出等价的符号条件。两者都是归约。
 * [实际仿射商](verification/Conjugation.txt) 已完成紧共轭、商上的流作用和由[奇异秩界](verification/Rank.txt)到所有整数权、所有修正滤过步的分级幺正性。仍需实际取得该秩界并接入上游转移。[恢复说明](README.md)中的 `conjugation`、`current`、`comparison`、`residual`、`six` 使用已逐项核验的源码。[Link](verification/Link.txt) 已通过，恰有秩和转移两项待接。全称转移按最新窗口限额逐项继续，整套重放暂缓。未运行 Comparator。
 
@@ -150,3 +151,8 @@
 
 * [Count](verification/Count.txt) 于 07:25:32 在 4.37.0-rc1 通过。100 行，2.29 秒，八项公理检查仅含标准三项。已核对上游标号、Gordon 计数、Rocha–Caridi 总和及其到原商维数的转接。精确维数仍需总维数下界。上游 14 个新模块净增 3,335 行，含恢复 `Ico_add_one_right_eq_Icc` 和整数后继实例的两次失败，实耗 50.18 秒，末次成功 44.50 秒。
 * 当前窗口已用 32/100 个不同上游模块，37 次命令合计 156.88 秒，含排队 157.57 秒，最大驻留 2,028,765,184 字节，最高内存占用指标 391,766,816 字节。已验 50 个本地文件、9,755 行，扣除三件声明抽取得 47 件、8,926 行。另有 178 个上游文件、66,249 行。静态恢复 `count` 和新的 `solution --port --narrow` 成功，后者尚余 918 个上游模块。没有运行整树验收。
+
+## 07:54 UTC 接续
+
+* 第一段 [101 项](window.txt) 已全部完成，113 次上游命令，含失败和修订，实耗 508.72 秒，含排队 510.59 秒。末次成功合计 377.22 秒。单次最大驻留 3,128,573,952 字节，最高 footprint 391,766,816 字节。最近新增 Verma、Kac、特征标三组 7、50、12 件，计 12,126 行，实耗 28.73、124.93、198.18 秒。按模块释放，消失阶模块最慢 72.93 秒。秩界两次超出步数后把连续函数比较单列，最终 11.03 秒。两件本地新入口分别核对 8 项传递公理，只有标准三项。
+* 该节点已有 52 个本地文件、9,858 行，扣去三件抽取为 49 件、9,029 行。另有 247 个已验上游文件、78,375 行。实际可恢复的维数入口含 235 个上游模块。缩减转移候选还需 750 件。07:53 UTC 搜索仿射和陪集的 Lean 结果并重查两个公开仓库，主线和分叉 HEAD 仍为 faedf8eb 和 72b113f9。继续按最小依赖分段，后续用 [forward.py](forward.py)。未运行 Comparator。

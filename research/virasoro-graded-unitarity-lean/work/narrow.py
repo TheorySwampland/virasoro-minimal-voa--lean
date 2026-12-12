@@ -13,6 +13,10 @@ if __package__:
     from .jet import split_jet,slice_only
     from .character import divide
     from .count import narrow as narrow_count
+    from .verma import divide_verma
+    from .kac import kac_files
+    from .lower import lower_files
+    from .socle import socle_files
 else:
     from partition import split
     from levels import split_levels
@@ -20,6 +24,10 @@ else:
     from jet import split_jet,slice_only
     from character import divide
     from count import narrow as narrow_count
+    from verma import divide_verma
+    from kac import kac_files
+    from lower import lower_files
+    from socle import socle_files
 
 VOA=Path('VOA')
 EXAMPLES=VOA/'Examples'
@@ -116,6 +124,10 @@ def adapt(original,ported,out):
     files.update(slice_only(ported))
     files.update(divide(ported))
     files.update(narrow_count(ported))
+    files.update(divide_verma(ported))
+    files.update(kac_files(ported))
+    files.update(lower_files(ported))
+    files.update(socle_files(files))
     for path,change in [(SELF,selfdual),(ARITH,arithmetic),(MAIN,character),(MAXIMAL,currents),(INPUTS,vir_input)]:
         files[path]=change(ported[path].decode()).encode()
     for file in (out/'VOA').rglob('*.lean'):

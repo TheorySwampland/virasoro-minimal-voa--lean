@@ -1,6 +1,6 @@
 # 源码恢复和核验
 
-命令从单元根目录执行。依 [ENTRY](../ENTRY.md) 的实时资源约束，当前除必要的单项短验收外，已完成长度二入口净余 96 项和仿射商入口 26 项。另获批全称转移所需的至多 100 个上游模块，按需选择。下述恢复操作只检查输入、哈希和导入路径，不执行 Lean 或联网。
+命令从单元根目录执行。依 [ENTRY](../ENTRY.md) 的实时资源约束，当前除必要的单项短验收外，已完成长度二入口净余 96 项和仿射商入口 26 项。全称转移第一段使用 101 个上游模块。后续依次补全实际仿射商和陪集转移用到的依赖。下述恢复操作只检查输入、哈希和导入路径，不执行 Lean 或联网。
 
 ## 源码
 
@@ -20,6 +20,8 @@
 | `current` | [Rank](../output/Atlas28/Rank.lean) 和 [AffineStep](../output/Atlas28/AffineStep.lean) | 80 个上游文件，与短入口共用 54 项，净增 26 项。给定紧实结构的流作用与奇异符号秩界时在实际仿射商上完成归纳 |
 | `conjugation` | [Conjugation](../output/Atlas28/Conjugation.lean) | 82 个上游文件。额外两件为真空模泛性质与流实现。实非临界等级上的紧共轭及其向商的下降 |
 | `link` | [Link](../output/Atlas28/Link.lean) | 143 个上游文件，实际参数、两个简单商、两个实结构、奇异秩和转移的完整合成 |
+| `determinant` | [Determinant](../output/Atlas28/Determinant.lean) | 157 个上游模块，实际题面中心荷与 Kac 行列式公式 |
+| `dimension` | [ExactCount](../output/Atlas28/ExactCount.lean) | 235 个上游模块，逐权总维数与逐步精确维数，无仿射输入 |
 | `count` | [Count](../output/Atlas28/Count.lean) | 166 个上游模块，两种字计数、商维数上界及精确计数所需的逆不等式 |
 | `gordon` | [Gordon](../output/Atlas28/Gordon.lean) | 124 个上游模块，实际商的字长上界，给出超过此界时的两条原题结论 |
 | `jet` | [Poincare](../output/Atlas28/Poincare.lean) | 9 个上游文件，全指标、全次数的射流理想 Poincaré 引理 |
@@ -52,13 +54,14 @@
 * [arrangement.py](arrangement.py) 按原命名空间复原排列理想的定义和一般证明。其余引用同一组定义。略去单独的指标二例子。新增的 [Jet.all](verification/Arrangement.txt) 在指标一同时处理正变量数和零变量数。
 * [jet.py](jet.py) 从六个模块逐字移出两系列的多项式声明，用准确的导入重建射流商环，保留所有正指标的极化论证。主程序以同一份奇异谱同时调用 `rank_le` 和 `twoSeries_gradedUnitary_of_socleSpectrum`。相应可略去按次数分区的输入和另依赖最大生成元假设的端点。原版树和未缩减的兼容树将 `Arrangement` 的多项式导入名还原为原版的 `TwoSeriesGenIncl`，证明正文保持不变。
 * [character.py](character.py) 将奇异向量属于极大理想的证明与行列式估计分开。Benoit–Saint-Aubin 递推直接导入分拆基，Gordon 张成直接导入 GetD，证明正文保留。
+* [verma.py](verma.py) 与 [kac.py](kac.py) 提取 Verma 模和一般行列式论证。[lower.py](lower.py) 复用通用的 Feigin–Fuchs 论证并将消失阶与连续性单独处理。[socle.py](socle.py) 在转移候选中去掉专门重复计算 $q=5$ 的分支，保留作用于全部指标的交换关系。
 * [count.py](count.py) 将纯级数恒等式和标号计数从仿射谱的应用中移出。用具体导入替代两件的 mathlib 总入口。仅在涉及总维数下界的文件中再导入 Kac 行列式一支。
 * 保留短入口的分次型拆分和 `VirasoroSelfDual` 的两个引理，复用共同部分。长度二专用的两个文件不在全题调用路径中。
 * `AffineSl2BoundaryMainTheorems` 只取第一命名空间，保留上下界和全部特征标等式，直接导入它们使用的 `AffineSl2BoundaryVacuumCharacter`。略去后面的泊松等价。
 * `AffineSl2BoundaryMaximalIdeal` 中的 `exists_positiveCurrentSingular_of_currentStable` 原声明和商中的权一证明不变。改用已编译的 [current_bottom](verification/Bottom.txt) 选最低权，免除通过普通模与 Zhu 代数的构造。具体调用未验收。
 * `Classification/COne/Inputs` 保留 `vacuumSeries`、`eulerSeries`、`IVirasoro` 三个定义的全文及其必需的权与特征标定义，略去格点和模数据分类分支。`IVirasoro` 仍是命题的定义，未把其成立加入前提。
 
-`uv run --no-project python work/reuse.py` 逐项核对短入口与兼容版全题的源码及其传递导入。以 `--narrow` 切换到缩减候选，`--record` 写出[基线](verification/reuse.tsv)和[缩减版](verification/reuse-narrow.tsv)对应的表。兼容版 1,300 项、370,291 行，短入口中 93 项字节和依赖相同。缩减候选拆出纯计数恒等式后共 1,094 项、306,844 行。包括独立入口所用的 176 个已验上游文件，静态新增范围为 918 项。此数是源文件级比较结果。实际对象还须逐个检查来源、工具链、选项、依赖和本机编译记录。未启动整树重放。
+`uv run --no-project python work/reuse.py` 逐项核对短入口与兼容版全题的源码及其传递导入。以 `--narrow` 切换到缩减候选，`--record` 写出[基线](verification/reuse.tsv)和[缩减版](verification/reuse-narrow.tsv)对应的表。兼容版 1,300 项、370,291 行，短入口中 93 项字节和依赖相同。07:53 UTC 缩减候选共 995 项、278,699 行。含当时 247 件已验上游文件中的 245 件，静态新增范围为 750 项。此数是源文件级比较结果。实际对象还须逐个检查来源、工具链、选项、依赖和本机编译记录。未启动整树重放。
 
 ## 编译
 
@@ -66,7 +69,7 @@
 
 本机窗口内用 `uv run --no-project python work/segment.py 0` 只核对净余范围。正整数表示本次小段实际尝试的模块数。在每个模块前检查共享队列，发现占用即退出，模块由 `serial.py` 各自持锁。默认只接受原 114 项及单独拆出的 `GradedForm`。该范围已通过后才可用 `uv run --no-project python work/prepare_current.py --install` 补齐允许的[额外 26 项](current.txt)，再用 `work/segment.py <数目> --current` 同样逐项核验。这两个入口均不会扩展到全题转移。原 `VirasoroSelfDual` 的删节来自 [trim.py](trim.py)，兼容修订来自 [port_two.py](port_two.py)，两条分次型声明的原文抽取见 [partition.py](partition.py)。未经窗口安排，不得把单模块命令串成整批重放。
 
-[window.py](window.py) 只核验已选定的[全称传递模块](window.txt)。传参数 0 只看范围，传 1 至 5 请求一次短段。每条命令单独排队，遇到占用即退出，失败后不自动重试。名单及该窗口历史尝试合计不得超过 100 个不同的上游模块。
+[window.py](window.py) 只核验已选定的[全称传递模块](window.txt)。传参数 0 只看范围，传 1 至 5 请求一次短段。每条命令单独排队，遇到占用即退出，失败后不自动重试。07:54 UTC 在 110 项上限内完成并封存 101 项。随后 [forward.py](forward.py) 只取实际缩减版 `Solution` 中指定目标的依赖，逐个加入经哈希验证的源码并单独核验。示例 `uv run --no-project python work/forward.py 0 TwoSeriesAffine` 仅读依赖，把首个参数换成 1 至 15 可请求单段核验。默认到 45 秒后不再启动新模块，队列占用、内存压力升高或模块失败时退回。已在运行的单模块自然结束。
 
 在恢复的独立源码树中，常规环境下用 `lake build` 构建其入口，用 `lake env lean -j1 Audit.lean` 复核已附的审计入口。大规模依赖或复跑须先按 Owner 调度取得窗口，本机应按 `order.txt` 每次只取一个模块，在各项实际命令上加 [ENTRY](../ENTRY.md) 的前缀，不把全工程放在同一次持锁中。带缓存的直接 Lean 验收与从清洁源码重建分别记录。
 

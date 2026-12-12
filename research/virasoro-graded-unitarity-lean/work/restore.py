@@ -178,7 +178,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
     pins=check_files()
     lib=upstream()
     count=len(lib)
-    shared=stage in ("link","arrangement","jet","gordon","count")
+    shared=stage in ("link","arrangement","jet","gordon","count","determinant","dimension")
     if shared or stage in ('current','conjugation','zero','creation'):
         # These stages have exactly the module variants of the reduced
         # transfer. They do not depend on its special boundary ideal proof.
@@ -197,7 +197,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
             if __package__: from .partition import split
             else: from partition import split
             lib.update(split(original,lib))
-        if stage in ('current','conjugation','link','count','solution'):
+        if stage in ('current','conjugation','link','count','dimension','solution'):
             if __package__: from .current_word import NAME,extract
             else: from current_word import NAME,extract
             selection=extract(lib)
@@ -233,7 +233,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
            'top':['Atlas28.SixScalar'],'six':['Atlas28.Six'],
            'exhaustive':['Atlas28.Descent'],'connection':['Atlas28.Boundary'],'model':['Atlas28.Realization'],
            'affine':['Atlas28.Affine','Atlas28.Symbol','Atlas28.SugawaraSum'],
-           'zero':['Atlas28.Wakimoto'],'creation':['Atlas28.Creation','Atlas28.PrimarySource'],'current':['Atlas28.Rank'], 'conjugation':['Atlas28.Conjugation'], 'link':['Atlas28.Link'], 'arrangement':['Atlas28.Arrangement'], 'jet':['Atlas28.Poincare'], 'gordon':['Atlas28.Gordon'], 'count':['Atlas28.Count'],
+           'zero':['Atlas28.Wakimoto'],'creation':['Atlas28.Creation','Atlas28.PrimarySource'],'current':['Atlas28.Rank'], 'conjugation':['Atlas28.Conjugation'], 'link':['Atlas28.Link'], 'arrangement':['Atlas28.Arrangement'], 'jet':['Atlas28.Poincare'], 'gordon':['Atlas28.Gordon'], 'count':['Atlas28.Count'], 'determinant':['Atlas28.Determinant'], 'dimension':['Atlas28.ExactCount'],
            'solution':['Solution']}[stage]
     files={}
     active=set()
@@ -264,7 +264,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
         if __package__: from .primary import NAME as primary_name,extract as primary
         else: from primary import NAME as primary_name,extract as primary
         if files[primary_name]!=primary(lib): raise ValueError('changed primary source')
-    if stage in ('current','conjugation','link','count','solution'):
+    if stage in ('current','conjugation','link','count','dimension','solution'):
         if not port:
             if __package__: from .current_word import NAME,extract
             else: from current_word import NAME,extract
@@ -337,7 +337,7 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','model','two','through','virasoro','comparison','residual','top','six','bottom','separation','compact','zero','creation','current','conjugation','link','arrangement','jet','gordon','count','solution'])
+    parser.add_argument('stage',choices=['checked','affine','exhaustive','connection','model','two','through','virasoro','comparison','residual','top','six','bottom','separation','compact','zero','creation','current','conjugation','link','arrangement','jet','gordon','count','determinant','dimension','solution'])
     parser.add_argument('--directory',help='new directory name under work/cache')
     parser.add_argument('--overrides',type=Path,help='optional existing package-overrides.json')
     parser.add_argument('--port',action='store_true',help='apply the checked source diff from the Lean 4.37 fork')

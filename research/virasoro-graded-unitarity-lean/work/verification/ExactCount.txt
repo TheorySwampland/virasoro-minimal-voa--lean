@@ -1,0 +1,21 @@
+Atlas28.ExactCount.total : ∀ (n h : ℕ),
+  ↑(Module.finrank ℂ (Atlas28.Descent.Simple (2 * n + 3) h)) = VOA.TwoSeriesCharacter.KacGram.rcq n h
+Atlas28.ExactCount.step : ∀ (n h p : ℕ),
+  Module.finrank ℂ ↥(Atlas28.Descent.step (2 * n + 3) h p) =
+    ∑ r ∈ Finset.range (p + 1), VOA.SocleEval.socleWordCount n (↑h) r
+Atlas28.ExactCount.original : ∀ (q : ℕ),
+  5 ≤ q →
+    Odd q →
+      ∀ (h p : ℕ),
+        Module.finrank ℂ ↥(Atlas28.Descent.step q h p) = (VOA.TwoSeriesCharacter.gordonWordsLe ((q - 3) / 2) h p).card
+VOA.TwoSeriesCharacter.KacGram.rcq_le_finrank : ∀ (n N : ℕ),
+  VOA.TwoSeriesCharacter.KacGram.rcq n N ≤
+    ↑(Module.finrank ℂ ↥((VOA.VirSimple.virasoroSimple (VOA.VirModule.bsaCharge (2 * n + 2))).grading ↑N))
+'VOA.TwoSeriesCharacter.KacGram.rank_boundQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeriesCharacter.KacGram.rcq_le_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.twoSeries_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.twoSeries_hpbw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.ExactCount.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.ExactCount.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.ExactCount.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.ExactCount.original' depends on axioms: [propext, Classical.choice, Quot.sound]

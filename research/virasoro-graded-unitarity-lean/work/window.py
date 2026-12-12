@@ -14,7 +14,8 @@ from serial import out,lib,unit,metrics
 from restore import source,imports
 
 OPENED='2026-12-12T06:55:00'
-LIMIT=100
+CLOSED='2026-12-12T07:54:00'
+LIMIT=110
 ROSTER=unit/'work/window.txt'
 
 def checked(name):
@@ -26,7 +27,7 @@ def checked(name):
 
 def attempted():
     return {t[1] for row in metrics.read_text().splitlines()[1:]
-            if (t:=row.split('\t'))[0]>=OPENED and t[1].startswith('VOA.')}
+            if (t:=row.split('\t'))[0]>=OPENED and t[0]<CLOSED and t[1].startswith('VOA.')}
 
 def pending():
     names=ROSTER.read_text().splitlines()
@@ -55,6 +56,11 @@ if __name__=='__main__':
     start=time.monotonic()
     for m in todo[:opts.count]:
         if time.monotonic()-start>=opts.seconds:break
+        flag=subprocess.run(['/usr/sbin/sysctl','-n','kern.memorystatus_vm_pressure_level'],
+                            capture_output=True,text=True)
+        if flag.returncode==0 and flag.stdout.strip() not in ('0','1'):
+            print('pausing under memory pressure',flush=True)
+            break
         if occupied():
             print('leaving the queue free',flush=True)
             break
