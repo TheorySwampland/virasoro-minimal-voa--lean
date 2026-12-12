@@ -5,3 +5,9 @@
 * [接口审查](review/virasoro-update.md)及[证明审查](review/virasoro-proof.md)是 2026-12-12 从 `research-discussion/zoo/lean/review/` 读取的独立快照，目录由原仓忽略，按 [SHA-256](SHA256) 固定。原材料中的相对链接指向其源仓。
 * Fedor K. Popov 与 Leonardo Rastelli 的 [LeanVOA v1.1](https://github.com/Fedor-Popov/Lean_VOA/tree/faedf8eb9e3fe275d3ac09e645aac694e496e965)，[原版说明](leanvoa/README.md)、[Apache-2.0 许可](leanvoa/LICENSE)、[依赖](leanvoa/lake-manifest.json)和[论文 v5](https://arxiv.org/abs/2611.06616v5)。保留原文件版权与作者。其全参数转移需要简单仿射商分级幺正性。原工程 Lean 4.35.0-rc3 和 mathlib `b63f6e8a68d220e3b3bc4f3792bb53650d375f24`，本单元按 Comparator 锁定 Lean 4.37.0-rc1 和 mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`。
 * 2026-12-12 核对公开默认分支和本机 `review/upstream.md`、`screen/upstream.md` 的检索记录。[OpenAI](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/RepresentationTheory/VertexAlgebra/MinimalComparator.lean#L676-L686) 的最小顶点代数结论已有幺正性输入。[Anthropic](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b) 与 [Google DeepMind](https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819) 的项目和题录检索未发现该全题证明。查重范围限当时可见的题录、声明、路径和关联论文，不据此断言不存在其他结果。
+
+## 离线恢复
+
+[LeanVOA 源码清单](leanvoa/upstream.sha256)按依赖顺序列出 1,302 个原文件及 SHA-256。原版中的 113 个未改模块已在 [输出目录](../output/VOA/) 中。[补充源码](leanvoa/supplement.tar.gz)只含余下 1,189 个原版 Lean 文件，包括删节前的 `VirasoroSelfDual.lean`。两者合用可以离线恢复原依赖闭包，仍需所选工具链和 mathlib 缓存。归档不含可执行文件、编译产物、私有路径或无关的 MoonshineCFSG 工程。
+
+上游原始提交的 [GitHub 归档](https://codeload.github.com/Fedor-Popov/Lean_VOA/tar.gz/faedf8eb9e3fe275d3ac09e645aac694e496e965)在本次下载中的 SHA-256 为 `dd36f0f9d5490b5d870da0b08ef930cb82c6675e41e2f808361c84513f07f129`。单个模块以源码清单核验。原作者和许可见 [LICENSE](leanvoa/LICENSE) 与各源码文件头。
