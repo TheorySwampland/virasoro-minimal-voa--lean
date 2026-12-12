@@ -1,10 +1,15 @@
 import Atlas28.Bridge
 import Atlas28.Lowest
+import Atlas28.OneMoment
 import Atlas28.Square
 
 set_option pp.universes true
 set_option pp.proofs false
 
+#check @Atlas28.planeEntry_single_neg
+#check @Atlas28.nullAt_iff_zero_through_one
+#check @Atlas28.graded_unitary_through_one
+#check @Atlas28.graded_unitary_low_weight
 #check @Atlas28.VacuumData.vacuumMoment_go_eq
 #check @Atlas28.VacuumData.matrixElement_eq
 #check @Atlas28.VacuumData.planeEntry_eq
@@ -48,3 +53,7 @@ set_option pp.proofs false
 #print axioms Atlas28.exists_lowest_in
 #print axioms Atlas28.exists_negative_lowest_real
 #print axioms Atlas28.exists_negative_lowest
+#print axioms Atlas28.planeEntry_single_neg
+#print axioms Atlas28.nullAt_iff_zero_through_one
+#print axioms Atlas28.graded_unitary_through_one
+#print axioms Atlas28.graded_unitary_low_weight

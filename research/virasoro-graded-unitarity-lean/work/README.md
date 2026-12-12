@@ -13,6 +13,8 @@
 | `two` | [ThroughTwo](../draft/Atlas28/ThroughTwo.lean) | 单元内 114 个模块，沿用删节的 `VirasoroSelfDual` |
 | `solution` | [Solution](../draft/Solution.lean) | 单元内原版 1,300 个模块，包括原版 `VirasoroSelfDual`。排除只为长度二独立验收而加的两个模块 |
 
+对 `two` 和 `solution` 加 `--port`，即可同时核对 [4.37 分叉](../input/port/NOTICE.md) 的全部 Git blob 并应用该入口用到的兼容改动。其做法是逐文件核对原始行，逆序应用 [差分](../input/port/change.json)，复原 `VOA.Maintained` 导入路径以核对 Git blob，最后按原 LeanVOA 模块名输出，文件首部注明改动。仅 `VOA` 库沿用该分叉的 `allowNonModules` 和 2,000,000 心跳上限。编译选项不影响核验所允许的公理。本机单独排队时仍须逐模块安排。恢复 `solution` 不加 `--port` 可以获取原版基线。两者都不改动 `output/`。
+
 原目录用 [lean-toolchain](../output/lean-toolchain)、[lakefile.toml](../output/lakefile.toml) 与 [lake-manifest.json](../output/lake-manifest.json) 固定构建。保留 `mathlib` 及其所有依赖，删除未被 #28 导入的 `constructive_qft_comparator` 依赖。脚本从未把 Lean 4.35 的 olean 注入 4.37。LeanVOA 原版及其许可证在 [input](../input/README.md) 内。工程无需访问私仓才能恢复源码。
 
 `work/prepare.py`、`work/trim.py` 和 `work/pack.py` 记录初次上游筛选、裁剪和归档过程。日常恢复只需 `work/restore.py`。若要重查原始归档，只在新的副本中复现初次过程，以免覆盖后续移植。

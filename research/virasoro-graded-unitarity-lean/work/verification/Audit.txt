@@ -1,0 +1,424 @@
+Atlas28.planeEntry_single_neg : ∀ (q : ℕ),
+  LE.le.{0} 5 q →
+    ∀ (n : ℕ),
+      LT.lt.{0}
+        (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q (HAdd.hAdd.{0, 0, 0} n 2)
+          (List.cons.{0} n List.nil.{0}) (List.cons.{0} n List.nil.{0}))
+        0
+Atlas28.nullAt_iff_zero_through_one : ∀ (q : ℕ),
+  LE.le.{0} 5 q →
+    ∀ {h p : ℕ},
+      LE.le.{0} p 1 →
+        ∀ {a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State},
+          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+            (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a ↔ Eq.{1} a 0)
+Atlas28.graded_unitary_through_one : ∀ (q : ℕ),
+  LE.le.{0} 5 q →
+    ∀ (h p : ℕ),
+      LE.le.{0} p 1 →
+        have B :=
+          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+            (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+        (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+              (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → Eq.{1} (B a b) 0) →
+                ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+          ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+              ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                    (∀ (u : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.Word),
+                        Membership.mem.{0, 0} (Finsupp.support.{0, 0} b) u →
+                          Eq.{1} (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u) h ∧
+                            LT.lt.{0} (List.length.{0} u) p) →
+                      Eq.{1} (B a b) 0) →
+                  LT.lt.{0} 0 (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (-1) p) (B a a).re)
+Atlas28.graded_unitary_low_weight : ∀ (q : ℕ),
+  LE.le.{0} 5 q →
+    ∀ (h p : ℕ),
+      LE.le.{0} h 3 →
+        have B :=
+          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+            (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+        (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+              (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → Eq.{1} (B a b) 0) →
+                ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+          ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+              ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                    (∀ (u : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.Word),
+                        Membership.mem.{0, 0} (Finsupp.support.{0, 0} b) u →
+                          Eq.{1} (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u) h ∧
+                            LT.lt.{0} (List.length.{0} u) p) →
+                      Eq.{1} (B a b) 0) →
+                  LT.lt.{0} 0 (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (-1) p) (B a a).re)
+@Atlas28.VacuumData.vacuumMoment_go_eq.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} ℂ V] {c : ℚ} {L : ℤ → Module.End.{0, u_1} ℂ V} {Ω : V}
+  {β : LinearMap.BilinForm.{0, u_1} ℂ V},
+  Atlas28.VacuumData.{u_1} c L Ω β →
+    ∀ (depth : ℕ) (w : List.{0} ℤ),
+      LE.le.{0} (List.length.{0} w) depth →
+        Eq.{1} (↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.vacuumMoment.go c depth w))
+          ((β Ω) ((Atlas28.virWord.{u_1} L w) Ω))
+@Atlas28.VacuumData.matrixElement_eq.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} ℂ V] {L : ℤ → Module.End.{0, u_1} ℂ V} {Ω : V} {β : LinearMap.BilinForm.{0, u_1} ℂ V}
+  {q : ℕ},
+  Atlas28.VacuumData.{u_1} (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q) L Ω β →
+    ∀ (u : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.Word) (I : List.{0} ℤ)
+      (v : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.Word),
+      Eq.{1} (↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.matrixElement q u I v))
+        ((β (Atlas28.wordVector.{u_1} L Ω u)) ((Atlas28.virWord.{u_1} L I) (Atlas28.wordVector.{u_1} L Ω v)))
+@Atlas28.VacuumData.planeEntry_eq.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V] [inst_1 : Module.{0, u_1} ℂ V]
+  {L : ℤ → Module.End.{0, u_1} ℂ V} {Ω : V} {β : LinearMap.BilinForm.{0, u_1} ℂ V} {q : ℕ},
+  Atlas28.VacuumData.{u_1} (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q) L Ω β →
+    ∀ (h : ℕ) (u v : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.Word),
+      Eq.{1} (↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h u v))
+        (∑ j ∈ Finset.range (HAdd.hAdd.{0, 0, 0} h 1),
+          HDiv.hDiv.{0, 0, 0}
+            ((β ((HPow.hPow.{u_1, 0, u_1} (L 1) j) (Atlas28.wordVector.{u_1} L Ω u)))
+              ((HPow.hPow.{u_1, 0, u_1} (L 1) j) (Atlas28.wordVector.{u_1} L Ω v)))
+            (HPow.hPow.{0, 0, 0} (↑j.factorial) 2))
+@Atlas28.realize_range.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V] [inst_1 : Module.{0, u_1} ℂ V]
+  (X : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.Word → V) (h p : ℕ) (x : V),
+  Membership.mem.{u_1, u_1} (Atlas28.wordSpan.{u_1} X h p) x ↔
+    ∃ a, ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a ∧ Eq.{u_1 + 1} ((Atlas28.realize.{u_1} X) a) x
+@Atlas28.RealVacuum.plane_pairing.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V] [inst_1 : Module.{0, u_1} ℂ V]
+  {q : ℕ} {L : ℤ → Module.End.{0, u_1} ℂ V} {Ω : V} {β : LinearMap.BilinForm.{0, u_1} ℂ V}
+  {ρ : AddMonoidHom.{u_1, u_1} V V},
+  Atlas28.RealVacuum.{u_1} q L Ω β ρ →
+    ∀ (h : ℕ) (a b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+      Eq.{1}
+        (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+          (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h) a b)
+        ((β ((Atlas28.planeOp.{u_1} (L (-1)) (L 1) h) ((Atlas28.realize.{u_1} (Atlas28.wordVector.{u_1} L Ω)) a)))
+          (ρ ((Atlas28.realize.{u_1} (Atlas28.wordVector.{u_1} L Ω)) b)))
+@Atlas28.RealVacuum.null_iff_of_radial.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} ℂ V] {q : ℕ} {L : ℤ → Module.End.{0, u_1} ℂ V} {Ω : V}
+  {β : LinearMap.BilinForm.{0, u_1} ℂ V} {ρ : AddMonoidHom.{u_1, u_1} V V},
+  Atlas28.RealVacuum.{u_1} q L Ω β ρ →
+    ∀ {h p : ℕ} {a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State},
+      Atlas28.RadialSign.{u_1} (Atlas28.wordSpan.{u_1} (Atlas28.wordVector.{u_1} L Ω)) β ρ p →
+        ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+          (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a ↔
+            Eq.{u_1 + 1} ((Atlas28.realize.{u_1} (Atlas28.wordVector.{u_1} L Ω)) a) 0)
+@Atlas28.RealVacuum.of_radial.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V] [inst_1 : Module.{0, u_1} ℂ V]
+  {q : ℕ} {L : ℤ → Module.End.{0, u_1} ℂ V} {Ω : V} {β : LinearMap.BilinForm.{0, u_1} ℂ V}
+  {ρ : AddMonoidHom.{u_1, u_1} V V},
+  Atlas28.RealVacuum.{u_1} q L Ω β ρ →
+    ∀ (h p : ℕ),
+      Atlas28.RadialSign.{u_1} (Atlas28.wordSpan.{u_1} (Atlas28.wordVector.{u_1} L Ω)) β ρ p →
+        have B :=
+          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+            (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+        (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+              (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → Eq.{1} (B a b) 0) →
+                ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+          ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+              ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                    (∀ (u : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.Word),
+                        Membership.mem.{0, 0} (Finsupp.support.{0, 0} b) u →
+                          Eq.{1} (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u) h ∧
+                            LT.lt.{0} (List.length.{0} u) p) →
+                      Eq.{1} (B a b) 0) →
+                  LT.lt.{0} 0 (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (-1) p) (B a a).re)
+@Atlas28.Square.square_identity.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} {V : Type u_2} {W : Type u_3} [inst : Fintype.{u_1} ι] [inst_1 : AddCommGroup.{u_2} V]
+  [inst_2 : Module.{0, u_2} ℂ V] [inst_3 : AddCommGroup.{u_3} W] [inst_4 : Module.{0, u_3} ℂ W]
+  (A : ι → ℕ → Module.End.{0, u_2} ℂ V) (D : ι → ℕ → Module.End.{0, u_3} ℂ W)
+  (B : ι → ℕ → LinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℂ) V W)
+  (E : ι → ℕ → LinearMap.{0, 0, u_3, u_2} (RingHom.id.{0} ℂ) W V) (f : ι → ι → ι → ℂ) (h : ℕ) (v : V) (d : ι → ℝ)
+  (G : V → V → ℝ) (K : W → W → ℝ),
+  Atlas28.Square.LocalRelations.{u_1, u_2, u_3} A D B E f h v →
+    Atlas28.Square.AdjointAt.{u_1, u_2, u_3} A B E h v d G K →
+      Eq.{1}
+        (HDiv.hDiv.{0, 0, 0}
+          (∑ i ∈ Atlas28.Square.modes.{u_1} ι h,
+            ∑ u ∈ Atlas28.Square.modes.{u_1} ι h,
+              HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (d i.1) (d u.1))
+                (K (Atlas28.Square.F.{u_1, u_2, u_3} A B v i u) (Atlas28.Square.F.{u_1, u_2, u_3} A B v i u)))
+          2)
+        (Neg.neg.{0}
+          (∑ i ∈ Atlas28.Square.modes.{u_1} ι h,
+            HMul.hMul.{0, 0, 0} (d i.1) (G ((A i.1 i.2) ((Atlas28.Square.X.{u_1, u_2, u_3} B E h) v)) ((A i.1 i.2) v))))
+@Atlas28.Square.neg_energy_nonneg.{u_1, u_2,
+    u_3} : ∀ {ι : Type u_1} {V : Type u_2} {W : Type u_3} [inst : Fintype.{u_1} ι] [inst_1 : AddCommGroup.{u_2} V]
+  [inst_2 : Module.{0, u_2} ℂ V] [inst_3 : AddCommGroup.{u_3} W] [inst_4 : Module.{0, u_3} ℂ W]
+  (A : ι → ℕ → Module.End.{0, u_2} ℂ V) (D : ι → ℕ → Module.End.{0, u_3} ℂ W)
+  (B : ι → ℕ → LinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℂ) V W)
+  (E : ι → ℕ → LinearMap.{0, 0, u_3, u_2} (RingHom.id.{0} ℂ) W V) (f : ι → ι → ι → ℂ) (h : ℕ) (v : V) (d : ι → ℝ)
+  (G : V → V → ℝ) (K : W → W → ℝ),
+  Atlas28.Square.LocalRelations.{u_1, u_2, u_3} A D B E f h v →
+    Atlas28.Square.AdjointAt.{u_1, u_2, u_3} A B E h v d G K →
+      (∀ (a : ι), LE.le.{0} 0 (d a)) →
+        (∀ (i : Prod.{u_1, 0} ι ℕ),
+            Membership.mem.{u_1, u_1} (Atlas28.Square.modes.{u_1} ι h) i →
+              ∀ (u : Prod.{u_1, 0} ι ℕ),
+                Membership.mem.{u_1, u_1} (Atlas28.Square.modes.{u_1} ι h) u →
+                  LE.le.{0} 0
+                    (K (Atlas28.Square.F.{u_1, u_2, u_3} A B v i u) (Atlas28.Square.F.{u_1, u_2, u_3} A B v i u))) →
+          LE.le.{0} 0
+            (Neg.neg.{0}
+              (∑ i ∈ Atlas28.Square.modes.{u_1} ι h,
+                HMul.hMul.{0, 0, 0} (d i.1)
+                  (G ((A i.1 i.2) ((Atlas28.Square.X.{u_1, u_2, u_3} B E h) v)) ((A i.1 i.2) v))))
+@Atlas28.exists_negative_lowest_real.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} ℂ V] [FiniteDimensional.{0, u_1} ℂ V] {G g : V → V → ℂ},
+  Atlas28.HermitianData.{u_1} G →
+    Atlas28.HermitianData.{u_1} g →
+      (∀ (v : V), (∀ (w : V), Eq.{1} (G v w) 0) → Eq.{u_1 + 1} v 0) →
+        (∀ (v : V), Ne.{u_1 + 1} v 0 → LT.lt.{0} 0 (g v v).re) →
+          ∀ (E F H : Module.End.{0, u_1} ℂ V),
+            (∀ (x y : V), Eq.{1} (G (F x) y) (G x (E y))) →
+              (∀ (x y : V), Eq.{1} (g (F x) y) (g x (E y))) →
+                (∀ (x y : V), Eq.{1} (G (H x) y) (G x (H y))) →
+                  (∀ (x y : V), Eq.{1} (g (H x) y) (g x (H y))) →
+                    (∀ (x : V),
+                        Eq.{u_1 + 1} (H (F x))
+                          (HSub.hSub.{u_1, u_1, u_1} (F (H x)) (HSMul.hSMul.{0, u_1, u_1} 2 (F x)))) →
+                      (¬∀ (v : V), Ne.{u_1 + 1} v 0 → LT.lt.{0} 0 (G v v).re) →
+                        ∃ v,
+                          Ne.{u_1 + 1} v 0 ∧
+                            ∃ θ,
+                              LT.lt.{0} θ 0 ∧
+                                (∀ (w : V), Eq.{1} (G v w) (HMul.hMul.{0, 0, 0} (↑θ) (g v w))) ∧
+                                  ∃ r, Eq.{u_1 + 1} (F v) 0 ∧ Eq.{u_1 + 1} (H v) (HSMul.hSMul.{0, u_1, u_1} (↑r) v)
+structure Atlas28.VacuumData.{u_1} {V : Type u_1} [AddCommGroup.{u_1} V] [Module.{0, u_1} ℂ V] (c : ℚ)
+  (L : ℤ → Module.End.{0, u_1} ℂ V) (Ω : V) (β : LinearMap.BilinForm.{0, u_1} ℂ V) : Prop
+number of parameters: 7
+fields:
+  Atlas28.VacuumData.normalized.{u_1} : Eq.{1} ((β Ω) Ω) 1
+  Atlas28.VacuumData.kill.{u_1} : ∀ (m : ℤ), LE.le.{0} 0 m → Eq.{u_1 + 1} ((L m) Ω) 0
+  Atlas28.VacuumData.adj.{u_1} : ∀ (m : ℤ) (x y : V), Eq.{1} ((β ((L m) x)) y) ((β x) ((L (Neg.neg.{0} m)) y))
+  Atlas28.VacuumData.rel.{u_1} : ∀ (m n : ℤ),
+      Eq.{u_1 + 1}
+        (HSub.hSub.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (L m) (L n)) (HMul.hMul.{u_1, u_1, u_1} (L n) (L m)))
+        (HAdd.hAdd.{u_1, u_1, u_1} (HSMul.hSMul.{0, u_1, u_1} (HSub.hSub.{0, 0, 0} ↑m ↑n) (L (HAdd.hAdd.{0, 0, 0} m n)))
+          (ite.{u_1 + 1} (Eq.{1} (HAdd.hAdd.{0, 0, 0} m n) 0)
+            (HSMul.hSMul.{0, u_1, u_1}
+              (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑m) 3) ↑m) 12) ↑c) 1)
+            0))
+constructor:
+  Atlas28.VacuumData.mk.{u_1} {V : Type u_1} [AddCommGroup.{u_1} V] [Module.{0, u_1} ℂ V] {c : ℚ}
+    {L : ℤ → Module.End.{0, u_1} ℂ V} {Ω : V} {β : LinearMap.BilinForm.{0, u_1} ℂ V} (normalized : Eq.{1} ((β Ω) Ω) 1)
+    (kill : ∀ (m : ℤ), LE.le.{0} 0 m → Eq.{u_1 + 1} ((L m) Ω) 0)
+    (adj : ∀ (m : ℤ) (x y : V), Eq.{1} ((β ((L m) x)) y) ((β x) ((L (Neg.neg.{0} m)) y)))
+    (rel :
+      ∀ (m n : ℤ),
+        Eq.{u_1 + 1}
+          (HSub.hSub.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (L m) (L n)) (HMul.hMul.{u_1, u_1, u_1} (L n) (L m)))
+          (HAdd.hAdd.{u_1, u_1, u_1}
+            (HSMul.hSMul.{0, u_1, u_1} (HSub.hSub.{0, 0, 0} ↑m ↑n) (L (HAdd.hAdd.{0, 0, 0} m n)))
+            (ite.{u_1 + 1} (Eq.{1} (HAdd.hAdd.{0, 0, 0} m n) 0)
+              (HSMul.hSMul.{0, u_1, u_1}
+                (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑m) 3) ↑m) 12) ↑c)
+                1)
+              0))) :
+    Atlas28.VacuumData.{u_1} c L Ω β
+structure Atlas28.RealVacuum.{u_1} {V : Type u_1} [AddCommGroup.{u_1} V] [Module.{0, u_1} ℂ V] (q : ℕ)
+  (L : ℤ → Module.End.{0, u_1} ℂ V) (Ω : V) (β : LinearMap.BilinForm.{0, u_1} ℂ V) (ρ : AddMonoidHom.{u_1, u_1} V V) :
+  Prop
+number of parameters: 8
+parents:
+  Atlas28.RealVacuum.toVacuumData.{u_1} : Atlas28.VacuumData.{u_1}
+    (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q) L Ω β
+fields:
+  Atlas28.VacuumData.normalized.{u_1} : Eq.{1} ((β Ω) Ω) 1
+  Atlas28.VacuumData.kill.{u_1} : ∀ (m : ℤ), LE.le.{0} 0 m → Eq.{u_1 + 1} ((L m) Ω) 0
+  Atlas28.VacuumData.adj.{u_1} : ∀ (m : ℤ) (x y : V), Eq.{1} ((β ((L m) x)) y) ((β x) ((L (Neg.neg.{0} m)) y))
+  Atlas28.VacuumData.rel.{u_1} : ∀ (m n : ℤ),
+      Eq.{u_1 + 1}
+        (HSub.hSub.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (L m) (L n)) (HMul.hMul.{u_1, u_1, u_1} (L n) (L m)))
+        (HAdd.hAdd.{u_1, u_1, u_1} (HSMul.hSMul.{0, u_1, u_1} (HSub.hSub.{0, 0, 0} ↑m ↑n) (L (HAdd.hAdd.{0, 0, 0} m n)))
+          (ite.{u_1 + 1} (Eq.{1} (HAdd.hAdd.{0, 0, 0} m n) 0)
+            (HSMul.hSMul.{0, u_1, u_1}
+              (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑m) 3) ↑m) 12)
+                ↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q))
+              1)
+            0))
+  Atlas28.RealVacuum.translate.{u_1} : Eq.{u_1 + 1} ((L (-1)) Ω) 0
+  Atlas28.RealVacuum.antilinear.{u_1} : ∀ (c : ℂ) (x : V),
+      Eq.{u_1 + 1} (ρ (HSMul.hSMul.{0, u_1, u_1} c x)) (HSMul.hSMul.{0, u_1, u_1} ((starRingEnd.{0} ℂ) c) (ρ x))
+  Atlas28.RealVacuum.vacuum.{u_1} : Eq.{u_1 + 1} (ρ Ω) Ω
+  Atlas28.RealVacuum.mode.{u_1} : ∀ (m : ℤ) (x : V), Eq.{u_1 + 1} (ρ ((L m) x)) ((L m) (ρ x))
+constructor:
+  Atlas28.RealVacuum.mk.{u_1} {V : Type u_1} [AddCommGroup.{u_1} V] [Module.{0, u_1} ℂ V] {q : ℕ}
+    {L : ℤ → Module.End.{0, u_1} ℂ V} {Ω : V} {β : LinearMap.BilinForm.{0, u_1} ℂ V} {ρ : AddMonoidHom.{u_1, u_1} V V}
+    (toVacuumData : Atlas28.VacuumData.{u_1} (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q) L Ω β)
+    (translate : Eq.{u_1 + 1} ((L (-1)) Ω) 0)
+    (antilinear :
+      ∀ (c : ℂ) (x : V),
+        Eq.{u_1 + 1} (ρ (HSMul.hSMul.{0, u_1, u_1} c x)) (HSMul.hSMul.{0, u_1, u_1} ((starRingEnd.{0} ℂ) c) (ρ x)))
+    (vacuum : Eq.{u_1 + 1} (ρ Ω) Ω) (mode : ∀ (m : ℤ) (x : V), Eq.{u_1 + 1} (ρ ((L m) x)) ((L m) (ρ x))) :
+    Atlas28.RealVacuum.{u_1} q L Ω β ρ
+field notation resolution order:
+  Atlas28.RealVacuum.{u_1}, Atlas28.VacuumData.{u_1}
+def Atlas28.RadialSign.{u_1} : {V : Type u_1} →
+  [inst : AddCommGroup.{u_1} V] →
+    [inst_1 : Module.{0, u_1} ℂ V] →
+      (ℕ → ℕ → Submodule.{0, u_1} ℂ V) → LinearMap.BilinForm.{0, u_1} ℂ V → AddMonoidHom.{u_1, u_1} V V → ℕ → Prop :=
+fun {V} [AddCommGroup.{u_1} V] [Module.{0, u_1} ℂ V] F β ρ p =>
+  ∀ (h i : ℕ),
+    LE.le.{0} i p →
+      ∀ (x : V),
+        Membership.mem.{u_1, u_1} (F h i) x →
+          Ne.{u_1 + 1} x 0 →
+            (∀ (l : ℕ), LT.lt.{0} l i → ∀ (y : V), Membership.mem.{u_1, u_1} (F h l) y → Eq.{1} ((β x) y) 0) →
+              LT.lt.{0} 0 (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (-1) i) ((β x) (ρ x)).re)
+structure Atlas28.Square.LocalRelations.{u_1, u_2, u_3} {ι : Type u_1} {V : Type u_2} {W : Type u_3} [Fintype.{u_1} ι]
+  [AddCommGroup.{u_2} V] [Module.{0, u_2} ℂ V] [AddCommGroup.{u_3} W] [Module.{0, u_3} ℂ W]
+  (A : ι → ℕ → Module.End.{0, u_2} ℂ V) (D : ι → ℕ → Module.End.{0, u_3} ℂ W)
+  (B : ι → ℕ → LinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℂ) V W)
+  (E : ι → ℕ → LinearMap.{0, 0, u_3, u_2} (RingHom.id.{0} ℂ) W V) (f : ι → ι → ι → ℂ) (h : ℕ) (v : V) : Prop
+number of parameters: 15
+fields:
+  Atlas28.Square.LocalRelations.positive.{u_1, u_2,
+    u_3} : ∀ (i : Prod.{u_1, 0} ι ℕ),
+      Membership.mem.{u_1, u_1} (Atlas28.Square.modes.{u_1} ι h) i →
+        ∀ (u : Prod.{u_1, 0} ι ℕ),
+          Membership.mem.{u_1, u_1} (Atlas28.Square.modes.{u_1} ι h) u →
+            Eq.{u_3 + 1}
+              (HSub.hSub.{u_3, u_3, u_3}
+                (HSub.hSub.{u_3, u_3, u_3}
+                  (HAdd.hAdd.{u_3, u_3, u_3} ((D i.1 i.2) ((B u.1 u.2) v)) ((B i.1 i.2) ((A u.1 u.2) v)))
+                  ((D u.1 u.2) ((B i.1 i.2) v)))
+                ((B u.1 u.2) ((A i.1 i.2) v)))
+              (Atlas28.Square.bracket.{u_1, u_2, u_3} B f v i u)
+  Atlas28.Square.LocalRelations.mixed.{u_1, u_2,
+    u_3} : ∀ (i : Prod.{u_1, 0} ι ℕ),
+      Membership.mem.{u_1, u_1} (Atlas28.Square.modes.{u_1} ι h) i →
+        ∀ (u : Prod.{u_1, 0} ι ℕ),
+          Membership.mem.{u_1, u_1} (Atlas28.Square.modes.{u_1} ι h) u →
+            Eq.{u_2 + 1}
+              (HSub.hSub.{u_2, u_2, u_2} ((A i.1 i.2) ((E u.1 u.2) ((B u.1 u.2) v)))
+                ((E u.1 u.2) ((D i.1 i.2) ((B u.1 u.2) v))))
+              (Neg.neg.{u_2} (Atlas28.Square.correction.{u_1, u_2, u_3} B E f v i u))
+  Atlas28.Square.LocalRelations.cross.{u_1, u_2,
+    u_3} : ∀ (i : Prod.{u_1, 0} ι ℕ),
+      Membership.mem.{u_1, u_1} (Atlas28.Square.modes.{u_1} ι h) i →
+        Eq.{u_2 + 1} (∑ u ∈ Atlas28.Square.modes.{u_1} ι h, (E u.1 u.2) ((D u.1 u.2) ((B i.1 i.2) v))) 0
+  Atlas28.Square.LocalRelations.cutoff.{u_1, u_2, u_3} : ∀ (a : ι) (l : ℕ), LT.lt.{0} h l → Eq.{u_3 + 1} ((B a l) v) 0
+constructor:
+  Atlas28.Square.LocalRelations.mk.{u_1, u_2, u_3} {ι : Type u_1} {V : Type u_2} {W : Type u_3} [Fintype.{u_1} ι]
+    [AddCommGroup.{u_2} V] [Module.{0, u_2} ℂ V] [AddCommGroup.{u_3} W] [Module.{0, u_3} ℂ W]
+    {A : ι → ℕ → Module.End.{0, u_2} ℂ V} {D : ι → ℕ → Module.End.{0, u_3} ℂ W}
+    {B : ι → ℕ → LinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℂ) V W}
+    {E : ι → ℕ → LinearMap.{0, 0, u_3, u_2} (RingHom.id.{0} ℂ) W V} {f : ι → ι → ι → ℂ} {h : ℕ} {v : V}
+    (positive :
+      ∀ (i : Prod.{u_1, 0} ι ℕ),
+        Membership.mem.{u_1, u_1} (Atlas28.Square.modes.{u_1} ι h) i →
+          ∀ (u : Prod.{u_1, 0} ι ℕ),
+            Membership.mem.{u_1, u_1} (Atlas28.Square.modes.{u_1} ι h) u →
+              Eq.{u_3 + 1}
+                (HSub.hSub.{u_3, u_3, u_3}
+                  (HSub.hSub.{u_3, u_3, u_3}
+                    (HAdd.hAdd.{u_3, u_3, u_3} ((D i.1 i.2) ((B u.1 u.2) v)) ((B i.1 i.2) ((A u.1 u.2) v)))
+                    ((D u.1 u.2) ((B i.1 i.2) v)))
+                  ((B u.1 u.2) ((A i.1 i.2) v)))
+                (Atlas28.Square.bracket.{u_1, u_2, u_3} B f v i u))
+    (mixed :
+      ∀ (i : Prod.{u_1, 0} ι ℕ),
+        Membership.mem.{u_1, u_1} (Atlas28.Square.modes.{u_1} ι h) i →
+          ∀ (u : Prod.{u_1, 0} ι ℕ),
+            Membership.mem.{u_1, u_1} (Atlas28.Square.modes.{u_1} ι h) u →
+              Eq.{u_2 + 1}
+                (HSub.hSub.{u_2, u_2, u_2} ((A i.1 i.2) ((E u.1 u.2) ((B u.1 u.2) v)))
+                  ((E u.1 u.2) ((D i.1 i.2) ((B u.1 u.2) v))))
+                (Neg.neg.{u_2} (Atlas28.Square.correction.{u_1, u_2, u_3} B E f v i u)))
+    (cross :
+      ∀ (i : Prod.{u_1, 0} ι ℕ),
+        Membership.mem.{u_1, u_1} (Atlas28.Square.modes.{u_1} ι h) i →
+          Eq.{u_2 + 1} (∑ u ∈ Atlas28.Square.modes.{u_1} ι h, (E u.1 u.2) ((D u.1 u.2) ((B i.1 i.2) v))) 0)
+    (cutoff : ∀ (a : ι) (l : ℕ), LT.lt.{0} h l → Eq.{u_3 + 1} ((B a l) v) 0) :
+    Atlas28.Square.LocalRelations.{u_1, u_2, u_3} A D B E f h v
+structure Atlas28.Square.AdjointAt.{u_1, u_2, u_3} {ι : Type u_1} {V : Type u_2} {W : Type u_3} [Fintype.{u_1} ι]
+  [AddCommGroup.{u_2} V] [Module.{0, u_2} ℂ V] [AddCommGroup.{u_3} W] [Module.{0, u_3} ℂ W]
+  (A : ι → ℕ → Module.End.{0, u_2} ℂ V) (B : ι → ℕ → LinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℂ) V W)
+  (E : ι → ℕ → LinearMap.{0, 0, u_3, u_2} (RingHom.id.{0} ℂ) W V) (h : ℕ) (v : V) (d : ι → ℝ) (G : V → V → ℝ)
+  (K : W → W → ℝ) : Prop
+number of parameters: 16
+fields:
+  Atlas28.Square.AdjointAt.addG.{u_1, u_2,
+    u_3} : ∀ (x y z : V), Eq.{1} (G (HAdd.hAdd.{u_2, u_2, u_2} x y) z) (HAdd.hAdd.{0, 0, 0} (G x z) (G y z))
+  Atlas28.Square.AdjointAt.addKL.{u_1, u_2,
+    u_3} : ∀ (x y z : W), Eq.{1} (K (HAdd.hAdd.{u_3, u_3, u_3} x y) z) (HAdd.hAdd.{0, 0, 0} (K x z) (K y z))
+  Atlas28.Square.AdjointAt.addKR.{u_1, u_2,
+    u_3} : ∀ (x y z : W), Eq.{1} (K x (HAdd.hAdd.{u_3, u_3, u_3} y z)) (HAdd.hAdd.{0, 0, 0} (K x y) (K x z))
+  Atlas28.Square.AdjointAt.adj.{u_1, u_2,
+    u_3} : ∀ (i : Prod.{u_1, 0} ι ℕ),
+      Membership.mem.{u_1, u_1} (Atlas28.Square.modes.{u_1} ι h) i →
+        ∀ (u : Prod.{u_1, 0} ι ℕ),
+          Membership.mem.{u_1, u_1} (Atlas28.Square.modes.{u_1} ι h) u →
+            Eq.{1}
+              (HMul.hMul.{0, 0, 0} (d u.1)
+                (K (Atlas28.Square.F.{u_1, u_2, u_3} A B v i u) ((B u.1 u.2) ((A i.1 i.2) v))))
+              (Neg.neg.{0} (G ((E u.1 u.2) (Atlas28.Square.F.{u_1, u_2, u_3} A B v i u)) ((A i.1 i.2) v)))
+constructor:
+  Atlas28.Square.AdjointAt.mk.{u_1, u_2, u_3} {ι : Type u_1} {V : Type u_2} {W : Type u_3} [Fintype.{u_1} ι]
+    [AddCommGroup.{u_2} V] [Module.{0, u_2} ℂ V] [AddCommGroup.{u_3} W] [Module.{0, u_3} ℂ W]
+    {A : ι → ℕ → Module.End.{0, u_2} ℂ V} {B : ι → ℕ → LinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℂ) V W}
+    {E : ι → ℕ → LinearMap.{0, 0, u_3, u_2} (RingHom.id.{0} ℂ) W V} {h : ℕ} {v : V} {d : ι → ℝ} {G : V → V → ℝ}
+    {K : W → W → ℝ}
+    (addG : ∀ (x y z : V), Eq.{1} (G (HAdd.hAdd.{u_2, u_2, u_2} x y) z) (HAdd.hAdd.{0, 0, 0} (G x z) (G y z)))
+    (addKL : ∀ (x y z : W), Eq.{1} (K (HAdd.hAdd.{u_3, u_3, u_3} x y) z) (HAdd.hAdd.{0, 0, 0} (K x z) (K y z)))
+    (addKR : ∀ (x y z : W), Eq.{1} (K x (HAdd.hAdd.{u_3, u_3, u_3} y z)) (HAdd.hAdd.{0, 0, 0} (K x y) (K x z)))
+    (adj :
+      ∀ (i : Prod.{u_1, 0} ι ℕ),
+        Membership.mem.{u_1, u_1} (Atlas28.Square.modes.{u_1} ι h) i →
+          ∀ (u : Prod.{u_1, 0} ι ℕ),
+            Membership.mem.{u_1, u_1} (Atlas28.Square.modes.{u_1} ι h) u →
+              Eq.{1}
+                (HMul.hMul.{0, 0, 0} (d u.1)
+                  (K (Atlas28.Square.F.{u_1, u_2, u_3} A B v i u) ((B u.1 u.2) ((A i.1 i.2) v))))
+                (Neg.neg.{0} (G ((E u.1 u.2) (Atlas28.Square.F.{u_1, u_2, u_3} A B v i u)) ((A i.1 i.2) v)))) :
+    Atlas28.Square.AdjointAt.{u_1, u_2, u_3} A B E h v d G K
+structure Atlas28.HermitianData.{u_1} {V : Type u_1} [AddCommGroup.{u_1} V] [Module.{0, u_1} ℂ V] (G : V → V → ℂ) : Prop
+number of parameters: 4
+fields:
+  Atlas28.HermitianData.symm.{u_1} : ∀ (x y : V), Eq.{1} (star.{0} (G x y)) (G y x)
+  Atlas28.HermitianData.add_right.{u_1} : ∀ (x y z : V),
+      Eq.{1} (G x (HAdd.hAdd.{u_1, u_1, u_1} y z)) (HAdd.hAdd.{0, 0, 0} (G x y) (G x z))
+  Atlas28.HermitianData.smul_right.{u_1} : ∀ (a : ℂ) (x y : V),
+      Eq.{1} (G x (HSMul.hSMul.{0, u_1, u_1} a y)) (HMul.hMul.{0, 0, 0} a (G x y))
+constructor:
+  Atlas28.HermitianData.mk.{u_1} {V : Type u_1} [AddCommGroup.{u_1} V] [Module.{0, u_1} ℂ V] {G : V → V → ℂ}
+    (symm : ∀ (x y : V), Eq.{1} (star.{0} (G x y)) (G y x))
+    (add_right : ∀ (x y z : V), Eq.{1} (G x (HAdd.hAdd.{u_1, u_1, u_1} y z)) (HAdd.hAdd.{0, 0, 0} (G x y) (G x z)))
+    (smul_right : ∀ (a : ℂ) (x y : V), Eq.{1} (G x (HSMul.hSMul.{0, u_1, u_1} a y)) (HMul.hMul.{0, 0, 0} a (G x y))) :
+    Atlas28.HermitianData.{u_1} G
+'Atlas28.VacuumData.vacuumMoment_go_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.VacuumData.vacuumMoment_left_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.VacuumData.matrixElement_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.VacuumData.planeEntry_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.realize_range' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.pairing_op_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.nullAt_iff_orthogonal' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.wordSpan_finite' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.rho_mem_wordSpan' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.VacuumData.L_one_mem_wordSpan' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.VacuumData.L_neg_one_mem_wordSpan' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.PlaneData.op_surjective' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.PlaneData.layer_pos' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.PlaneData.step_nondegenerate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.RealVacuum.plane_pairing' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.RealVacuum.null_iff_of_radial' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.RealVacuum.of_radial' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.Square.sum_correction' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.Square.contraction' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.Square.square_identity' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.Square.neg_energy_nonneg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.exists_negative_direction' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.exists_lowest_in' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.exists_negative_lowest_real' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.exists_negative_lowest' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.planeEntry_single_neg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.nullAt_iff_zero_through_one' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.graded_unitary_through_one' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Atlas28.graded_unitary_low_weight' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

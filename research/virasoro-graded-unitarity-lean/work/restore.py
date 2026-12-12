@@ -1,7 +1,7 @@
 """Materialize one Atlas 28 source tree inside the unit. Never builds it."""
 from pathlib import Path
 from hashlib import sha256
-import argparse, io, json, re, shutil, tarfile
+import argparse, json, re, shutil, tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'output'
@@ -55,22 +55,84 @@ def upstream():
         if digest(data[n])!=h: raise ValueError(f'upstream digest mismatch for {n}')
     return data
 
+TOKEN=re.compile(r'/-|--[^\n]*|"(?:[^"\\]|\\.)*"')
+BLOCK=re.compile(r'/-|-/')
+
 def without_comment(text):
-    text=re.sub(r'--[^\n]*','',text)
-    # Recognize nested blocks before checking commands.
-    while '/-' in text:
-        v=re.sub(r'/-((?!/-|-/).)*-/', '',text,flags=re.DOTALL)
-        if v==text: break
-        text=v
-    return text
+    # In a block comment, -- is plain text. In a line comment, /- is
+    # plain text. Process the two syntaxes in source order, skipping strings.
+    out=[]
+    pos=depth=0
+    while True:
+        token=(BLOCK if depth else TOKEN).search(text,pos)
+        if not token:
+            if depth: raise ValueError('unterminated block in source scan')
+            out.append(text[pos:])
+            return ''.join(out)
+        if depth==0: out.append(text[pos:token.start()])
+        if token[0]=='/-': depth+=1
+        if token[0]=='-/': depth-=1
+        out.append(' ' if depth else '\n')
+        pos=token.end()
 
 def imports(text):
     return re.findall(r'^\s*(?:(?:public|meta)\s+)*import (?:all )?([\w.]+)',
                       without_comment(text),flags=re.MULTILINE)
 
-def project(stage, directory=None, overrides=None):
+def port_snapshot(lib):
+    """Check the 4.37 fork by reconstructing its files in memory.
+
+    Only return edited sources at their original module names. Matching the
+    Git blob of the fork is a provenance check, not a Lean check.
+    """
+    from hashlib import sha1
+    port=SRC/'port'
+    edits={Path(k):v for k,v in json.loads((port/'change.json').read_text()).items()}
+    target={}
+    for row in (port/'source.tsv').read_text().splitlines():
+        old,new,blob=row.split('\t')
+        target[Path(old)]=(Path(new),blob)
+    if set(target)!=set(lib) or not edits.keys()<=target.keys(): raise ValueError('port scope')
+    def module(path): return '.'.join(path.with_suffix('').parts)
+    rename={module(k):module(v) for k,(v,_) in target.items()}
+    if len(set(rename.values()))!=len(lib): raise ValueError('ambiguous port path')
+    def redirect(raw):
+        # Keep the three documentation examples in AffineSimpleQuotient unchanged.
+        head,sep,tail=raw.partition(b'\n```')
+        return re.sub(r'^(\s*(?:(?:public|meta)\s+)*import (?:all )?)(VOA\.[\w.]+)',
+                      lambda m:m[1]+rename.get(m[2],m[2]),head.decode(),
+                      flags=re.MULTILINE).encode()+sep+tail
+    result={}
+    for path,(upstream_path,ref) in target.items():
+        data=lib[path]
+        if path in edits:
+            lines=data.decode().splitlines(True)
+            for start,old,new in reversed(edits[path]):
+                i=start-1
+                j=i+len(old.splitlines(True))
+                if i<0 or i>len(lines) or ''.join(lines[i:j])!=old:
+                    raise ValueError(f'port mismatch at {path}:{start}')
+                lines[i:j]=new.splitlines(True)
+            data=''.join(lines).encode()
+            if re.search(r'\b(?:sorry|sorryAx|admit|axiom|native_decide|implemented_by)\b',
+                         without_comment(data.decode())):
+                raise ValueError(f'inspect port source {path}')
+        blob=redirect(data)
+        if sha1(b'blob %d\0'%len(blob)+blob).hexdigest()!=ref:
+            raise ValueError(f'fork blob mismatch at {upstream_path}')
+        if path in edits:
+            data=(f'-- Adapted for Atlas 28 from jcguu95/Lean_VOA at 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1.\n'
+                  f'-- Original module paths restored from {upstream_path}. See VOA/NOTICE.md.\n').encode()+data
+        result[path]=data
+    print('matched fork Git blobs',len(lib),'source changes excluding import moves',len(edits))
+    return result,edits
+
+def project(stage, directory=None, overrides=None, port=False):
     pins=check_files()
     lib=upstream()
+    if port:
+        if stage not in ('two','solution'): raise ValueError('port requires an upstream stage')
+        lib,edits=port_snapshot(lib)
     if stage == 'two':
         # Only here is the self-duality import pruned. Use the original for
         # all other upstream users, in particular the full transfer.
@@ -104,6 +166,7 @@ def project(stage, directory=None, overrides=None):
         raise ValueError('inspect local proof source')
     total=sum(f.parts[0]=='VOA' for f in files)
     print(stage,'local',len(files)-total,'LeanVOA',total,'upstream digest checks',len(lib))
+    if port: print('ported in this closure',len(edits.keys()&files.keys()))
     if directory is None: return files
     dest=(ROOT/'work/cache'/directory).resolve()
     if not dest.is_relative_to((ROOT/'work/cache').resolve()): raise ValueError('outside unit')
@@ -116,6 +179,13 @@ def project(stage, directory=None, overrides=None):
     (dest/'VOA').mkdir(exist_ok=True)
     for n in ('LICENSE','NOTICE.md'):
         shutil.copyfile(OUT/'VOA'/n,dest/'VOA'/n)
+    if port:
+        shutil.copyfile(SRC/'port/NOTICE.md',dest/'VOA/PORT.md')
+        with (dest/'VOA/NOTICE.md').open('a') as notice:
+            notice.write('\nCompatibility edits and provenance are listed in [PORT.md](PORT.md).\n')
+        config=dest/'lakefile.toml'
+        config.write_text(config.read_text().replace('name = "VOA"\n',
+            'name = "VOA"\nallowNonModules = true\nweakLeanArgs = ["-DmaxHeartbeats=2000000"]\n'))
     if stage != 'checked':
         target='Solution' if stage=='solution' else 'Atlas28'
         if target=='Atlas28':
@@ -149,5 +219,6 @@ if __name__=='__main__':
     parser.add_argument('stage',choices=['checked','affine','two','solution'])
     parser.add_argument('--directory',help='new directory name under work/cache')
     parser.add_argument('--overrides',type=Path,help='optional existing package-overrides.json')
+    parser.add_argument('--port',action='store_true',help='apply the checked source diff from the Lean 4.37 fork')
     args=parser.parse_args()
-    project(args.stage,args.directory,args.overrides)
+    project(args.stage,args.directory,args.overrides,args.port)

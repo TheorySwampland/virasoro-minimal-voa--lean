@@ -1,0 +1,28 @@
+{
+  "source_snapshot": "ff3aef63ddfa9e50cfbc6264e44148460fb30e23",
+  "verified_utc_date": "2026-12-11",
+  "lean": "leanprover/lean4:v4.37.0-rc1",
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "0ad56898acd612932cd1b43df90a95bf37ea0ad9",
+  "default_build_exit_code": 0,
+  "axiom_audit_exit_code": 0,
+  "maintained_project_modules": 4570,
+  "geometric_project_modules": 972,
+  "combined_project_modules": 4988,
+  "combined_project_olean_bytes": 8939378816,
+  "summary": {
+    "tauceti_modules": 794,
+    "status": "PASS",
+    "declarations_with_unexpected_axioms": 0,
+    "closure_modules": 4988,
+    "audited_theorems": 161646,
+    "audited_declarations": 259386,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "declarations_sha256": "bad265fb63e9c98ae49d9845e1f38544cdee345006fc4cb55d3213e70c1feb4f",
+  "scope": "Default import closures; Lean and Mathlib declarations excluded from counts; Monster identification excluded."
+}

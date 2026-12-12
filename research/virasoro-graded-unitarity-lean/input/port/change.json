@@ -1,0 +1,974 @@
+{
+  "VOA/Classification/COne/FeiginFuchsLower.lean": [
+    [
+      682,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      729,
+      "",
+      "set_option maxHeartbeats 2000000 in\n"
+    ],
+    [
+      731,
+      "  exact (continuousAt_const.div (continuousAt_const.mul continuousAt_id) (by norm_num)).sub\n    continuousAt_const\n",
+      "  fun_prop (disch := norm_num)\n"
+    ],
+    [
+      771,
+      "",
+      "set_option maxHeartbeats 2000000 in\n"
+    ],
+    [
+      826,
+      "",
+      "set_option maxHeartbeats 2000000 in\n"
+    ],
+    [
+      1268,
+      "",
+      "set_option maxHeartbeats 2000000 in\n"
+    ]
+  ],
+  "VOA/Classification/COne/RankOneTheta.lean": [
+    [
+      212,
+      "",
+      "set_option maxHeartbeats 2000000 in\n-- This proof needs a larger elaboration budget with Lean 4.37.\n"
+    ],
+    [
+      219,
+      "  congr 1\n",
+      "  apply congrArg (fun z : ℂ => (-I * (τ / (2 * t))) ^ (1 / 2 : ℂ) * z)\n"
+    ],
+    [
+      223,
+      "  congr 1\n",
+      "  apply congrArg Complex.exp\n"
+    ]
+  ],
+  "VOA/Commutative/DerivativeLeadingCoefficient.lean": [
+    [
+      65,
+      "    rw [VOA.VirasoroScreening.screening_pderiv_coeff, he, coeff_smul, hz, smul_zero] at hc\n",
+      "    rw [VOA.VirasoroScreening.screening_pderiv_coeff, he, MvPolynomial.coeff_smul, hz, smul_zero] at hc\n"
+    ]
+  ],
+  "VOA/Commutative/FiniteJet.lean": [
+    [
+      73,
+      "  · simp [jetSeries, jetVariable, h, Polynomial.coeff_monomial]\n  · simp [jetSeries, jetVariable, h, Polynomial.coeff_monomial]\n",
+      "  · simp [jetSeries, jetVariable, h, Polynomial.coeff_monomial,\n      Finsupp.single_apply, Nat.lt_succ_iff]\n  · simp [jetSeries, jetVariable, h, Polynomial.coeff_monomial,\n      Finsupp.single_apply, Nat.lt_succ_iff]\n"
+    ]
+  ],
+  "VOA/Commutative/GordonCollisionCoordinates.lean": [
+    [
+      35,
+      "",
+      "set_option maxHeartbeats 2000000 in\n-- This proof needs a larger elaboration budget with Lean 4.37.\n"
+    ],
+    [
+      63,
+      "",
+      "set_option maxHeartbeats 2000000 in\n-- This proof needs a larger elaboration budget with Lean 4.37.\n"
+    ]
+  ],
+  "VOA/Commutative/GordonParticlePolynomial.lean": [
+    [
+      98,
+      "    simp only [coeff_particlePolynomial, LinearMap.smul_apply, coeff_smul]\n",
+      "    simp only [coeff_particlePolynomial, LinearMap.smul_apply, MvPolynomial.coeff_smul]\n"
+    ]
+  ],
+  "VOA/Commutative/GordonRestrictedDual.lean": [
+    [
+      68,
+      "    simp only [coeff_particlePolynomial, coeff_smul]\n",
+      "    simp only [coeff_particlePolynomial, MvPolynomial.coeff_smul]\n"
+    ]
+  ],
+  "VOA/Commutative/QPochhammer.lean": [
+    [
+      139,
+      "  | h d ih =>\n",
+      "  | ind d ih =>\n"
+    ]
+  ],
+  "VOA/Commutative/SymmetricOccupancy.lean": [
+    [
+      191,
+      "",
+      "set_option maxHeartbeats 2000000 in\n-- Nested polynomial congruence needs a larger elaboration budget with Lean 4.37.\n"
+    ]
+  ],
+  "VOA/Core/GradedUnitarity.lean": [
+    [
+      486,
+      "    LinearMap.BilinForm.isOrtho_def, gradedSesq_apply, LiRadical.gradedForm_apply]\n",
+      "    gradedSesq_apply, LiRadical.gradedForm_apply]\n"
+    ]
+  ],
+  "VOA/Core/InvariantFormCanonicalPStep.lean": [
+    [
+      596,
+      "    rw [show (W.L 1 * W.L 1 ^ m) = (W.L 1 ^ (m+1)) from (pow_succ' (W.L 1) m).symm]\n",
+      "    rw [Function.comp_apply, hpow]\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2BelowCriticalAnchor.lean": [
+    [
+      156,
+      "    rw [contractions_vacuum_diagonal _ _ (flipWord_map_opposite _).symm, coeff_smul,\n",
+      "    rw [contractions_vacuum_diagonal _ _ (flipWord_map_opposite _).symm, Polynomial.coeff_smul,\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2BelowCriticalMatrixAnchor.lean": [
+    [
+      190,
+      "    tendsto_finset_sum _ fun m _ =>\n",
+      "    tendsto_finsetSum _ fun m _ =>\n"
+    ],
+    [
+      224,
+      "  exact tendsto_finset_sum _ fun j _ =>\n",
+      "  exact tendsto_finsetSum _ fun j _ =>\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2BelowCriticalNoWall.lean": [
+    [
+      215,
+      "          exact LinearMap.BilinForm.isOrtho_zero_left _\n",
+      "          simp\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2BosonFiltration.lean": [
+    [
+      137,
+      "  | smul z P _ hP => rw [coeff_smul,hP,smul_zero]\n",
+      "  | smul z P _ hP => rw [MvPolynomial.coeff_smul,hP,smul_zero]\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2BoundaryCharacterLowerBound.lean": [
+    [
+      30,
+      "  change (PolynomialMatrix.evaluate (vacuumChevalleyPolynomial n c) k).rank +\n      Module.finrank ℂ (PolynomialMatrix.evaluate (vacuumChevalleyPolynomial n c) k).mulVecLin.ker = _ at he\n",
+      "  rw [Matrix.finrank_range_mulVecLin] at he\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2CentralContractions.lean": [
+    [
+      251,
+      "  | smul a f _ hf => simp only [map_smul, coeff_smul, hf, smul_zero]\n",
+      "  | smul a f _ hf => simp only [map_smul, Polynomial.coeff_smul, hf, smul_zero]\n"
+    ],
+    [
+      273,
+      "    simpa only [map_sub, coeff_sub, sub_eq_zero] using! hz\n",
+      "    simpa only [map_sub, Polynomial.coeff_sub, sub_eq_zero] using! hz\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2FirstNullDimension.lean": [
+    [
+      69,
+      "  rw [finrank_ker_of_simple_root M z hz hd, Module.finrank_pi] at h\n",
+      "  rw [finrank_ker_of_simple_root M z hz hd, Module.finrank_pi,\n    Matrix.finrank_range_mulVecLin] at h\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2FockTopMatrices.lean": [
+    [
+      66,
+      "  rw [coeff_sub,oscillatorMonomial_eq,listOccupation_toList,mul_one,coeff_monomial] at he\n",
+      "  rw [MvPolynomial.coeff_sub,oscillatorMonomial_eq,listOccupation_toList,mul_one,coeff_monomial] at he\n"
+    ],
+    [
+      97,
+      "  rw [coeff_sub] at he\n",
+      "  rw [MvPolynomial.coeff_sub] at he\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2HighestGramRoot.lean": [
+    [
+      33,
+      "  simp only [coeff_smul,coeff_monomial,smul_eq_mul,mul_ite,mul_one,mul_zero]\n",
+      "  simp only [MvPolynomial.coeff_smul,coeff_monomial,smul_eq_mul,mul_ite,mul_one,mul_zero]\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2HorizontalTangent.lean": [
+    [
+      146,
+      "  | smul z f hf ih => simp only [map_smul,coeff_smul,ih]\n",
+      "  | smul z f hf ih => simp only [map_smul,Polynomial.coeff_smul,ih]\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2JointGramDegree.lean": [
+    [
+      121,
+      "    wordGramPolynomial, coeff_smul, jointWord, hz, smul_zero, smul_eq_mul, mul_zero] using\n",
+      "    wordGramPolynomial, Polynomial.coeff_smul, jointWord, hz, smul_zero, smul_eq_mul, mul_zero] using\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2KacSpecialization.lean": [
+    [
+      81,
+      "    · apply continuous_finset_prod\n",
+      "    · apply continuous_finsetProd\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2OscillatorWordPairing.lean": [
+    [
+      83,
+      "      LinearMap.smul_apply,dV_apply,coeff_smul,smul_eq_mul,\n",
+      "      LinearMap.smul_apply,dV_apply,MvPolynomial.coeff_smul,smul_eq_mul,\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2ScreeningBetaOmission.lean": [
+    [
+      32,
+      "      congr 1\n",
+      "      apply congrArg₂ (fun x y : Auxiliary r => x + y)\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2SimpleCharacterRank.lean": [
+    [
+      84,
+      "  rw [hd, ← Matrix.mulVecLin_transpose, ← Matrix.rank, Matrix.rank_transpose]\n",
+      "  rw [hd, ← Matrix.mulVecLin_transpose, Matrix.finrank_range_mulVecLin,\n    Matrix.rank_transpose]\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2VacuumDeterminantOrder.lean": [
+    [
+      65,
+      "  simp only [affineWeightRootPolynomial,coeff_sub,coeff_add,coeff_C_mul,coeff_C,\n",
+      "  simp only [affineWeightRootPolynomial,Polynomial.coeff_sub,coeff_add,coeff_C_mul,coeff_C,\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2VermaStraightening.lean": [
+    [
+      108,
+      "    | h n ih =>\n",
+      "    | ind n ih =>\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2VermaUniformCoordinates.lean": [
+    [
+      74,
+      "    | h n ih =>\n",
+      "    | ind n ih =>\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2WakimotoDescendants.lean": [
+    [
+      57,
+      "    rw [coeff_sub] at hf\n",
+      "    rw [MvPolynomial.coeff_sub] at hf\n"
+    ]
+  ],
+  "VOA/Examples/AffineSl2WakimotoLiLeading.lean": [
+    [
+      75,
+      "    | h n ih =>\n",
+      "    | ind n ih =>\n"
+    ]
+  ],
+  "VOA/Examples/CyclicEvalOscillator.lean": [
+    [
+      173,
+      "    rw [hd, map_smul, constantCoeff_smul', oscD_monomial_monomial, coeff_smul, smul_eq_mul,\n",
+      "    rw [hd, map_smul, constantCoeff_smul', oscD_monomial_monomial, MvPolynomial.coeff_smul, smul_eq_mul,\n"
+    ]
+  ],
+  "VOA/Examples/InvariantSymbolCyclic.lean": [
+    [
+      299,
+      "      simp only [pairSum, coeff_smul, smul_eq_mul, Finset.mul_sum]\n",
+      "      simp only [pairSum, MvPolynomial.coeff_smul, smul_eq_mul, Finset.mul_sum]\n"
+    ],
+    [
+      312,
+      "      exact Finset.sum_congr rfl fun _ _ => by rw [coeff_smul, smul_eq_mul]; ring)\n",
+      "      exact Finset.sum_congr rfl fun _ _ => by rw [MvPolynomial.coeff_smul, smul_eq_mul]; ring)\n"
+    ]
+  ],
+  "VOA/Examples/InverseDSLeeYangWardClosure.lean": [
+    [
+      256,
+      "    | h d ih =>\n",
+      "    | ind d ih =>\n"
+    ],
+    [
+      268,
+      "    | h d ih =>\n",
+      "    | ind d ih =>\n"
+    ]
+  ],
+  "VOA/Examples/JetProductCount.lean": [
+    [
+      57,
+      "    refine (Sym.map_congr fun v hv => ?_).trans (Sym.map_id' _)\n",
+      "    refine (Sym.map_congr rfl fun v hv => ?_).trans (Sym.map_id' _)\n"
+    ],
+    [
+      62,
+      "    refine (Sym.map_congr fun v _ => ?_).trans (Sym.map_id' _)\n",
+      "    refine (Sym.map_congr rfl fun v _ => ?_).trans (Sym.map_id' _)\n"
+    ]
+  ],
+  "VOA/Examples/JetProductLower.lean": [
+    [
+      265,
+      "  have hc := congrArg (fun p => Polynomial.coeff p k) hgen\n",
+      "  have hc := congrArg (fun p => AddMonoidAlgebra.coeff p k) hgen\n"
+    ],
+    [
+      330,
+      "      rw [coeff_smul, eval_Apol_col s (e s') hk, smul_eq_mul, mul_comm]\n",
+      "      rw [MvPolynomial.coeff_smul, eval_Apol_col s (e s') hk, smul_eq_mul, mul_comm]\n"
+    ]
+  ],
+  "VOA/Examples/JetProductRank.lean": [
+    [
+      295,
+      "    simp only [y, Finset.sum_mul, coeff_sum, smul_mul_assoc, coeff_smul, smul_eq_mul]\n",
+      "    simp only [y, Finset.sum_mul, coeff_sum, smul_mul_assoc, MvPolynomial.coeff_smul, smul_eq_mul]\n"
+    ]
+  ],
+  "VOA/Examples/KoszulResidualEval.lean": [
+    [
+      7,
+      "",
+      "import Mathlib.Algebra.Algebra.Subalgebra.Lattice\n"
+    ],
+    [
+      51,
+      "instance CA_commRing : CommRing (CA hA) := Algebra.adjoinCommRingOfComm ℂ\n  (fun a ha b hb _ => aLeadSet_comm hA a ha b hb)\n",
+      "open scoped IsMulCommutative in\ninstance CA_commRing : CommRing (CA hA) := by\n  letI : IsMulCommutative (CA hA) := Algebra.isMulCommutative_adjoin ℂ\n    (fun a ha b hb _ => aLeadSet_comm hA a ha b hb)\n  infer_instance\n\n"
+    ]
+  ],
+  "VOA/Examples/KoszulResidualGr.lean": [
+    [
+      376,
+      "    rw [(PhiU u).as_sum, map_sum, AddSubmonoidClass.coe_finset_sum, rTensor_sum_apply]\n",
+      "    rw [(PhiU u).as_sum, map_sum, AddSubmonoidClass.coe_finsetSum, rTensor_sum_apply]\n"
+    ]
+  ],
+  "VOA/Examples/KoszulResidualSymA.lean": [
+    [
+      167,
+      "  · rw [map_sum, AddSubmonoidClass.coe_finset_sum, ← Finset.sum_neg_distrib]\n",
+      "  · rw [map_sum, AddSubmonoidClass.coe_finsetSum, ← Finset.sum_neg_distrib]\n"
+    ]
+  ],
+  "VOA/Examples/LYGramOrders.lean": [
+    [
+      76,
+      "",
+      "set_option maxHeartbeats 2000000 in\n-- The expanded proof exceeds the default elaboration budget at this toolchain.\n"
+    ],
+    [
+      139,
+      "",
+      "set_option maxHeartbeats 2000000 in\n-- The expanded proof exceeds the default elaboration budget at this toolchain.\n"
+    ]
+  ],
+  "VOA/Examples/LYGramRank.lean": [
+    [
+      78,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      341,
+      "      ((PD (1 + m) f).map (Polynomial.eval c0)).rank := rfl\n",
+      "      ((PD (1 + m) f).map (Polynomial.eval c0)).rank := by rw [Matrix.finrank_range_mulVecLin]\n"
+    ]
+  ],
+  "VOA/Examples/LatticeGenBosonFields.lean": [
+    [
+      181,
+      "",
+      "set_option maxHeartbeats 2000000 in\n-- Tensor-map congruence needs a larger elaboration budget with Lean 4.37.\n"
+    ]
+  ],
+  "VOA/Examples/LatticeVOAInstance.lean": [
+    [
+      639,
+      "",
+      "set_option maxHeartbeats 2000000 in\n-- This proof needs a larger elaboration budget with Lean 4.37.\n"
+    ]
+  ],
+  "VOA/Examples/SymbolModelJetDual.lean": [
+    [
+      57,
+      "",
+      "set_option maxHeartbeats 2000000 in\n-- The expanded proof exceeds the default elaboration budget at this toolchain.\n"
+    ]
+  ],
+  "VOA/Examples/TwoSeriesCharacterGramRank.lean": [
+    [
+      195,
+      "      ((PD (1 + m) f).map (Polynomial.eval c0)).rank := rfl\n",
+      "      ((PD (1 + m) f).map (Polynomial.eval c0)).rank := by\n    rw [Matrix.finrank_range_mulVecLin]\n"
+    ]
+  ],
+  "VOA/Examples/TwoSeriesCharacterKacOrders.lean": [
+    [
+      103,
+      "",
+      "set_option maxHeartbeats 2000000 in\n-- The expanded proof exceeds the default elaboration budget at this toolchain.\n"
+    ],
+    [
+      200,
+      "",
+      "set_option maxHeartbeats 2000000 in\n-- The expanded proof exceeds the default elaboration budget at this toolchain.\n"
+    ]
+  ],
+  "VOA/Examples/TwoSeriesGenInclLex.lean": [
+    [
+      170,
+      "    have := congrArg (fun q => Polynomial.coeff q p.natDegree) hq\n",
+      "    have := congrArg (fun q : Polynomial ℂ => q.coeff p.natDegree) hq\n"
+    ]
+  ],
+  "VOA/Examples/TwoSeriesJetPoincareDual.lean": [
+    [
+      82,
+      "  exact sum_congr rfl fun e _ => by rw [coeff_smul, smul_eq_mul]; ring\n",
+      "  exact sum_congr rfl fun e _ => by rw [MvPolynomial.coeff_smul, smul_eq_mul]; ring\n"
+    ],
+    [
+      196,
+      "  simp only [sub_mul, coeff_sub, sum_sub_distrib]\n",
+      "  simp only [sub_mul, MvPolynomial.coeff_sub, sum_sub_distrib]\n"
+    ],
+    [
+      259,
+      "  rw [pol, map_smul, coeff_smul]; rfl\n",
+      "  rw [pol, map_smul, MvPolynomial.coeff_smul]; rfl\n"
+    ]
+  ],
+  "VOA/Examples/TwoSeriesKoszulEval.lean": [
+    [
+      7,
+      "",
+      "import Mathlib.Algebra.Algebra.Subalgebra.Lattice\n"
+    ],
+    [
+      44,
+      "instance CA_commRing : CommRing ((CA L) hA) := Algebra.adjoinCommRingOfComm ℂ\n  (fun a ha b hb _ => (aLeadSet_comm L) hA a ha b hb)\n",
+      "open scoped IsMulCommutative in\ninstance CA_commRing : CommRing ((CA L) hA) := by\n  letI : IsMulCommutative ((CA L) hA) := Algebra.isMulCommutative_adjoin ℂ\n    (fun a ha b hb _ => (aLeadSet_comm L) hA a ha b hb)\n  infer_instance\n"
+    ]
+  ],
+  "VOA/Examples/TwoSeriesKoszulSymA.lean": [
+    [
+      135,
+      "  · rw [map_sum, AddSubmonoidClass.coe_finset_sum, ← Finset.sum_neg_distrib]\n",
+      "  · rw [map_sum, AddSubmonoidClass.coe_finsetSum, ← Finset.sum_neg_distrib]\n"
+    ],
+    [
+      550,
+      "    rw [((PhiU L) u).as_sum, map_sum, AddSubmonoidClass.coe_finset_sum, rTensor_sum_apply]\n",
+      "    rw [((PhiU L) u).as_sum, map_sum, AddSubmonoidClass.coe_finsetSum, rTensor_sum_apply]\n"
+    ]
+  ],
+  "VOA/Examples/TwoSeriesLiftDegN.lean": [
+    [
+      555,
+      "    · rw [Polynomial.coeff_monomial]\n",
+      "    · rw [Polynomial.coeff_monomial, Finsupp.single_apply]\n"
+    ]
+  ],
+  "VOA/Examples/TwoSeriesModelCharEval.lean": [
+    [
+      209,
+      "  fun m => by rw [coeff_neg]; exact lowDeg_neg (hP m)\n",
+      "  fun m => by rw [MvPolynomial.coeff_neg]; exact lowDeg_neg (hP m)\n"
+    ]
+  ],
+  "VOA/Examples/TwoSeriesModelCharFS.lean": [
+    [
+      226,
+      "  fun m => by rw [coeff_sub]; exact lowDeg_sub (hP m) (hQ m)\n",
+      "  fun m => by rw [MvPolynomial.coeff_sub]; exact lowDeg_sub (hP m) (hQ m)\n"
+    ],
+    [
+      229,
+      "  fun m => by rw [coeff_smul]; exact lowDeg_smul c (hP m)\n",
+      "  fun m => by rw [MvPolynomial.coeff_smul]; exact lowDeg_smul c (hP m)\n"
+    ],
+    [
+      346,
+      "  simp only [sub_mul, coeff_sub, Finset.sum_sub_distrib, coeff_X0_mul, coeff_X1_mul]\n",
+      "  simp only [sub_mul, MvPolynomial.coeff_sub, Finset.sum_sub_distrib, coeff_X0_mul, coeff_X1_mul]\n"
+    ]
+  ],
+  "VOA/Examples/TwoSeriesModelCharIndep.lean": [
+    [
+      91,
+      "    simp only [map_sum, map_smul, coeff_sum, coeff_smul, coeff_splitE_mul, map_zero,\n",
+      "    simp only [map_sum, map_smul, coeff_sum, MvPolynomial.coeff_smul, coeff_splitE_mul, map_zero,\n"
+    ],
+    [
+      117,
+      "    simp only [coeff_smul, smul_eq_mul, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,\n",
+      "    simp only [MvPolynomial.coeff_smul, smul_eq_mul, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,\n"
+    ]
+  ],
+  "VOA/Examples/TwoSeriesModelCharLower.lean": [
+    [
+      225,
+      "    simp only [y, Finset.sum_mul, coeff_sum, smul_mul_assoc, coeff_smul, smul_eq_mul, mul_assoc]\n",
+      "    simp only [y, Finset.sum_mul, coeff_sum, smul_mul_assoc, MvPolynomial.coeff_smul, smul_eq_mul, mul_assoc]\n"
+    ]
+  ],
+  "VOA/Examples/TwoSeriesModelCharLowerG.lean": [
+    [
+      246,
+      "    simp only [y, Finset.sum_mul, coeff_sum, smul_mul_assoc, coeff_smul, smul_eq_mul, mul_assoc]\n",
+      "    simp only [y, Finset.sum_mul, coeff_sum, smul_mul_assoc, MvPolynomial.coeff_smul, smul_eq_mul, mul_assoc]\n"
+    ],
+    [
+      257,
+      "        rw [LamG_push_own hP, toF_coe, eval_own_eq, coeff_smul, smul_eq_mul]\n",
+      "        rw [LamG_push_own hP, toF_coe, eval_own_eq, MvPolynomial.coeff_smul, smul_eq_mul]\n"
+    ],
+    [
+      277,
+      "      rw [eval_own_eq, coeff_smul, smul_eq_mul] at hzero\n",
+      "      rw [eval_own_eq, MvPolynomial.coeff_smul, smul_eq_mul] at hzero\n"
+    ]
+  ],
+  "VOA/Examples/TwoSeriesSocleDualCore.lean": [
+    [
+      189,
+      "    have hinf : Set.Infinite H.HasEigenvalue := by\n",
+      "    have hinf : Set.Infinite {x : ℂ | H.HasEigenvalue x} := by\n"
+    ]
+  ],
+  "VOA/Examples/TwoSeriesStrictRing.lean": [
+    [
+      124,
+      "  rw [coeff_Φ, coeff_C_mul, coeff_smul, smul_eq_mul]\n",
+      "  rw [coeff_Φ, coeff_C_mul, MvPolynomial.coeff_smul, smul_eq_mul]\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroBSAChargeResponse.lean": [
+    [
+      138,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      194,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      209,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      257,
+      "",
+      "set_option maxHeartbeats 2000000 in\n-- The final scalar congruence needs a larger elaboration budget with Lean 4.37.\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroBSADiagonalOperator.lean": [
+    [
+      70,
+      "  | h n ih =>\n",
+      "  | ind n ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroBSADiagonalResponse.lean": [
+    [
+      194,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      211,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroBSAFirstDefect.lean": [
+    [
+      82,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      106,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      196,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      268,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroBSAIntermediateNorm.lean": [
+    [
+      127,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroBSANonvanishing.lean": [
+    [
+      54,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroBSAOperator.lean": [
+    [
+      41,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      79,
+      "  | h n ih =>\n",
+      "  | ind n ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroBSARecursion.lean": [
+    [
+      69,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      147,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      265,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroBSASecondDefect.lean": [
+    [
+      155,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      233,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      272,
+      "  | h n ih =>\n",
+      "  | ind n ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroBSATaylor.lean": [
+    [
+      392,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroBSATopRecursion.lean": [
+    [
+      88,
+      "  | h n ih =>\n",
+      "  | ind n ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroBSAWardTransport.lean": [
+    [
+      90,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      158,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      287,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroBSAWordPolynomial.lean": [
+    [
+      108,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      144,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroCentralContractions.lean": [
+    [
+      249,
+      "  | smul a f _ hf => simp only [map_smul, coeff_smul, hf, smul_zero]\n",
+      "  | smul a f _ hf => simp only [map_smul, Polynomial.coeff_smul, hf, smul_zero]\n"
+    ],
+    [
+      271,
+      "    simpa only [map_sub, coeff_sub, sub_eq_zero] using! hz\n",
+      "    simpa only [map_sub, Polynomial.coeff_sub, sub_eq_zero] using! hz\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroChargedFockGrading.lean": [
+    [
+      28,
+      "    rw [LvirN_zero_monomial 1 2 (by norm_num), coeff_smul]\n",
+      "    rw [LvirN_zero_monomial 1 2 (by norm_num), MvPolynomial.coeff_smul]\n"
+    ],
+    [
+      47,
+      "  rw [chargedFock_zero_formula, MvPolynomial.coeff_add, coeff_smul, fock_zero_coefficient]\n",
+      "  rw [chargedFock_zero_formula, MvPolynomial.coeff_add, MvPolynomial.coeff_smul, fock_zero_coefficient]\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroFockConjugation.lean": [
+    [
+      113,
+      "    simp\n",
+      ""
+    ]
+  ],
+  "VOA/Examples/VirasoroFockGramTransfer.lean": [
+    [
+      84,
+      "  rw [chargedFock_zero_coefficient, coeff_smul] at hc\n",
+      "  rw [chargedFock_zero_coefficient, MvPolynomial.coeff_smul] at hc\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroFusionFirstWard.lean": [
+    [
+      77,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroFusionKernel.lean": [
+    [
+      167,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroFusionScalar.lean": [
+    [
+      46,
+      "  | h n ih =>\n",
+      "  | ind n ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroGrading.lean": [
+    [
+      203,
+      "  · convert Set.finite_empty\n    ext x\n    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_exists]\n    rintro ws ⟨hen, -⟩; omega\n",
+      "  · apply Set.Finite.subset Set.finite_empty\n    rintro x ⟨ws, hen, -⟩\n    omega\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroGramDegree.lean": [
+    [
+      230,
+      "  · simpa only [hs, Units.neg_smul, one_smul, coeff_neg] using! congrArg Neg.neg hc\n",
+      "  · simpa only [hs, Units.neg_smul, one_smul, Polynomial.coeff_neg] using! congrArg Neg.neg hc\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroKacRootBootstrap.lean": [
+    [
+      40,
+      "    | h n ih =>\n",
+      "    | ind n ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroKacScalarRoot.lean": [
+    [
+      51,
+      "  apply DifferentiableAt.fun_finset_prod\n",
+      "  apply DifferentiableAt.fun_finsetProd\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroLengthTwoLayerPositive.lean": [
+    [
+      147,
+      "    simpa [e, LinearMap.IsOrtho] using! horth i j hij\n",
+      "    change (β.restrict (Submodule.span ℂ (Set.range v))) (e i) (e j) = 0\n    simpa [e] using! horth i j hij\n"
+    ],
+    [
+      149,
+      "    simpa [e, LinearMap.IsOrtho] using! hdiag i\n",
+      "    change (β.restrict (Submodule.span ℂ (Set.range v))) (e i) (e i) ≠ 0\n    simpa [e] using! hdiag i\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroLengthTwoSpanning.lean": [
+    [
+      121,
+      "  exact Fintype.ofFinset\n",
+      "  exact Fintype.ofFinset (p := {m : ℕ | 1 ≤ m ∧ 2 * m ≤ N})\n"
+    ],
+    [
+      124,
+      "      simp only [Finset.mem_filter, Finset.mem_range]\n",
+      "      simp only [Finset.mem_filter, Finset.mem_range, Set.mem_ofPred_eq]\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroScreeningNewton.lean": [
+    [
+      37,
+      "  | h k ih =>\n",
+      "  | ind k ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroScreeningShiftCoefficient.lean": [
+    [
+      41,
+      "  simp only [coeff_sum, coeff_smul, smul_eq_mul, Rat.cast_mul, Rat.cast_sum,\n",
+      "  simp only [coeff_sum, MvPolynomial.coeff_smul, smul_eq_mul, Rat.cast_mul, Rat.cast_sum,\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroSpanning.lean": [
+    [
+      111,
+      "def gensVir : Set Virasoro := (Set.range fun n : ℤ => L n) ∪ {C}\n",
+      "noncomputable def gensVir : Set Virasoro := (Set.range fun n : ℤ => L n) ∪ {C}\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroVermaBSA.lean": [
+    [
+      64,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      146,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      275,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ],
+    [
+      338,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroVermaBSANonvanishing.lean": [
+    [
+      109,
+      "  | h r ih =>\n",
+      "  | ind r ih =>\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroVermaBasis.lean": [
+    [
+      190,
+      "noncomputable instance vermaPartitionsFintype (n : ℕ) : Fintype (VermaPartitions n) :=\n  ((verma_finite_energyEq n).subset (fun _ hw => hw.2)).fintype\n",
+      "noncomputable instance vermaPartitionsFintype (n : ℕ) : Fintype (VermaPartitions n) := by\n  have hs : {w : List ℕ | SortedWord w ∧ energyHW w = n}.Finite :=\n    (verma_finite_energyEq n).subset (fun _ hw => hw.2)\n  exact hs.fintype\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroVermaQuotientDimensions.lean": [
+    [
+      75,
+      "",
+      "  rw [Matrix.finrank_range_mulVecLin] at hg\n"
+    ]
+  ],
+  "VOA/Examples/VirasoroVermaWeightContractions.lean": [
+    [
+      382,
+      "    rw [map_sub,coeff_sub] at hz\n",
+      "    rw [map_sub,Polynomial.coeff_sub] at hz\n"
+    ]
+  ],
+  "VOA/Examples/WakimotoFree.lean": [
+    [
+      1104,
+      "      rw [X_mul_pderiv_monomial, coeff_smul, coeff_monomial]\n",
+      "      rw [X_mul_pderiv_monomial, MvPolynomial.coeff_smul, coeff_monomial]\n"
+    ]
+  ],
+  "VOA/Examples/WakimotoJointEigenspaces.lean": [
+    [
+      54,
+      "      rw [hz,map_smul,Eul_monomial_one,coeff_smul,coeff_smul,coeff_smul]\n",
+      "      rw [hz,map_smul,Eul_monomial_one,MvPolynomial.coeff_smul,MvPolynomial.coeff_smul,MvPolynomial.coeff_smul]\n"
+    ],
+    [
+      89,
+      "  rw [Dwt,coeff_Eul,weight_wtFn,coeff_smul] at he\n  rw [Dch,coeff_Eul,weight_chFn,coeff_smul] at hc\n",
+      "  rw [Dwt,coeff_Eul,weight_wtFn,MvPolynomial.coeff_smul] at he\n  rw [Dch,coeff_Eul,weight_chFn,MvPolynomial.coeff_smul] at hc\n"
+    ],
+    [
+      102,
+      "    rw [Dwt,coeff_Eul,weight_wtFn,coeff_smul]\n",
+      "    rw [Dwt,coeff_Eul,weight_wtFn,MvPolynomial.coeff_smul]\n"
+    ],
+    [
+      107,
+      "    rw [Dch,coeff_Eul,weight_chFn,coeff_smul]\n",
+      "    rw [Dch,coeff_Eul,weight_chFn,MvPolynomial.coeff_smul]\n"
+    ]
+  ],
+  "VOA/Foundations/AffineLie.lean": [
+    [
+      1104,
+      "def gens : Set (AffineLie 𝔤 κ hκ) :=\n",
+      "noncomputable def gens : Set (AffineLie 𝔤 κ hκ) :=\n"
+    ]
+  ],
+  "VOA/LatticesAndCodes/Codes/Defs.lean": [
+    [
+      127,
+      "  simp [dual, LinearMap.BilinForm.isOrtho_def]\n",
+      "  simp [dual]\n"
+    ]
+  ],
+  "VOA/LatticesAndCodes/Codes/MacWilliams.lean": [
+    [
+      236,
+      "  | mul_X p i hp => simp [hp]\n",
+      "  | mul_X p i hp => simp only [map_mul, MvPolynomial.bind₁_X_right, MvPolynomial.eval_X, hp]\n"
+    ]
+  ],
+  "VOA/Modularity/OnePointFunctions.lean": [
+    [
+      369,
+      "  rw [finsum_eq_finset_sum_of_support_subset _ hsupp, Finset.sum_pair (by norm_num)]\n",
+      "  rw [finsum_eq_sum_of_support_subset _ hsupp, Finset.sum_pair (by norm_num)]\n"
+    ]
+  ],
+  "VOA/Modules/ZeroModeMult.lean": [
+    [
+      141,
+      "    rw [DirectSum.decompose_sum, DirectSum.sum_apply, AddSubmonoidClass.coe_finset_sum,\n",
+      "    rw [DirectSum.decompose_sum, DirectSum.sum_apply, AddSubmonoidClass.coe_finsetSum,\n"
+    ]
+  ],
+  "VOA/Modules/ZhuVermaAnArchVhatJacobi.lean": [
+    [
+      121,
+      "def genSet (W : VertexOperatorAlgebra 𝒱) : Set (VHatCarrier W) :=\n",
+      "noncomputable def genSet (W : VertexOperatorAlgebra 𝒱) : Set (VHatCarrier W) :=\n"
+    ]
+  ]
+}

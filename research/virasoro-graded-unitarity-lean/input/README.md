@@ -11,3 +11,11 @@
 [LeanVOA 源码清单](leanvoa/upstream.sha256)按依赖顺序列出 1,302 个原文件及 SHA-256。原版中的 113 个未改模块已在 [输出目录](../output/VOA/) 中。[补充源码](leanvoa/supplement.tar.gz)只含余下 1,189 个原版 Lean 文件，包括删节前的 `VirasoroSelfDual.lean`。两者合用可以离线恢复原依赖闭包，仍需所选工具链和 mathlib 缓存。归档不含可执行文件、编译产物、私有路径或无关的 MoonshineCFSG 工程。
 
 上游原始提交的 [GitHub 归档](https://codeload.github.com/Fedor-Popov/Lean_VOA/tar.gz/faedf8eb9e3fe275d3ac09e645aac694e496e965)在本次下载中的 SHA-256 为 `dd36f0f9d5490b5d870da0b08ef930cb82c6675e41e2f808361c84513f07f129`。单个模块以源码清单核验。原作者和许可见 [LICENSE](leanvoa/LICENSE) 与各源码文件头。
+
+## Lean 4.37 兼容改动
+
+2026-12-12 UTC 另核对 [jcguu95/Lean_VOA@72b113f9](https://github.com/jcguu95/Lean_VOA/tree/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1)。该分叉沿用原作者的 [Apache-2.0 许可证](leanvoa/LICENSE)，许可文件逐字相同。见[改动归属](port/NOTICE.md)、[分叉说明](port/README.md)、[分叉构建文件](port/lakefile.lean)、[依赖锁](port/lake-manifest.json)及[上游自报审计](port/geometric-verification.json)。作者报告针对 `ff3aef63` 的受维护入口，使用同版 Lean，但 mathlib 和 batteries 均与 #28 锁定版不同。不能据此推定 #28 通过了逐项公理检查或 Comparator。
+
+分叉将原文件迁到 `VOA.Maintained`，原路径多为转发模块。[源码对应表](port/source.tsv)按行列出原路径、迁移后路径、分叉的 Git blob ID。[源码改动](port/change.json)仅保存原模块名下的差分，每组依次是原文件的起始行号、改前文本及改后文本。1,302 个文件中，除导入改名外仅 101 个有正文改动，共 154 处。可从未改动的原始输入复原全部分叉文件并逐个对照 Git blob，验证脚本见[恢复说明](../work/README.md)。不需要引入该分叉的 TauCeti 和 Moonshine 几何工程。
+
+长度二路径涉及的 7 个正文变化是 `GradedUnitarity`、`InvariantFormCanonicalPStep`、`VirasoroFockConjugation`、`VirasoroGrading`、`VirasoroLengthTwoLayerPositive`、`VirasoroLengthTwoSpanning`、`VirasoroSpanning`。内容包括新正交 API、幂作用展开、空集合包含、实例参数和生成集合的非可计算性标记。全题路径涉及 100 个改动文件。原转移定理 `twoSeries_gradedUnitary_of_affine_final` 仍以仿射分级幺正性为前提。
