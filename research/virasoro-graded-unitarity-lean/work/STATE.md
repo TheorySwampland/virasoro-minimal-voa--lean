@@ -21,3 +21,8 @@
 * `7c18eb2`、`a6d415c`、`7aecda7`、`a542529` 中的 Moment、State、Square、Plane、Shift、WordFinite、Bridge、Lowest 已分别编译。见[对应表](transition.md)。其中 `RealVacuum.of_radial` 已给原题两个结论的条件转接，保留表示和径向符号输入。并未证明全参数径向符号。
 * 本轮已编译原版 LeanVOA 的三个基础模块。114 个模块的局部入口尚未建完。03:50:42 按协调端指令改为 `ising.lock` 单队列、低优先级，一次仅允许必要短验收。此前 `SquareProjection` 的旧队列项在确认未启动 Lean 后撤回，未停止任何已运行的编译。暂缓上游整套构建和 Comparator 重放。草稿保留未来接合点。
 * `draft/Atlas28` 保存尚未核验的上游实例化。当前没有通过 Comparator 的解答。切勿把上游 `hA` 或本单元 `CurrentData` 当作免费输入。
+
+## 04:18 UTC 接续
+
+* `Atlas28.OneMoment` 单模块在 4.37.0-rc1 通过，见[实际类型与传递公理](verification/OneMoment.txt)。对所有 $q\ge5$，已无条件覆盖 $p\le1$ 的任意权和 $h\le3$ 的任意步。四条公理查询都只返回 `propext`、`Classical.choice`、`Quot.sound`。03:52 后的两次试编均因列表或分支化简未尽而失败，错误恢复时的占位不计入结果。04:17:46 成功轮实际 3.45 秒，含排队 182.63 秒，最大驻留 856,145,920 字节。至此已逐项通过的本端 9 个证明模块共 1,893 行，另有原定义和 3 个上游基础模块。
+* [英文证明路线](argument.md)和[中文对应表](transition.md)列明每个关键引理的用途。归档在本机离线核对原文件 SHA-256，1,302 个模块全部一致。原题独立解答依赖其中 1,300 个，长度二独立入口另需 2 个。当前没有执行原题验收，未启动大批次。

@@ -19,6 +19,16 @@ Surjectivity of $T_h$ on earlier steps now converts a plane test $\beta(T_hx,y)=
 
 The [actual quotient adapter](../draft/Atlas28/Virasoro.lean) is a separate obligation. It uses the normalized simple form `Bsimp`, the quotient image of the sorted span and LeanVOA's length-preserving insertion theorem. In the comparison of layers, the conjugation appears on the first input in LeanVOA. Symmetry of the bilinear form identifies its signed diagonal with the diagonal used here. The formula for general complex representatives still has the conjugation on the second input.
 
+## A direct check of the first two steps
+
+In [OneMoment](../output/Atlas28/OneMoment.lean) the recursive evaluator alone suffices for lengths zero and one. Write $B_{i,m,j}$ for the vacuum moment with $i$ copies of $1$, then $m$, then $j$ copies of $1$, ending with $-(i+m+j)$, where $i,m,j$ are natural numbers. Moving the first $1$ rightward gives
+$$
+B_{i+1,m,j}=(1-m)B_{i,m+1,j}+(i+m+j+2)B_{i,m,j}.
+$$
+For $i=j=0$ one has $B_{0,m,0}=c(m^3-m)/12$. A simultaneous induction on $j$ proves $B_{i+1,m,j}=0$ and $B_{0,m,j+1}=(m-1)B_{0,m+1,j}$. In the second identity the commutator terms after crossing the first $1$ have a leading $1$ and a shorter suffix. The remaining word containing only ones and their balancing mode vanishes by a separate induction. Thus no representation assumption is used to eliminate a leading $1$.
+
+For $c=c_q<0$ every $B_{0,m,j}$ is nonpositive, including $m=0$ where the factor $m-1$ requires the separate vanishing at $m=1$. A leading pair $m+1,-1$ reduces to $m$ with coefficient $m+2$. Applying this $j$ times proves nonpositivity of each inserted diagonal in the plane sum. The $j=0$ term is strictly negative at every weight $n+2$. A complex state in the first step is supported on at most one word of its weight, so its diagonal is scaled by the squared norm of its coefficient. The radial test on that same word detects nonvanishing. For any repeated step, the representative itself is an earlier-step test. This proves the two Atlas conclusions for all $q\ge5$ with $p\le1$ at arbitrary weight, and for $h\le3$ at arbitrary step. The argument provides a separate check of the conventions and does not reach arbitrary length.
+
 ## Current side
 
 Take $Q=2t+5$, $m=t+1$, $k=-2+2/(2m+1)$. The [transfer](../draft/Atlas28/Transfer.lean) is the final Popov–Rastelli conditional theorem applied at $t$. It requires the simple affine vacuum module with the corrected filtration counting a current and the Sugawara state as one factor each.

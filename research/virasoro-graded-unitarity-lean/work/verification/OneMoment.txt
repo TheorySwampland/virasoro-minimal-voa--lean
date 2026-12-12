@@ -1,0 +1,42 @@
+Atlas28.graded_unitary_through_one : ∀ (q : ℕ),
+  5 ≤ q →
+    ∀ (h p : ℕ),
+      p ≤ 1 →
+        have B :=
+          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+            (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+        (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+              (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → B a b = 0) →
+                ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+          ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+              ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                    (∀ u ∈ b.support, ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                      B a b = 0) →
+                  0 < (-1) ^ p * (B a a).re
+Atlas28.graded_unitary_low_weight : ∀ (q : ℕ),
+  5 ≤ q →
+    ∀ (h p : ℕ),
+      h ≤ 3 →
+        have B :=
+          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+            (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+        (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+              (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → B a b = 0) →
+                ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+          ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+              ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                    (∀ u ∈ b.support, ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                      B a b = 0) →
+                  0 < (-1) ^ p * (B a a).re
+'Atlas28.planeEntry_single_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.nullAt_iff_zero_through_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.graded_unitary_through_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.graded_unitary_low_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

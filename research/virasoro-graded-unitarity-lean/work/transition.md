@@ -15,6 +15,19 @@
 | 实际简单 Virasoro 商 | [Virasoro.span_eq、null_iff、of_graded_unitary](../draft/Atlas28/Virasoro.lean)与[独立的 through_two](../draft/Atlas28/ThroughTwo.lean) | 直接以 LeanVOA 的 $\mathrm{VirUniv}\,/\,\mathrm{maxIdealVir}$、$\mathrm{Bsimp}$、$\mathrm{virGradedFlag}$ 和实结构实例化。用上游的长度受控插入覆盖任意顺序，另用 Li 的根定理识别原商。 |
 | 参数与转移 | [from_affine](../draft/Atlas28/Transfer.lean) | 对 $t\ge0$ 取上游的最终转移。$Q=5$ 时仿射指标为 1。 |
 
+## 直接核对真空和单字
+
+[OneMoment](../output/Atlas28/OneMoment.lean) 独立使用原题有理数求值器。它不依赖任何表示或商的存在性。设 $B_{i,m,j}$ 为 $i$ 个 $1$、一个非负模 $m$、$j$ 个 $1$ 及末模 $-(i+m+j)$ 的真空矩。由首模 $1$ 的交换关系与末尾 $1$ 的个数归纳，得到 `block_law` 与 `block_step`，即 $B_{i+1,m,j}=0$ 及 $B_{0,m,j+1}=(m-1)B_{0,m+1,j}$。其中 $m=0$ 另用 $B_{0,1,j}=0$。由 `translation_head` 消去 $-1$，平面和的每个对角项非正，首项严格负。最后以原题的复系数配对和全体同权根测试证明以下范围。
+
+| 入口 | 范围 |
+| --- | --- |
+| `planeEntry_single_neg` | $q\ge5$，任意单字 $[n]$，权 $n+2$ |
+| `nullAt_iff_zero_through_one` | $q\ge5$，任意权，$p\le1$，整个同权径向根与该步交为零 |
+| `graded_unitary_through_one` | $q\ge5$，任意权，$p\le1$，原题两条结论 |
+| `graded_unitary_low_weight` | $q\ge5$，$h\le3$，任意 $p$，包括前步已穷尽同权空间时的严格测试 |
+
+这里无需奇数假设。完整原题仍按奇数 $q$ 处理。
+
 ## 仿射端
 
 使用 $e,f,H$ 与其对偶 $f,e,H/2$，将 $1,1,1/2$ 保留为正权重。$G(v,w)=(-1)^p\beta(\rho v,w)$ 遵从上游的第一槽反线性约定，平面型中反过来对第二槽施加共轭。两者在对角上由 $\beta$ 对称性一致。详见[投影接口](../draft/square/interface.md)。
