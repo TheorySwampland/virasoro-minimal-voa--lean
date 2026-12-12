@@ -108,3 +108,7 @@ uv run --no-project python work/evidence.py
 [验收过程](verification/judge.json) 由 `uv run --no-project python work/attest.py` 依据实际命令和导出记录生成。命令中的目录统一写作 `$UNIT`、`$RESEARCH`、`$HOME`。每一步分别记录退出状态、时间和摘要。只有 `compare` 阶段完成才有比较器判定。
 
 [离线核对程序](evidence.py) 用 `uv run --no-project python work/evidence.py` 运行，无需构建缓存。它从原始快照和移植差分重建所选的 `solution --port --narrow` 图，核对交付源码与成功记录的逐文件摘要、题面、版本、配置及各阶段的源码树摘要。若存在比较报告，则比对原始 JSON 摘要，读取已保存的最终声明公理及判定。此程序只检查材料间的一致性。复验数学证明需调用 Lean。
+
+## 审阅副本
+
+[随稿说明](supplement.md) 给出双语口径、定理到证明的对应、旧稿范围及可移交的精简工程。[review.py](review.py) 只为与原验收摘要相同的源码树附上证据。[review_check.py](review_check.py) 在生成目录内名为 `verify.py`，核对文件及报告。包内 `evidence/scope.tsv` 和 `evidence/origin.tsv` 仅保留进入主线的记录，`evidence/run.json` 保留四阶段数据并省去本机参数路径。所有 Lean 源码和原始比较器 JSON 均原样保存。[archive.py](archive.py) 按校验清单归档，逐件读回压缩包复核。无须在打包时重新编译。

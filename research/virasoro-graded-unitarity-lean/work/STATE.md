@@ -214,3 +214,8 @@
 
 * 09:34:03 `lake comparator` 退出码为 0，[原始报告](verification/comparator.json)中 `judgement` 为 `accepted`。`compare_statements`、`check_axioms` 和 `kernel_reports.Lean default` 均为 `success`。报告 SHA-256 为 `04e955dbf2647c966fcffa0817bfe6c56dd81c152e46bb02dcbcaa620b91ed1b`。本地用时 183.55 秒，含排队 183.56 秒，`time -l` 记录最大驻留 1,409,335,296 字节，最高 footprint 1,358,448,392 字节。
 * 输入为未修改的 72201c4 原声明与定义。Lean 4.37.0-rc1 自带的 `leanexport` 在隔离题面目录和正式解答目录分别运行。比较器从两份原样导出流取输入，故报告内的依赖解析、构建与导出步骤均为 `skipped`，这五项在比较器外已单独处理。本机 macOS 取 `sandboxed=false`。只用默认 Lean 内核，未运行额外内核或无缓存整树重建。[四步命令及摘要](verification/judge.json)与[构建范围](verification/scope.tsv)分别归档。
+
+## 09:40 UTC 独立恢复
+
+* 在无依赖覆盖的独立目录和带本地固定覆盖的目录各运行一次 `solution --port --narrow`，两次的 941 件交付文件散列清单相同。另有清单自身，共 942 件。独立校验程序核对 912 件解答源码、27 条公理记录、原题与正式报告。未发现个人目录或私仓链接。压缩包逐件读回一致，不含覆盖路径、构建缓存或导出流。
+* [随稿说明](supplement.md) 记录旧版 13 件文件的实际关系、原稿对应与中英文范围。两次核对均为源码和证据检查。数学验收以上一节点的原始比较器报告为准。

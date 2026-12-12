@@ -160,7 +160,7 @@ def write_readme(dest,stage,roots,total,port):
           ', '.join('`'+r+'`' for r in roots)+'. It contains '+str(total)+' LeanVOA modules.',
         '',
         'The [toolchain](lean-toolchain) and [dependency lock](lake-manifest.json) match the '+
-        '[comparator input](https://github.com/ACACIA0047/research-atlas-comparator/tree/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/lean/ResearchAtlas/Atlas0028VirasoroGradedUnitarity). '+
+        'Atlas 28 comparator input at `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b`. '+
         'The target definition is unmodified. The main upstream source is [LeanVOA]('+src+
         ') by Fedor K. Popov and Leonardo Rastelli, under [Apache-2.0](VOA/LICENSE).',
         '']
@@ -345,6 +345,10 @@ def project(stage, directory=None, overrides=None, port=False, narrow=False):
     order=['.'.join(f.with_suffix('').parts) for f in files]
     if stage not in ('checked','solution'): order.append('Atlas28')
     (dest/'order.txt').write_text('\n'.join(order)+'\n')
+    if narrow:
+        if __package__: from .review import include
+        else: from review import include
+        include(ROOT,dest,files)
     return files
 
 if __name__=='__main__':

@@ -172,7 +172,7 @@ VirasoroSingularGram. The slice argument uses only the radical part.
 TwoSeriesCharacterAGFormal and TwoSeriesSocleCountIdentity hold the pure
 coefficient and word-count arguments moved from the transfer. Their
 source declarations and proofs are unchanged.
-AffineSl2BoundaryMainTheorems retains the character namespace only. The
+The strictness argument imports AffineSl2BoundaryVacuumCharacter directly. The
 AffineSl2BoundaryMaximalIdeal existence proof uses Atlas28.Bottom in place
 of the Zhu-module construction. The latter argument adapts the least-grade
 selection in Fedor K. Popov's ZhuPolynomialSimplicity under Apache-2.0.
