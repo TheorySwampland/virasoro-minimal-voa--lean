@@ -10,6 +10,7 @@ and descends along an intertwiner before any choice of form or layers.
 -/
 module
 
+public import Atlas28.Projected
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.Algebra.BigOperators.Finprod
@@ -18,6 +19,7 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # The two halves of the Sugawara zero mode
@@ -152,5 +154,37 @@ theorem quotient_sum (N : Fin 3 → ℤ → Module.End ℂ W) (π : V →ₗ[ℂ
   simpa only [map_sum, map_add, map_smul, hpair] using
     congrArg π (positive_sum M hk ht x hcut hzero)
 
+theorem contraction_pair {V : Type*} [AddCommGroup V] [Module ℂ V]
+    (M : Fin 3 → ℤ → Module.End ℂ V) (h : ℕ) (x : V) :
+    Lowest.contraction M h x = ∑ n ∈ Finset.Icc 1 h, pair M x n := by
+  rw [Lowest.contraction, Square.X_apply, Square.modes, Finset.sum_product_right]
+  refine Finset.sum_congr rfl fun n _ => ?_
+  simp only [Square.negMode_apply, Square.posMode, Fin.sum_univ_three]
+  norm_num [Lowest.sugawaraWeight, Lowest.adjointColour, pair]
+
+theorem casimir_pair {V : Type*} [AddCommGroup V] [Module ℂ V]
+    (M : Fin 3 → ℤ → Module.End ℂ V) (x : V) :
+    Lowest.casimir M x = pair M x 0 := by
+  rw [Lowest.casimir_expand]
+  simp only [pair, Nat.cast_zero, neg_zero]
+
+/-- The positive-mode Sugawara formula in the normalization of the
+current induction, including the horizontal term with coefficient -1/2. -/
+theorem quotient_contraction (N : Fin 3 → ℤ → Module.End ℂ W) (π : V →ₗ[ℂ] W)
+    (intertwine : ∀ a n x, N a n (π x) = π (M a n x)) {k : ℂ} (hk : k + 2 ≠ 0)
+    {t h : ℕ} (ht : t ≤ h) (x : V)
+    (hcut : ∀ a (n : ℕ), t < n → M a n x = 0)
+    (hzero : (t : ℂ) • x = (2 * (k + 2))⁻¹ • ∑ᶠ p : ℤ, normal M x p) :
+    Lowest.contraction N h (π x) =
+      ((k + 2) * t) • π x + (-1 / 2 : ℂ) • Lowest.casimir N (π x) := by
+  rw [contraction_pair, casimir_pair]
+  exact quotient_sum M N π intertwine hk ht x hcut hzero
+
 end Atlas28.SugawaraSum
 end
+
+#check @Atlas28.SugawaraSum.quotient_contraction
+#print axioms Atlas28.SugawaraSum.pair_halves
+#print axioms Atlas28.SugawaraSum.positive_sum
+#print axioms Atlas28.SugawaraSum.quotient_sum
+#print axioms Atlas28.SugawaraSum.quotient_contraction

@@ -1,0 +1,13 @@
+@Atlas28.Socle.gap_of_rank_bound : ∀ {m : ℕ} {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {ι : Type u_2}
+  {h : ℕ},
+  0 < h →
+    1 ≤ m →
+      ∀ (c : ℂ) (len : ι → ℕ) (letter : (i : ι) → Fin (len i) → Fin m) (D S : Submodule ℂ V) [FiniteDimensional ℂ ↥D],
+        S ≤ D →
+          Module.finrank ℂ ↥S ≤ Nat.card { i // ↑(Atlas28.Socle.socleDegree (letter i)) = ↑h ∧ c = -(2 * ↑(len i)) } →
+            ∀ {s : V}, s ∈ S → s ≠ 0 → ∃ j, c = -(2 * ↑j) ∧ 2 * ↑h < (2 * ↑m + 1) * (↑j * (↑j + 1))
+'Atlas28.Socle.inversions_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Socle.degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Socle.spin_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Socle.gap_of_label_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Socle.gap_of_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,17 @@
+@Atlas28.SugawaraSum.quotient_contraction : ∀ {V : Type u_1} {W : Type u_2} [inst : AddCommGroup V]
+  [inst_1 : Module ℂ V] [inst_2 : AddCommGroup W] [inst_3 : Module ℂ W] (M : Fin 3 → ℤ → Module.End ℂ V)
+  (N : Fin 3 → ℤ → Module.End ℂ W) (π : V →ₗ[ℂ] W),
+  (∀ (a : Fin 3) (n : ℤ) (x : V), (N a n) (π x) = π ((M a n) x)) →
+    ∀ {k : ℂ},
+      k + 2 ≠ 0 →
+        ∀ {t h : ℕ},
+          t ≤ h →
+            ∀ (x : V),
+              (∀ (a : Fin 3) (n : ℕ), t < n → (M a ↑n) x = 0) →
+                ↑t • x = (2 * (k + 2))⁻¹ • ∑ᶠ (p : ℤ), Atlas28.SugawaraSum.normal M x p →
+                  (Atlas28.Lowest.contraction N h) (π x) =
+                    ((k + 2) * ↑t) • π x + (-1 / 2) • Atlas28.Lowest.casimir N (π x)
+'Atlas28.SugawaraSum.pair_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SugawaraSum.positive_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SugawaraSum.quotient_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SugawaraSum.quotient_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -28,20 +28,6 @@ namespace Atlas28
 open VOA VOA.TwoSeries VOA.AffineVOA VOA.AffineVOA.Inst
 open VOA.AffineVOA.SugawaraCov VOA.AffineSl2GeneralRigidity
 
-private theorem contraction_pair {V : Type*} [AddCommGroup V] [Module ℂ V]
-    (M : Fin 3 → ℤ → Module.End ℂ V) (h : ℕ) (x : V) :
-    Lowest.contraction M h x = ∑ n ∈ Finset.Icc 1 h, SugawaraSum.pair M x n := by
-  rw [Lowest.contraction, Square.X_apply, Square.modes, Finset.sum_product_right]
-  refine Finset.sum_congr rfl fun n _ => ?_
-  simp only [Square.negMode_apply, Square.posMode, Fin.sum_univ_three]
-  norm_num [Lowest.sugawaraWeight, Lowest.adjointColour, SugawaraSum.pair]
-
-private theorem casimir_pair {V : Type*} [AddCommGroup V] [Module ℂ V]
-    (M : Fin 3 → ℤ → Module.End ℂ V) (x : V) :
-    Lowest.casimir M x = SugawaraSum.pair M x 0 := by
-  rw [Lowest.casimir_expand]
-  simp only [SugawaraSum.pair, Nat.cast_zero, neg_zero]
-
 /-- Evaluate the normal-ordered zero mode before taking the quotient. -/
 theorem universal_sugawara {k : ℂ} (hk : k + 2 ≠ 0) {t : ℕ}
     (x : WakModule k) (hx : x ∈ (universal k hk).grading t) :
@@ -69,8 +55,7 @@ theorem actual_sugawara_at (L : CosetLevels) (p t h : ℕ) (ht : t ≤ h)
     have hy := AffineSl2BelowCritical.J_mem_grading L.aNoncritical a n hv'
     rw [(universal L.kA L.aNoncritical).positivity _ (by omega)] at hy
     exact (Submodule.mem_bot ℂ).mp hy
-  rw [contraction_pair, casimir_pair]
-  exact SugawaraSum.quotient_sum (J L.kA) (aMode L)
+  exact SugawaraSum.quotient_contraction (J L.kA) (aMode L)
     (QuotVOA.maxGradedIdeal (universal L.kA L.aNoncritical)).mkQ
     (aMode_mkQ L) L.aNoncritical ht v hcut (universal_sugawara L.aNoncritical v hv')
 

@@ -1,0 +1,22 @@
+# Atlas 28 的独立 Lean 组件
+
+固定题面来自 [Research Atlas Comparator](../input/comparator/Challenge.lean)，工程只取其[原定义](ResearchAtlas/Atlas0028VirasoroGradedUnitarity/Definition.lean)。本目录的默认入口是 [Atlas28.lean](Atlas28.lean)。原题的全参数解答在[接续稿](../draft/README.md)中，未通过 Comparator。各组件的真实编译范围见[状态](../work/STATE.md)，含有条件性结果。
+
+## 核查入口
+
+| 模块 | 结论与检验 |
+| --- | --- |
+| [OneMoment](Atlas28/OneMoment.lean) | [原题两项测试](../work/verification/OneMoment.txt)已覆盖全部 $q\ge5$ 的 $p\le1$ 和 $h\le3$ 两个范围的并集。 |
+| [Bridge](Atlas28/Bridge.lean) | [联合审计](../work/verification/Audit.txt)给出 `RealVacuum.of_radial` 的全部参数，含表示、真空、双线性型、共轭与径向分层符号。 |
+| [Projected](Atlas28/Projected.lean) | [单层定号](../work/verification/Projected.txt)从投影流代数、低权符号与两个特殊分支的条件得到正性。 |
+| [Affine](Atlas28/Affine.lean) | [逐权归纳](../work/verification/Affine.txt)列出 `CurrentData` 的所有字段，证明每个整数权上的每步分离性与每层符号。 |
+| [Height](Atlas28/Height.lean) | [秩界推论](../work/verification/Height.txt)把奇异空间的秩上界转成非零向量的整自旋和严格 Casimir 界。 |
+| [SugawaraSum](Atlas28/SugawaraSum.lean) | [零模计算](../work/verification/SugawaraSum.txt)在任意齐次提升上保留全部正模、水平 Casimir 和零模系数，沿交织映射下降。 |
+
+## 依赖和归属
+
+[工具链](lean-toolchain)固定 Lean 4.37.0-rc1，[Lake 锁文件](lake-manifest.json)固定 mathlib 31ce06ea 和传递依赖。独立重建、选择共享缓存和单队列约束见[恢复说明](../work/README.md)。纯 mathlib 部分的默认入口不需要编译下方保留的整个上游目录。
+
+[VOA](VOA/) 保存所需的 LeanVOA 源码选集。原作 Fedor K. Popov、Leonardo Rastelli，使用 [Apache-2.0](VOA/LICENSE)，逐文件作者和改动见原文件头、[归属说明](VOA/NOTICE.md)与[输入快照](../input/README.md)。抽象组件借用的定义和引理逐个在文件头注明。为了保留所有输入，单元还含完整转移的原版源码差额及另一个版本的兼容改动。
+
+[中英文论证对照](../work/transition.md)和[英文证明说明](../work/argument.md)区分原题、上游转移定理和本地新增引理。

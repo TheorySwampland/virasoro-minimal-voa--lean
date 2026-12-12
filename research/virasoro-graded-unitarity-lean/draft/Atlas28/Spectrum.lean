@@ -47,18 +47,9 @@ theorem actual_gap (t p h : ℕ) (hh : 0 < h) (c : ℂ)
   let L := twoSeriesLevels (t+1)
   let S := sing (grRho L p) (grDeg L p) h c
   haveI := grDeg_finiteDimensional L p h
-  haveI : FiniteDimensional ℂ S :=
-    Submodule.finiteDimensional_of_le (show S ≤ grDeg L p h from fun _ hx => hx.1)
-  have hn : S ≠ ⊥ := by
-    intro he
-    have hs' : s ∈ S := hs
-    rw [he] at hs'
-    exact hne hs'
-  have hcard := lt_of_lt_of_le
-    (Nat.pos_of_ne_zero (Submodule.finrank_eq_zero.not.mpr hn))
-    ((actual_spectrum t).rank_le p h c)
-  exact Socle.gap_of_label_count hh (Nat.succ_pos t) c
-    (fun i : SocleIndex (t+1) p => i.1.val) (fun i => i.2.val) hcard
+  exact Socle.gap_of_rank_bound hh (Nat.succ_pos t) c
+    (fun i : SocleIndex (t+1) p => i.1.val) (fun i => i.2.val)
+    (grDeg L p h) S (fun _ hx => hx.1) ((actual_spectrum t).rank_le p h c) hs hne
 
 /-- A representative of the new step whose positive currents all drop a
 step has nonzero singular class. The charge is not assumed integral. -/

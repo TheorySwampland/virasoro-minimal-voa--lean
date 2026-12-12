@@ -42,3 +42,9 @@
 [Affine](../output/Atlas28/Affine.lean) 在两处类型修正后通过，974 行，实际 11.64 秒，含排队 253.24 秒，最大驻留 1,219,657,728 字节。第二次编译无警告。[打印记录](verification/Affine.txt)列出 `CurrentData.all_weights` 的类型、`CurrentData` 的所有字段、`SignedAt` 与 `SeparatedAt` 的定义，以及五条公理查询，均仅用标准三项。
 
 已验证的本端 11 个模块合计 3,942 行。抽象归纳不以任何未知权上的符号为输入。由限制根的正流像先得每步分离，再造投影并调用单层定号。另由修正字的生成性推出零模像包含。结论对所有整数权、所有自然数步成立。要成为 #28 的无条件仿射输入，仍需验证 [Actual.data](../draft/Atlas28/Actual.lean) 的全部字段和同一文件末端的双线性层转接。它们依赖未启动的大入口。
+
+## 04:37 UTC 接续
+
+* [Height](../output/Atlas28/Height.lean) 在 04:33:45 通过，161 行，2.16 秒，含排队 57.05 秒。由 [gap_of_rank_bound](verification/Height.txt) 将任意有限维槽中的奇异空间秩界推至严格间隙和电荷。五条传递公理报告均符合允许项。复用上游 `SocleIndex`、`socleDegree` 的具体表示，模型秩界仍须由实际切片和排列理想输入获得。
+* [SugawaraSum](../output/Atlas28/SugawaraSum.lean) 在 04:35:22 通过，190 行，2.81 秒，含排队 86.32 秒。已将完整的[正模和沿商映射下降](verification/SugawaraSum.txt)独立核验，含任意高截断和水平项系数。四条传递公理报告均符合允许项。同一处 `<;>` 有两条风格提示。
+* 已通过的 13 个本地证明模块合计 4,293 行。当前大型转移和整套重放继续暂停。另单独处理平面测试的无定号等价问题。其所需的 Fock 真空表示入口 `VirasoroNonvanishing` 只有 14 个模块，共 4,644 行，其中已有 3 项缓存。该闭包没有分叉的正文差分，直接使用原始 LeanVOA。04:36:33 单项 `FormalCalculus` 通过，1.87 秒。

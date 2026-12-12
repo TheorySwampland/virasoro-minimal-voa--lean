@@ -9,7 +9,7 @@
 | stage | 入口 | 是否需要外部 LeanVOA 文件 |
 | --- | --- | --- |
 | `checked` | [Atlas28](../output/Atlas28.lean) | 无 |
-| `affine` | [Affine](../output/Atlas28/Affine.lean)、[Height](../draft/Atlas28/Height.lean)、[SugawaraSum](../draft/Atlas28/SugawaraSum.lean) | 无。抽象归纳和辅助公式，不含实际 VOA |
+| `affine` | [Affine](../output/Atlas28/Affine.lean)、[Height](../output/Atlas28/Height.lean)、[SugawaraSum](../output/Atlas28/SugawaraSum.lean) | 无。抽象归纳和辅助公式，不含实际 VOA |
 | `two` | [ThroughTwo](../draft/Atlas28/ThroughTwo.lean) | 单元内 114 个模块，沿用删节的 `VirasoroSelfDual` |
 | `solution` | [Solution](../draft/Solution.lean) | 单元内原版 1,300 个模块，包括原版 `VirasoroSelfDual`。排除只为长度二独立验收而加的两个模块 |
 

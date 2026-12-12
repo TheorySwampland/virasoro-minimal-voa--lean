@@ -2,6 +2,7 @@
 The definitions clusterAtLeast, inversions and socleDegree below are taken from
 VOA/Examples/TwoSeriesInvariantsSocle.lean, LeanVOA
 faedf8eb9e3fe275d3ac09e645aac694e496e965, in a separate namespace.
+The rank-to-label argument adapts TwoSeriesSocleDualCore.lean, lines 338–346.
 Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license as described in output/VOA/LICENSE.
 -/
@@ -15,6 +16,7 @@ public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Tactic.Ring
 
 /-!
@@ -52,12 +54,14 @@ private def rectangle (t : ℕ) : Finset (Fin j × Fin j) :=
 
 private theorem card_rectangle (t : ℕ) :
     (rectangle x t).card = clusterAtLeast x t * (j - clusterAtLeast x t) := by
-  have hc := Finset.card_filter_add_card_filter_not (univ : Finset (Fin j))
+  have hc := Finset.card_filter_add_card_filter_not (s := (univ : Finset (Fin j)))
     (fun i => t ≤ (x i : ℕ))
   rw [card_univ, Fintype.card_fin] at hc
   unfold clusterAtLeast
   rw [rectangle, card_product]
-  exact congrArg (fun k => (univ.filter fun i => t ≤ (x i : ℕ)).card * k) (by omega)
+  have hsub : (univ.filter fun i => ¬ t ≤ (x i : ℕ)).card =
+      j - (univ.filter fun i => t ≤ (x i : ℕ)).card := by omega
+  rw [hsub]
 
 theorem inversions_le :
     inversions x ≤ ∑ t ∈ Ico 1 m, clusterAtLeast x t * (j - clusterAtLeast x t) := by
@@ -71,7 +75,8 @@ theorem inversions_le :
   · intro p hp
     have hlt : (x p.2 : ℕ) < (x p.1 : ℕ) := (Finset.mem_filter.mp hp).2.2
     apply Finset.mem_sigma.mpr
-    refine ⟨Finset.mem_Ico.mpr ⟨by omega, (x p.1).isLt⟩, ?_⟩
+    have hpos : 1 ≤ (x p.1 : ℕ) := Nat.succ_le_of_lt (lt_of_le_of_lt (Nat.zero_le _) hlt)
+    refine ⟨Finset.mem_Ico.mpr ⟨hpos, (x p.1).isLt⟩, ?_⟩
     exact Finset.mem_product.mpr
       ⟨Finset.mem_filter.mpr ⟨mem_univ _, le_rfl⟩,
        Finset.mem_filter.mpr ⟨mem_univ _, not_le.mpr hlt⟩⟩
@@ -131,4 +136,26 @@ theorem gap_of_label_count {ι : Type*} {h : ℕ} (hh : 0 < h) (hm : 1 ≤ m)
   rw [← he]
   exact_mod_cast spin_gap (letter i) hm (he.symm ▸ hh)
 
+/-- The only input required from the classification of singular spaces is
+a rank bound. The ambient module need not be finite dimensional. -/
+theorem gap_of_rank_bound {V : Type*} [AddCommGroup V] [Module ℂ V]
+    {ι : Type*} {h : ℕ} (hh : 0 < h) (hm : 1 ≤ m)
+    (c : ℂ) (len : ι → ℕ) (letter : ∀ i, Fin (len i) → Fin m)
+    (D S : Submodule ℂ V) [FiniteDimensional ℂ D] (hle : S ≤ D)
+    (hb : Module.finrank ℂ S ≤ Nat.card {i : ι // (socleDegree (letter i) : ℤ) = h ∧
+      c = -(2 * (len i : ℂ))}) {s : V} (hs : s ∈ S) (hne : s ≠ 0) :
+    ∃ j : ℕ, c = -(2 * (j : ℂ)) ∧
+      2 * (h : ℝ) < (2 * (m : ℝ) + 1) * (j * ((j : ℝ) + 1)) := by
+  have : FiniteDimensional ℂ S := Submodule.finiteDimensional_of_le hle
+  have hn : S ≠ ⊥ := fun he => hne (by rw [he] at hs; exact hs)
+  have hr := Nat.pos_of_ne_zero (Submodule.finrank_eq_zero.not.mpr hn)
+  exact gap_of_label_count hh hm c len letter (lt_of_lt_of_le hr hb)
+
 end Atlas28.Socle
+
+#check @Atlas28.Socle.gap_of_rank_bound
+#print axioms Atlas28.Socle.inversions_le
+#print axioms Atlas28.Socle.degree_le
+#print axioms Atlas28.Socle.spin_gap
+#print axioms Atlas28.Socle.gap_of_label_count
+#print axioms Atlas28.Socle.gap_of_rank_bound
