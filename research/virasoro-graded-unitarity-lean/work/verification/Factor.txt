@@ -1,0 +1,21 @@
+Atlas28.Factor.modes_eq : ∀ (L : VOA.TwoSeries.CosetLevels),
+  Atlas28.SimpleAffine.current L.kA ⋯ = Atlas28.Factor.modes L
+Atlas28.Factor.conjugate : ∀ (L : VOA.TwoSeries.CosetLevels) (a : Fin 3) (n : ℤ) (x : VOA.TwoSeries.ASpace L),
+  (Atlas28.SimpleAffine.compact L.kA ⋯ ⋯).rho ((Atlas28.Factor.modes L a n) x) =
+    -(Atlas28.Factor.modes L (Atlas28.Lowest.adjointColour a) n) ((Atlas28.SimpleAffine.compact L.kA ⋯ ⋯).rho x)
+Atlas28.Factor.source : ∀ (L : VOA.TwoSeries.CosetLevels) (R : VOA.RealStructure (VOA.TwoSeries.AVOA L)),
+  (∀ (a : Fin 3) (n : ℤ) (x : VOA.TwoSeries.ASpace L),
+      R.rho ((Atlas28.Factor.modes L a n) x) = -(Atlas28.Factor.modes L (Atlas28.Lowest.adjointColour a) n) (R.rho x)) →
+    Atlas28.Link.Source L → VOA.GradedUnitary (Atlas28.SimpleAffine.form L.kA ⋯) R (Atlas28.SimpleAffine.flag L.kA ⋯)
+Atlas28.Factor.rank : ∀ (t : ℕ),
+  (have A := VOA.TwoSeries.twoSeriesLevels (t + 1);
+    Atlas28.SimpleAffine.RankBound A.kA ⋯ (Atlas28.Factor.modes A) ⋯ (t + 1)) →
+    Atlas28.Link.Rank t
+'VOA.TwoSeries.brstComplex_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.brstComplex_cohomology_vacuum_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Factor.state_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Factor.modes_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Factor.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Factor.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Factor.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Factor.rank' depends on axioms: [propext, Classical.choice, Quot.sound]

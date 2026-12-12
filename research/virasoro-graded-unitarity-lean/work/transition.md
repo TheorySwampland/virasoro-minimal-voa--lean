@@ -153,3 +153,7 @@ $$
 [Determinant](verification/Determinant.txt) 在 $q>0$ 时将原题有理中心荷嵌入复数，等于 $t=2/q$ 的 BSA 中心荷。Kac 行列式先用非实参数上的筛选向量和多项式恒等式证明，再代入有重根的参数。真空曲线上消去公因子后，补块的核维数 $k$ 满足 $b+k\le a$。否则穿孔邻域上的恒等式在极限中会把非零因子等同于零。该步骤在 [TwoSeriesCharacterGramRank](../output/VOA/Examples/TwoSeriesCharacterGramRank.lean) 中拆成一般连续函数引理与原行列式的代入。
 
 [ExactCount](verification/ExactCount.txt) 以实际简单模维数下界关闭 [Count](verification/Count.txt) 留出的条件。逐权总维数等于 Rocha–Caridi 系数，逐步维数等于满足 Gordon 间隔条件的弱降序字数。任意次序的原字通过已核验的滤过像等式纳入，商仍由全部同权径向测试定义。维数公式本身不给平面配对的符号。
+
+## 第一仿射因子的同一性
+
+[Factor](verification/Factor.txt) 逐定义比较实际 BRST 复形的第一因子与上文的最大分次理想商。电流态均为 $J^a_{-1}\mathbf{1}$ 的像。对所有陪集等级和所有整数模，纯偶超顶点代数上的流作用与秩论证中的流作用定义相等。因此紧共轭中的负号及两根色的交换也作用于同一空间。实际秩界的证明仍由谱论证承担。

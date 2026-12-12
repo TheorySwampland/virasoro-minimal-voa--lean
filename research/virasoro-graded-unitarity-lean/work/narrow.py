@@ -17,6 +17,9 @@ if __package__:
     from .kac import kac_files
     from .lower import lower_files
     from .socle import socle_files
+    from .filtration import filtration_files
+    from .boundary import boundary_files
+    from .tensor import tensor_files
 else:
     from partition import split
     from levels import split_levels
@@ -28,6 +31,9 @@ else:
     from kac import kac_files
     from lower import lower_files
     from socle import socle_files
+    from filtration import filtration_files
+    from boundary import boundary_files
+    from tensor import tensor_files
 
 VOA=Path('VOA')
 EXAMPLES=VOA/'Examples'
@@ -128,8 +134,11 @@ def adapt(original,ported,out):
     files.update(kac_files(ported))
     files.update(lower_files(ported))
     files.update(socle_files(files))
+    files.update(filtration_files(ported))
     for path,change in [(SELF,selfdual),(ARITH,arithmetic),(MAIN,character),(MAXIMAL,currents),(INPUTS,vir_input)]:
         files[path]=change(ported[path].decode()).encode()
+    files.update(boundary_files(files))
+    files.update(tensor_files(ported))
     for file in (out/'VOA').rglob('*.lean'):
         path=file.relative_to(out)
         if files[path]!=file.read_bytes(): raise ValueError(f'short source differs: {path}')

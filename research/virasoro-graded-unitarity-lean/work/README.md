@@ -19,6 +19,7 @@
 | `zero` | [Wakimoto](../output/Atlas28/Wakimoto.lean) | 29 个上游文件，净增 11 项。任意截断上界的零模公式 |
 | `current` | [Rank](../output/Atlas28/Rank.lean) 和 [AffineStep](../output/Atlas28/AffineStep.lean) | 80 个上游文件，与短入口共用 54 项，净增 26 项。给定紧实结构的流作用与奇异符号秩界时在实际仿射商上完成归纳 |
 | `conjugation` | [Conjugation](../output/Atlas28/Conjugation.lean) | 82 个上游文件。额外两件为真空模泛性质与流实现。实非临界等级上的紧共轭及其向商的下降 |
+| `factor` | [Factor](../output/Atlas28/Factor.lean) | 259 个上游模块，实际 BRST 因子的流模、实结构与秩界的对接 |
 | `link` | [Link](../output/Atlas28/Link.lean) | 143 个上游文件，实际参数、两个简单商、两个实结构、奇异秩和转移的完整合成 |
 | `determinant` | [Determinant](../output/Atlas28/Determinant.lean) | 157 个上游模块，实际题面中心荷与 Kac 行列式公式 |
 | `dimension` | [ExactCount](../output/Atlas28/ExactCount.lean) | 235 个上游模块，逐权总维数与逐步精确维数，无仿射输入 |
@@ -54,6 +55,7 @@
 * [arrangement.py](arrangement.py) 按原命名空间复原排列理想的定义和一般证明。其余引用同一组定义。略去单独的指标二例子。新增的 [Jet.all](verification/Arrangement.txt) 在指标一同时处理正变量数和零变量数。
 * [jet.py](jet.py) 从六个模块逐字移出两系列的多项式声明，用准确的导入重建射流商环，保留所有正指标的极化论证。主程序以同一份奇异谱同时调用 `rank_le` 和 `twoSeries_gradedUnitary_of_socleSpectrum`。相应可略去按次数分区的输入和另依赖最大生成元假设的端点。原版树和未缩减的兼容树将 `Arrangement` 的多项式导入名还原为原版的 `TwoSeriesGenIncl`，证明正文保持不变。
 * [character.py](character.py) 将奇异向量属于极大理想的证明与行列式估计分开。Benoit–Saint-Aubin 递推直接导入分拆基，Gordon 张成直接导入 GetD，证明正文保留。
+* [filtration.py](filtration.py) 抽取一般模的交换和迭代公式与权投影引理，保留滤过、张量和子代数部分。[boundary.py](boundary.py) 限于通用边界奇异向量接口。[tensor.py](tensor.py) 从 Drinfeld–Sokolov 例子取出所需的张量分次、嵌入和宇称引理，省去 triplet 顶点代数的格实现。
 * [verma.py](verma.py) 与 [kac.py](kac.py) 提取 Verma 模和一般行列式论证。[lower.py](lower.py) 复用通用的 Feigin–Fuchs 论证并将消失阶与连续性单独处理。[socle.py](socle.py) 在转移候选中去掉专门重复计算 $q=5$ 的分支，保留作用于全部指标的交换关系。
 * [count.py](count.py) 将纯级数恒等式和标号计数从仿射谱的应用中移出。用具体导入替代两件的 mathlib 总入口。仅在涉及总维数下界的文件中再导入 Kac 行列式一支。
 * 保留短入口的分次型拆分和 `VirasoroSelfDual` 的两个引理，复用共同部分。长度二专用的两个文件不在全题调用路径中。

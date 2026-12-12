@@ -6,6 +6,7 @@
 
 | 模块 | 结论与检验 |
 | --- | --- |
+| [Factor](Atlas28/Factor.lean) | [陪集的第一因子](../work/verification/Factor.txt)。全部整数流模与原仿射商的流模按定义相等，实结构相容。 |
 | [Link](Atlas28/Link.lean) | [从两项上游输入到原结论](../work/verification/Link.txt)，固定 `twoSeriesLevels (t+1)`，包含指标一。尚需证成秩界与陪集转移。 |
 | [ExactCount](Atlas28/ExactCount.lean) | [精确的滤过维数](../work/verification/ExactCount.txt)，所有奇数 $q\ge5$ 及全部 $h,p$，在题面同权径向根所定义的商上。 |
 | [Determinant](Atlas28/Determinant.lean) | [原题中心荷的 Kac 行列式](../work/verification/Determinant.txt)，所有正参数、任意复最高权和所有相对层数。 |
