@@ -1,0 +1,39 @@
+def Atlas28.Virasoro.Remaining : ℕ → Prop :=
+fun n =>
+  have W := VOA.VirSimple.virasoroSimple (VOA.VirGradedUnitarity.boundaryCharge n);
+  have B := (VOA.VirQuotForm.Bsimp (VOA.VirGradedUnitarity.boundaryCharge n)).form;
+  have R := VOA.VirGradedUnitarity.boundaryVirasoroRealStructure n;
+  ∀ (h p : ℕ),
+    3 ≤ p →
+      2 * p ≤ h →
+        h ≠ 2 * p + 1 →
+          ∀ x ∈ Atlas28.wordSpan (Atlas28.Boundary.X W) h p,
+            x ≠ 0 →
+              (∀ j < p, ∀ y ∈ Atlas28.wordSpan (Atlas28.Boundary.X W) h j, (B x) y = 0) →
+                (W.L 1) x = 0 → R.rho x = x → 0 < (-1) ^ p * ((B x) x).re
+Atlas28.Virasoro.remaining_iff : ∀ (n : ℕ),
+  2 ≤ n →
+    (Atlas28.Virasoro.Remaining n ↔
+      ∀ (h p : ℕ),
+        have G :=
+          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+            (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry (2 * n + 1) h);
+        (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+              (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → G a b = 0) →
+                ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt (2 * n + 1) h a) ∧
+          ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+              ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt (2 * n + 1) h a →
+                (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                    (∀ u ∈ b.support, ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                      G a b = 0) →
+                  0 < (-1) ^ p * (G a a).re)
+Atlas28.Virasoro.remaining_iff_upstream : ∀ (n : ℕ),
+  2 ≤ n →
+    ∀ (R : VOA.RealStructure (VOA.VirSimple.virasoroSimple (VOA.VirGradedUnitarity.boundaryCharge n))),
+      Atlas28.Virasoro.Remaining n ↔ VOA.VirGradedUnitarity.VirGradedUnitary (VOA.VirGradedUnitarity.boundaryCharge n) R
+'Atlas28.Model.repeated_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.remaining_iff_upstream' depends on axioms: [propext, Classical.choice, Quot.sound]

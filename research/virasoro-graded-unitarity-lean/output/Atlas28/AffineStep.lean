@@ -39,7 +39,7 @@ theorem law (a b : Fin 3) (i j : ℤ) :
     (current_comm k a b i j)
   rw [hf] at he
   by_cases hz : i+j = 0 <;>
-    simpa only [hz, ite_true, ite_false, LinearMap.sub_apply, Module.End.mul_apply,
+    simpa only [hz, ite_true, ite_false, LinearMap.sub_apply, mul_apply_eq_comp,
       LinearMap.add_apply, LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.id_apply,
       LinearMap.zero_apply, map_zero, map_sub, map_add, map_sum, map_smul, intertwine] using he
 
@@ -80,7 +80,7 @@ theorem word_stable (w : List (Generator × ℕ)) :
     · rw [he, hw, ← intertwine, hR]
       apply Submodule.neg_mem
       have hz := shift k hk (Lowest.adjointColour a) (-(n : ℤ)) _ _ _ ih
-      rw [if_neg (by omega : ¬ (0 : ℤ) ≤ -(n : ℤ)), sub_neg_eq_add] at hz
+      rw [ite_eq_right (by omega : ¬ (0 : ℤ) ≤ -(n : ℤ)), sub_neg_eq_add] at hz
       exact hz
     · rw [he, hw, stress_intertwine, R.map_smul, R.map_omega]
       exact stress k hk r _ _ _ ih
@@ -90,7 +90,7 @@ theorem stable (p : ℕ) (n : ℤ) (x : Space k hk) (hx : x ∈ (flag k hk).piec
   rw [piece] at hx
   obtain ⟨v, hv, rfl⟩ := Submodule.mem_map.mp hx
   have hspan := (Horizontal.universalWords k hk).spans p n hv
-  clear hv
+  clear hv hx
   induction hspan using Submodule.span_induction with
   | mem y hy =>
     obtain ⟨w, hw, rfl, rfl⟩ := hy

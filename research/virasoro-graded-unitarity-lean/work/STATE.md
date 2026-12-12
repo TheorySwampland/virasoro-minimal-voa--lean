@@ -4,8 +4,9 @@
 
 ## 当前入口
 
-* 固定题面和全题候选见 [ENTRY](../ENTRY.md) 与 [Solution](../draft/Solution.lean)。已证明范围见[两条原结论的真实打印](verification/ThroughTwo.txt)。对所有奇数 $q\ge5$，两条同时只余 $3\le p\le\lfloor h/2\rfloor$。第一条已覆盖 $p=\lfloor h/2\rfloor$。完整全题转移和 Comparator 未验。
-* 短入口 115 个上游模块与 [Virasoro](../output/Atlas28/Virasoro.lean)、[ThroughTwo](../output/Atlas28/ThroughTwo.lean) 已按模块通过。按[恢复说明](README.md)复原 `through`。准许接续的仅为嵌入 [current](../draft/Atlas28/AffineStep.lean) 的小范围。见下方最新时间记录。
+* 固定题面和全题候选见 [ENTRY](../ENTRY.md) 与 [Solution](../draft/Solution.lean)。锁定工具链上已经证明所有奇数 $q\ge5$ 的 [任意权的两步和稳定步](verification/ThroughTwo.txt) 以及 [权至七的所有步](verification/Six.txt)。两条同时未覆盖的范围为 $h\ge8$ 且 $3\le p\le\lfloor h/2\rfloor$。第一条另已覆盖 $p=\lfloor h/2\rfloor$。
+* [双向等价](verification/Comparison.txt)把全题与 LeanVOA 的 `VirGradedUnitary` 真正等同。[实准初级判据](verification/Residual.txt)给出等价的符号条件。两者都是归约。
+* [实际仿射商](verification/AffineStep.txt) 已完成从边界等级、紧共轭的流作用和新层奇异符号界到所有整数权、所有修正滤过步的分级幺正性。还需接入这些边界数据与上游转移。[恢复说明](README.md)中的 `current`、`comparison`、`residual`、`six` 是已验收的独立入口。完整转移及整套重放暂缓。未运行 Comparator。
 
 ## 2026-12-12 UTC
 
@@ -73,7 +74,7 @@
 
 * 已核验 [Connection](../output/Atlas28/Connection.lean)，283 行。04:56:51 本轮无警告，6.81 秒，含排队 41.94 秒，最大驻留 1,944,584,192 字节。[打印结果](verification/Connection.txt)列出齐次商核、紧实结构下的流归纳输入、`CurrentData → GradedUnitary` 及 `GradedUnitary →` 原题两项结论的全参数形式。九条传递公理报告均只含标准三项。两箭头各有其余结构前提，见具体打印。核心上游 11 个模块已通过，和 Fock 入口合并计 19 个，其中有 1 个新拆分模块。
 * 默认 [Atlas28](../output/Atlas28.lean) 汇总入口 04:57:52 编译通过，实际 2.39 秒。逐项通过的 18 个本地证明模块 5,280 行。另有两个独立入口 `Atlas28.Exhaustive`、`Atlas28.Connection` 使用精简的上游依赖。未进行整套清洁构建。
-* 全题接续稿在 [Actual](../draft/Atlas28/Actual.lean)、[Joint](../draft/Atlas28/Joint.lean) 与 [Virasoro](../draft/Atlas28/Virasoro.lean) 改为调用已核查的连接引理。所有入口的静态依赖重算成功，完整转移仍需 1,300 个上游原文件。实际商的实例及末端解答均未验收。
+* 全题接续稿在 [Actual](../draft/Atlas28/Actual.lean)、[Joint](../draft/Atlas28/Joint.lean) 与 [Virasoro](../output/Atlas28/Virasoro.lean) 改为调用已核查的连接引理。所有入口的静态依赖重算成功，完整转移仍需 1,300 个上游原文件。实际商的实例及末端解答均未验收。
 
 ## 05:08 UTC 接续
 
@@ -101,7 +102,7 @@
 
 * [Separation](../output/Atlas28/Separation.lean) 在 05:47:08 编译通过，6.44 秒，60 行。见[简单目标分离与正流核](verification/Separation.txt)，两条本地和两条上游定理只用允许的三项公理。[Compact](../output/Atlas28/Compact.lean) 在 05:53:38 编译通过，4.90 秒，115 行。[三项实际结论](verification/Compact.txt)由流真空生成与伴随推出，其中对合与共轭公式还需实结构的流作用。已编译本地证明 25 个模块，6,396 行。
 * `VirasoroLengthTwoArithmetic` 原版直接导入 `Mathlib`，本机实耗 28.67 秒、最大驻留 3,368,566,784 字节。保持声明与证明不变换为八个具体导入，实耗 3.30 秒、1,394,868,224 字节。两次负载不同。后续 `VirasoroLengthTwoTowers` 首次提示缺少正交族线性无关引理，补导 `Mathlib.LinearAlgebra.BilinearForm.Orthogonal` 后通过。两件原版文件另存 [input](../input/README.md)。缩减候选为 1,095 项、308,991 行，直接依赖的 231 个 mathlib 模块均有本机对象。兼容原结构可复用候选数更新为 93。
-* 短入口已编译 105/115，当前成功轮次合计 452.54 秒。05:59 UTC 协调端同意在 96 项净余全部完成后接续额外 26 项。通过 [prepare_current.py](prepare_current.py) 静态校验，完整仿射小入口 80 个上游模块，54 个复用，新增 26 个、12,260 行。未开始该批次。上游移植的 [20 条声明](README.md) 共 297 行含文件头与检查命令，另计。实际商上的 [of_gap](../draft/Atlas28/AffineStep.lean) 和边界的 [affine_input](../draft/Atlas28/Actual.lean) 是待验源码。大规模转移和 Comparator 仍未启动。
+* 短入口已编译 105/115，当前成功轮次合计 452.54 秒。05:59 UTC 协调端同意在 96 项净余全部完成后接续额外 26 项。通过 [prepare_current.py](prepare_current.py) 静态校验，完整仿射小入口 80 个上游模块，54 个复用，新增 26 个、12,260 行。未开始该批次。上游移植的 [20 条声明](README.md) 共 297 行含文件头与检查命令，另计。实际商上的 [of_gap](../output/Atlas28/AffineStep.lean) 和边界的 [affine_input](../draft/Atlas28/Actual.lean) 是待验源码。大规模转移和 Comparator 仍未启动。
 
 ## 06:10 UTC 接续
 
@@ -113,3 +114,11 @@
 
 * [Quasi](verification/Quasi.txt) 在 06:11:59 通过，202 行，4.97 秒。[Comparison](verification/Comparison.txt) 在 06:16:33 通过，135 行，2.18 秒。两者共八次传递公理检查，均仅允许三项。后者使用真实的 `VirGradedUnitary` 和原始递归两项测试，证明双向等价。已实际恢复 `comparison`，上游 100 个模块。未以等价式代替符号。已验本地 29 个证明模块、6,935 行。
 * 仿射额外 26 项已编译前 8 项，包括 PBW、`AffineLie`、流模及重构。仅 `AffineLie` 采用兼容分叉改动。前 8 项合计实际 50.06 秒。缩减全题恢复树中 139 个上游文件与两段源码一致，接续完 26 项后静态余量 956 项。未编译该余量。上游索引更新到 [153 个声明](source.md)，可用 [bind.py](bind.py) 对原版文件逐一定位。
+
+## 06:37 UTC 接续
+
+* 06:10:35 至 06:33:50 按许可逐模块完成额外 26 项。直接复用 54 个已验上游文件，额外源码 12,260 行，26 次均首轮成功，实跑合计 126.40 秒，队列加运行 126.98 秒，最大驻留 1,794,932,736 字节，最高内存占用指标 382,608,704 字节。保持 `ising.lock`、低优先级、单线程，遇到竞争先让出。仅 `AffineLie` 取用分叉改动。[PBW、公核与真空](verification/PrimarySource.txt)及[修正字](verification/CorrectedSource.txt)的七条公理查询只有三项标准公理。上游保留了两个弃用名和一个多余的化简参数提示。
+* [Wakimoto](verification/Wakimoto.txt) 和 [Creation](verification/Creation.txt) 的 124 行证明实耗分别 5.97、3.75 秒。由 [Corrected](verification/Corrected.txt) 得到三个水平生成元的零模像，适用于任意交织像。06:34:47 在 [实际简单商](verification/SimpleAffine.txt) 上验收这几项和真空生成性，4.09 秒，九次公理检查。06:36:06 [仿射步](verification/AffineStep.txt) 通过，3.00 秒，三次公理检查。首轮归纳曾多带前提，现已清掉该局部假设并重验。三份打印中均只有标准三项。新增数学不依赖任何未验论文结果。
+* [奇权](verification/OddTop.txt)、[实层](verification/RealLayer.txt)、[实际剩余符号](verification/Residual.txt)和[逐权转移](verification/Top.txt)都已通过。`Model.through_odd_of_even` 从任意正长度 $p$ 的权 $2p$ 径向符号得到该步所有 $h\le 2p+1$ 的两条原结论。没有把越过该权的情况归入已证明范围。
+* 另做直接影响权六结论的一项独立核验。原版 `VirasoroGram56` 的两项依赖均有缓存，单文件 816 行，16.51 秒，驻留峰值 2,041,069,568 字节。[标量证书](verification/SixScalar.txt) 和 [权至七](verification/Six.txt) 的公理列表均只含三项标准公理。06:37:15 后者重验通过，7.02 秒，首轮类型类推断未找到商模，用显式齐次映射修正。
+* 本地目录已验 42 个 Lean 模块，共 8,489 行，其中两份上游声明抽取文件 299 行，净计 40 个本地模块、8,190 行。另有 142 个 VOA 模块、57,091 行。统计不含单独原定义、汇总入口、恢复代码、草稿和未构建的源码。各树均未全量重放。共享账号的额度变化未计成本任务用量。

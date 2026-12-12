@@ -60,7 +60,7 @@ theorem universalData :
     have hc := current_comm k a b 0 (-(n : ℤ))
     rw [ite_eq_right (by omega : ¬ (0 : ℤ) + -(n : ℤ) = 0), add_zero] at hc
     have he := LinearMap.congr_fun (sub_eq_iff_eq_add.mp hc) x
-    simpa only [zero_add, Module.End.mul_apply, LinearMap.add_apply,
+    simpa only [zero_add, mul_apply_eq_comp, LinearMap.add_apply,
       LinearMap.sum_apply, LinearMap.smul_apply] using he
   covariance r a m x := by
     simp only [stressOp, letterOp_sugawara]

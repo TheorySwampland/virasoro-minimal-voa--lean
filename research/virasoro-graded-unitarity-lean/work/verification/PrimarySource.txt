@@ -1,0 +1,12 @@
+@Atlas28.PrimarySource.weightOne_adj : ∀ {𝒱 : Type u_1} [inst : AddCommGroup 𝒱] [inst_1 : Module ℂ 𝒱]
+  {W : VertexOperatorAlgebra 𝒱} {B : W.InvariantForm},
+  B.IsFullyInvariant →
+    ∀ {u : 𝒱},
+      u ∈ W.grading 1 → (W.L 1) u = 0 → ∀ (n : ℤ) (a b : 𝒱), (B.form (W.smul u n a)) b = -(B.form a) (W.smul u (-n) b)
+Atlas28.PrimarySource.L1_grading_one : ∀ (k : ℂ) (hk : k + 2 ≠ 0),
+  ∀ v ∈ (affineSl2VOA_closed k hk).grading 1, ((affineSl2VOA_closed k hk).L 1) v = 0
+'Atlas28.PrimarySource.weightOne_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.PrimarySource.L1_grading_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.PBWTheorem.bottom_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.pbw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.AffineVOA.Inst.closed_vacuum_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

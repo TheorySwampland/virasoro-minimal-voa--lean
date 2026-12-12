@@ -102,8 +102,22 @@ $$
 
 ## 实际流与紧实结构
 
-主入口转为 [SimpleAffine](../draft/Atlas28/SimpleAffine.lean) 和 [AffineStep](../draft/Atlas28/AffineStep.lean)。载体是 `affineSl2VOA_closed` 除以 `maxGradedIdeal`，滤过来自 `correctedAffineRQuotientFlag`。两类字母都计一步。保留 [Direct](../draft/Atlas28/Direct.lean) 用于与上表对读。
+主入口转为 [SimpleAffine](../output/Atlas28/SimpleAffine.lean) 和 [AffineStep](../output/Atlas28/AffineStep.lean)。载体是 `affineSl2VOA_closed` 除以 `maxGradedIdeal`，滤过来自 `correctedAffineRQuotientFlag`。两类字母都计一步。保留 [Direct](../draft/Atlas28/Direct.lean) 用于与上表对读。
 
-* [simple_joint](verification/Separation.txt) 用 Li 的逐权根判据和简单性，直接在目标商上搬移流。[Creation](../draft/Atlas28/Creation.lean) 只需齐次字的张成性。
+* [simple_joint](verification/Separation.txt) 用 Li 的逐权根判据和简单性，直接在目标商上搬移流。[Creation](../output/Atlas28/Creation.lean) 只需齐次字的张成性。
 * [CurrentVacuum](verification/Compact.txt) 将型的对称性、共轭相容性和共轭平方归约到负流生成、伴随、真空及共轭在流上的作用。共轭换色和取负各用两次。
 * [实际调用](../draft/Atlas28/Actual.lean) 只从两系列端取等级、紧实结构对各流的作用以及最低权奇异符号的不等式，再将结论送入转移。具体调用及全题均需实际验收。核验范围以[状态](STATE.md)为准。
+
+## 奇数顶层与实结构
+
+[OddTop](../output/Atlas28/OddTop.lean) 中，对 $p>0$，权 $2p+1$ 的有序顶层字只能是 $[1,0,\ldots,0]$。交换两个产生模的修正项严格降长。平移全零字在前步取商后等于这个字的 $p$ 倍，因而被 $E=L_1$ 消去且与前步正交的向量只能为零。进一步 [Top](../output/Atlas28/Top.lean) 证明该层上 $DE=4p$，用 $D=L_{-1}$ 的伴随把奇权符号还原到偶权。平面各项只需同一步的更低权符号。
+
+[RealLayer](../output/Atlas28/RealLayer.lean) 取 $x+\rho x$ 和 $i(x-\rho x)$。二者均属于原步、通过原先的较短字测试、仍为准初级且被 $\rho$ 固定。二者的有符号对角值相加为原向量的四倍，非零 $x$ 时至少一个不为零。[Residual](../output/Atlas28/Residual.lean) 将上游全参数命题和两条 Atlas 原测试分别与真实简单商上的这一实向量检查双向对应，长度至少三且权 $h\ge 2p$，可略过 $h=2p+1$。
+
+## 权六和七
+
+由原版 [VirasoroGram56](../output/VOA/Examples/VirasoroGram56.lean) 的四个普遍模字取商得到 $a,b,c',t$，分拆分别为 $(6),(4,2),(3,3),(2,2,2)$。这里 $c$ 仍指中心荷。[Six](../output/Atlas28/Six.lean) 使用
+$$
+z=-6(10c+13)a-3(42c+67)b+93c'+(70c+29)t.
+$$
+前三个字与 $z$ 正交。记 $d=70c+29$，$\ell=3c(2c-1)(5c+22)(7c+68)/4$，则 $\beta(z,t)=\ell$。对非零实层向量 $x$，泛函 $\ell\beta(x,-)-\beta(x,t)\beta(z,-)$ 在四个字上为零，故在 $x$ 上为零。因此 $\ell\beta(x,x)=d\beta(x,t)^2$。同权分离性给出 $\beta(x,t)\ne0$。[SixScalar](../output/Atlas28/SixScalar.lean) 在所有边界值证明 $d<0$ 和 $\ell\ge0$，所以对角值为负。$\ell=0$ 时这样的非零 $x$ 不存在。用 [Top](../output/Atlas28/Top.lean) 的逐权结论得到权七。标量候选曾用本地 SymPy 展开选择，Lean 中逐式证明，未引入计算公理。

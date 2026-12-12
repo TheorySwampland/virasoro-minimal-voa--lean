@@ -1,0 +1,14 @@
+Atlas28.Horizontal.universalData : ∀ (k : ℂ) (hk : k + 2 ≠ 0),
+  Atlas28.HorizontalData (VOA.AffineVOA.J k) (VOA.AffineVOA.CorrectedR.correctedAffineRWeightPiece k hk)
+    (Atlas28.Horizontal.stressOp k hk) VOA.AffineVOA.fabc
+Atlas28.Horizontal.universalWords : ∀ (k : ℂ) (hk : k + 2 ≠ 0),
+  Atlas28.CorrectedWords (VOA.AffineVOA.J k) (VOA.AffineVOA.CorrectedR.correctedAffineRWeightPiece k hk)
+    (Atlas28.Horizontal.stressOp k hk) (VOA.AffineVOA.CorrectedR.correctedWordState k hk) Atlas28.CorrectedSource.wordWt
+Atlas28.Horizontal.on_image : ∀ (k : ℂ) (hk : k + 2 ≠ 0) {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  (π : VOA.AffineVOA.WakModule k →ₗ[ℂ] V) (N : Fin 3 → ℤ → Module.End ℂ V) (S : ℕ → ℤ → Submodule ℂ V),
+  (∀ (p : ℕ) (h : ℤ), S p h = Submodule.map π (VOA.AffineVOA.CorrectedR.correctedAffineRWeightPiece k hk p h)) →
+    (∀ (a : Fin 3) (m : ℤ) (x : VOA.AffineVOA.WakModule k), (N a m) (π x) = π ((VOA.AffineVOA.J k a m) x)) →
+      ∀ (a : Fin 3) (p : ℕ) (h : ℤ), ∀ x ∈ S (p + 1) h, (N a 0) x ∈ Atlas28.currentImages N S p h
+'Atlas28.Horizontal.universalData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Horizontal.universalWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Horizontal.on_image' depends on axioms: [propext, Classical.choice, Quot.sound]

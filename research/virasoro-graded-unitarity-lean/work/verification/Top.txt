@@ -1,0 +1,52 @@
+@Atlas28.Model.odd_eigenvalue : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} {q : ℕ} {B : W.InvariantForm} {R : VOA.RealStructure W} {F : VOA.GradedFlag W},
+  Atlas28.Model q B R F →
+    ∀ (p : ℕ) {x : V},
+      x ∈ Atlas28.wordSpan (Atlas28.Boundary.X W) (2 * (p + 1) + 1) (p + 1) →
+        (∀ j < p + 1, ∀ y ∈ Atlas28.wordSpan (Atlas28.Boundary.X W) (2 * (p + 1) + 1) j, (B.form x) y = 0) →
+          (W.L (-1)) ((W.L 1) x) = ↑(4 * ↑(p + 1)) • x
+@Atlas28.Model.at_of_radial : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} {q : ℕ} {B : W.InvariantForm} {R : VOA.RealStructure W} {F : VOA.GradedFlag W},
+  Atlas28.Model q B R F →
+    ∀ (h p : ℕ),
+      (∀ t ≤ h, Atlas28.RadialAt B R t p) →
+        have G :=
+          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+            (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+        (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+              (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → G a b = 0) →
+                ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+          ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+              ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                    (∀ u ∈ b.support, ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                      G a b = 0) →
+                  0 < (-1) ^ p * (G a a).re
+@Atlas28.Model.through_odd_of_even : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} {q : ℕ} {B : W.InvariantForm} {R : VOA.RealStructure W} {F : VOA.GradedFlag W},
+  Atlas28.Model q B R F →
+    ∀ (p h : ℕ),
+      h ≤ 2 * (p + 1) + 1 →
+        Atlas28.RadialAt B R (2 * (p + 1)) (p + 1) →
+          have G :=
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+              (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+          (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h (p + 1) a →
+                (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                    ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h (p + 1) b → G a b = 0) →
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+            ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h (p + 1) a →
+                ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                  (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                      (∀ u ∈ b.support,
+                          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p + 1) →
+                        G a b = 0) →
+                    0 < (-1) ^ (p + 1) * (G a a).re
+'Atlas28.Model.odd_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.at_of_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.through_odd_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]

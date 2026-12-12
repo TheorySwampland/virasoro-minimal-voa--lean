@@ -1,0 +1,9 @@
+Atlas28.CorrectedSource.correctedPiece_J_nonneg : ∀ (k : ℂ) (hk : k + 2 ≠ 0) (a : Fin 3) {n : ℤ},
+  0 ≤ n →
+    ∀ {p : ℕ} {x : VOA.AffineVOA.WakModule k},
+      x ∈ VOA.AffineVOA.CorrectedR.correctedAffineRPiece k hk p →
+        (VOA.AffineVOA.J k a n) x ∈ VOA.AffineVOA.CorrectedR.correctedAffineRPiece k hk p
+Atlas28.CorrectedSource.weightPiece_le_wordSpanWt : ∀ (k : ℂ) (hk : k + 2 ≠ 0) (r : ℕ) (d : ℤ),
+  VOA.AffineVOA.CorrectedR.correctedAffineRWeightPiece k hk r d ≤ Atlas28.CorrectedSource.wordSpanWt k hk r d
+'Atlas28.CorrectedSource.correctedPiece_J_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.CorrectedSource.weightPiece_le_wordSpanWt' depends on axioms: [propext, Classical.choice, Quot.sound]

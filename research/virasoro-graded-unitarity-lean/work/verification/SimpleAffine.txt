@@ -1,0 +1,30 @@
+Atlas28.SimpleAffine.cyclic : ∀ (k : ℂ) (hk : k + 2 ≠ 0),
+  Atlas28.CurrentVacuum (Atlas28.SimpleAffine.form k hk) (Atlas28.SimpleAffine.current k hk)
+Atlas28.SimpleAffine.joint : ∀ (k : ℂ) (hk : k + 2 ≠ 0) {h : ℤ},
+  0 < h →
+    ∀ {x : Atlas28.SimpleAffine.Space k hk},
+      x ∈ (Atlas28.SimpleAffine.W k hk).grading h →
+        (∀ (a : Fin 3) (n : ℕ), 0 < n → (Atlas28.SimpleAffine.current k hk a ↑n) x = 0) → x = 0
+Atlas28.SimpleAffine.sugawara : ∀ (k : ℂ) (hk : k + 2 ≠ 0) {t h : ℕ},
+  t ≤ h →
+    ∀ {x : Atlas28.SimpleAffine.Space k hk},
+      x ∈ (Atlas28.SimpleAffine.W k hk).grading ↑t →
+        (Atlas28.Lowest.contraction (Atlas28.SimpleAffine.current k hk) h) x =
+          ((k + 2) * ↑t) • x + (-1 / 2) • Atlas28.Lowest.casimir (Atlas28.SimpleAffine.current k hk) x
+Atlas28.SimpleAffine.horizontal : ∀ (k : ℂ) (hk : k + 2 ≠ 0) (a : Fin 3) (p : ℕ) (h : ℤ),
+  ∀ x ∈ (Atlas28.SimpleAffine.flag k hk).piece (p + 1) h,
+    (Atlas28.SimpleAffine.current k hk a 0) x ∈
+      Atlas28.currentImages (Atlas28.SimpleAffine.current k hk) (Atlas28.SimpleAffine.flag k hk).piece p h
+Atlas28.SimpleAffine.shift : ∀ (k : ℂ) (hk : k + 2 ≠ 0) (a : Fin 3) (n : ℤ) (p : ℕ) (w : ℤ),
+  ∀ x ∈ (Atlas28.SimpleAffine.flag k hk).piece p w,
+    (Atlas28.SimpleAffine.current k hk a n) x ∈
+      (Atlas28.SimpleAffine.flag k hk).piece (p + if 0 ≤ n then 0 else 1) (w - n)
+'Atlas28.SimpleAffine.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.sugawara' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.SimpleAffine.shift' depends on axioms: [propext, Classical.choice, Quot.sound]

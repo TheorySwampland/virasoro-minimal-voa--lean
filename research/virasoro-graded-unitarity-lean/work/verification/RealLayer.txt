@@ -1,0 +1,15 @@
+@Atlas28.Model.real_sign : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} {q : ℕ} {B : W.InvariantForm} {R : VOA.RealStructure W} {F : VOA.GradedFlag W},
+  Atlas28.Model q B R F →
+    B.IsSymmetric →
+      ∀ (h p : ℕ),
+        (∀ v ∈ Atlas28.wordSpan (Atlas28.Boundary.X W) h p,
+            v ≠ 0 →
+              (∀ j < p, ∀ y ∈ Atlas28.wordSpan (Atlas28.Boundary.X W) h j, (B.form v) y = 0) →
+                (W.L 1) v = 0 → R.rho v = v → 0 < (-1) ^ p * ((B.form v) v).re) →
+          ∀ x ∈ Atlas28.wordSpan (Atlas28.Boundary.X W) h p,
+            x ≠ 0 →
+              (∀ j < p, ∀ y ∈ Atlas28.wordSpan (Atlas28.Boundary.X W) h j, (B.form x) y = 0) →
+                (W.L 1) x = 0 → 0 < (-1) ^ p * ((B.form x) (R.rho x)).re
+'Atlas28.Model.swapped_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.real_sign' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,24 @@
+Atlas28.Six.scalar : ∀ (n : ℕ),
+  2 ≤ n →
+    ∃ d l,
+      d < 0 ∧
+        0 ≤ l ∧
+          70 * VOA.VirGradedUnitarity.boundaryCharge n + 29 = ↑d ∧
+            Atlas28.Six.factor (VOA.VirGradedUnitarity.boundaryCharge n) = ↑l
+@Atlas28.Six.sign_of_row : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] (B : LinearMap.BilinForm ℂ V)
+  (S : Submodule ℂ V) (a b c t z x : V) (d l : ℝ),
+  d < 0 →
+    0 ≤ l →
+      (∀ (f : V →ₗ[ℂ] ℂ), f a = 0 → f b = 0 → f c = 0 → f t = 0 → ∀ v ∈ S, f v = 0) →
+        ((∀ v ∈ S, (B x) v = 0) → x = 0) →
+          x ∈ S →
+            x ≠ 0 →
+              (B x) a = 0 →
+                (B x) b = 0 →
+                  (B x) c = 0 →
+                    (B z) a = 0 →
+                      (B z) b = 0 →
+                        (B z) c = 0 →
+                          (B z) t = ↑l → (B z) x = ↑d * (B x) t → star ((B x) t) = (B x) t → ((B x) x).re < 0
+'Atlas28.Six.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Six.sign_of_row' depends on axioms: [propext, Classical.choice, Quot.sound]

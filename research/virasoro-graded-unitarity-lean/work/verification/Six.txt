@@ -1,0 +1,31 @@
+Atlas28.Six.radial : ∀ (n : ℕ),
+  2 ≤ n →
+    Atlas28.RadialAt (VOA.VirQuotForm.Bsimp (VOA.VirGradedUnitarity.boundaryCharge n))
+      (VOA.VirGradedUnitarity.boundaryVirasoroRealStructure n) 6 3
+Atlas28.Virasoro.through_weight_seven : ∀ (q : ℕ),
+  5 ≤ q →
+    Odd q →
+      ∀ (h p : ℕ),
+        h ≤ 7 →
+          have G :=
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+              (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+          (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                    ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → G a b = 0) →
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+            ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                  (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                      (∀ u ∈ b.support,
+                          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                        G a b = 0) →
+                    0 < (-1) ^ p * (G a a).re
+'VOA.VirGram56.basis6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.VirGram56.canGram6_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Six.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Six.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Six.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Virasoro.through_weight_seven' depends on axioms: [propext, Classical.choice, Quot.sound]

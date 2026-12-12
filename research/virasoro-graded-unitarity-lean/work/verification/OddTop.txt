@@ -1,0 +1,9 @@
+@Atlas28.Model.odd_top : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} {q : ℕ} {B : W.InvariantForm} {R : VOA.RealStructure W} {F : VOA.GradedFlag W},
+  Atlas28.Model q B R F →
+    ∀ (p : ℕ) {x : V},
+      x ∈ Atlas28.wordSpan (Atlas28.Boundary.X W) (2 * (p + 1) + 1) (p + 1) →
+        (∀ y ∈ Atlas28.wordSpan (Atlas28.Boundary.X W) (2 * (p + 1) + 1) p, (B.form x) y = 0) → (W.L 1) x = 0 → x = 0
+'Atlas28.Boundary.sorted_odd_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Boundary.top_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Model.odd_top' depends on axioms: [propext, Classical.choice, Quot.sound]
