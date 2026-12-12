@@ -84,3 +84,14 @@
 仅 `solution` 阶段包含原题文件，题面模块与解答模块分别导出。使用 `lake comparator --config comparator.json --json`，允许公理只有 `propext`、`Classical.choice` 和 `Quot.sound`。在本机 macOS，依原仓[核验说明](https://github.com/ACACIA0047/research-atlas-comparator/blob/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/workflow/formalization.md#verification)，可信本地解答可加 `--inadvisably-no-sandbox`。须区分清洁构建、是否有沙箱、是否运行额外检查器，记录 JSON 中的真实判定。源码哈希一致和 Lean 编译成功均不能替代此项。
 
 为避免在共享机整树重放，[judge.py](judge.py) 还支持固定 Lake 版本的双导出入口。`uv run --no-project python work/judge.py plan` 逐字核对配置、题面和 Lake 源码中列出的导出目标。实际阶段为 `statement`、`challenge`、`solution`、`compare`，一次调用一个阶段。题面模块只编入隔离目录。两次调用随工具链发布的 `leanexport`，导出目标均按 [Lake 源码](https://github.com/leanprover/lean4/blob/v4.37.0-rc1/src/lean/lake/Lake/CLI/Check.lean) 取值，导出流不作修改。比较前重查源码树、成功记录、两个输出摘要，调用 `lake comparator --config … --challenge-from-export … --solution-from-export … --inadvisably-no-sandbox --json`。本方式复用本地编译对象，用实际比较报告判断声明、公理和内核核验。须与无预存 `.lake` 目录的全新构建单独标明。准备计划本身不代表运行验收。
+
+## 复用清单
+
+[逐文件清单](verification/origin.tsv) 记录 [scope.tsv](verification/scope.tsv) 中每件核验过的 LeanVOA 文件。用 `uv run --no-project python work/origin.py` 在恢复原件与移植差分后重算。每行包含实际交付文件摘要、源文件路径和原件中的作者字段。缺少作者字段时仍沿用原件版权头和项目许可证。若另有跨文件选段，则在相同路径的原件外列出选段的原出处。仓库完整原件见 [原版](../input/leanvoa/)，分叉源码对应表见 [source.tsv](../input/port/source.tsv)。
+
+* `release` 与 faedf8eb 逐字节相同。
+* `port` 使用 72b113f9 的适配正文，恢复原模块路径并加出处。
+* `edited` 在同名文件上作本端整理，包括缩小导入、直接引理、兼容性修改和证明的重新分段。
+* `regrouped` 表示将原声明单独置入新文件，没有同名原文件。它们仍计入复用源码。
+
+[验收过程](verification/judge.json) 由 `uv run --no-project python work/attest.py` 依据实际命令和导出记录生成。命令中的目录统一写作 `$UNIT`、`$RESEARCH`、`$HOME`。每一步分别记录退出状态、时间和摘要。只有 `compare` 阶段完成才有比较器判定。

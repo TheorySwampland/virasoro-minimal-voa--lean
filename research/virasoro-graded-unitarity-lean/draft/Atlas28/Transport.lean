@@ -64,6 +64,24 @@ end
 #check @Atlas28.Transport.singular
 #check @Atlas28.Transport.target
 #check @Atlas28.Transport.original
+#check @VOA.TwoSeries.TwoSeriesSocleSpectrum.rank_le
+#check @VOA.TwoSeries.TwoSeriesSocleSpectrum.transverse
+#check @VOA.TwoSeries.twoSeries_gradedUnitary_of_socleSpectrum
+#check @VOA.LevelOneUnitary.bUnitary
+#print axioms VOA.LevelOneUnitary.bUnitary
+#print axioms VOA.TwoSeries.auxiliaryGradedUnitary
+#print axioms VOA.TwoSeries.creation_shift
+#print axioms VOA.TwoSeries.harmonicVacuumNormalized_proved
+#print axioms VOA.TwoSeries.harmonicCreationAdjoint_proved
+#print axioms VOA.TwoSeries.harmonicWordsReal_proved
+#print axioms VOA.TwoSeries.twoSeries_gradedUnitary_of_affine_hodgeFree
+#print axioms VOA.TwoSeries.endpoint_oddZero
+#print axioms VOA.TwoSeries.koszulResidual_endpoint
+#print axioms VOA.TwoSeries.rank_leadCohom_le_affineInvariants
+#print axioms VOA.TwoSeries.twoSeries_gradedUnitary_of_affine_invariants
+#print axioms VOA.TwoSeries.twoSeries_gradedUnitary_of_affine_invariants_gordon_final
+#print axioms VOA.TwoSeries.twoSeries_affineInvariants_rank_le_socleWordCount
+#print axioms VOA.TwoSeries.TwoSeriesSocleSpectrum.exists_duals
 #print axioms VOA.TwoSeries.twoSeries_gradedUnitary_of_socleSpectrum
 #print axioms Atlas28.Transport.modes
 #print axioms Atlas28.Transport.grade

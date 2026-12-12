@@ -3,6 +3,11 @@ import Solution
 #check @Atlas28.SimpleAffine.of_rank
 #check @Atlas28.SimpleAffine.of_gap
 #check @Atlas28.CurrentData.all_weights
+#check @Atlas28.Factor.modes_eq
+#check @Atlas28.Coset.real_eq
+#check @Atlas28.Coset.transfer_iff
+#check @Atlas28.Transport.singular
+#check @Atlas28.actual_spectrum
 #check @Atlas28.affine_input
 #check @Atlas28.Link.from_rank
 #check @ResearchAtlas.Atlas0028VirasoroGradedUnitarity.graded_unitary
