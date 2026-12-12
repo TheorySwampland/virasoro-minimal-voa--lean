@@ -1,0 +1,80 @@
+@Atlas28.CurrentData.all_weights : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V] {G : V → V → ℂ}
+  {R : ℕ → ℤ → Submodule ℂ V} {M : Fin 3 → ℤ → Module.End ℂ V} {m : ℕ} {z : Fin 3 → Fin 3 → ℤ → ℂ}
+  (C : Atlas28.CurrentData m R G M z) (n : ℤ), Atlas28.SeparatedAt G R n ∧ Atlas28.SignedAt ⋯ R n
+structure Atlas28.CurrentData.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℂ V] (m : ℕ) (R : ℕ → ℤ → Submodule ℂ V)
+  (G : V → V → ℂ) (M : Fin 3 → ℤ → Module.End ℂ V) (z : Fin 3 → Fin 3 → ℤ → ℂ) : Prop
+number of parameters: 8
+fields:
+  Atlas28.CurrentData.herm : Atlas28.HermitianData G
+  Atlas28.CurrentData.finite : ∀ (p : ℕ) (n : ℤ), FiniteDimensional ℂ ↥(R p n)
+  Atlas28.CurrentData.mono : ∀ (i j : ℕ) (n : ℤ), i ≤ j → R i n ≤ R j n
+  Atlas28.CurrentData.orth : ∀ (i j : ℕ) (n l : ℤ), n ≠ l → ∀ x ∈ R i n, ∀ y ∈ R j l, G x y = 0
+  Atlas28.CurrentData.neg : ∀ (p : ℕ), ∀ n < 0, R p n = ⊥
+  Atlas28.CurrentData.zero_step : ∀ (n : ℤ), 0 < n → R 0 n = ⊥
+  Atlas28.CurrentData.vacuum_eq : ∀ (p : ℕ), R p 0 = R 0 0
+  Atlas28.CurrentData.vacuum_pos : ∀ x ∈ R 0 0, x ≠ 0 → 0 < (G x x).re
+  Atlas28.CurrentData.law : Atlas28.Square.CurrentLaw M Atlas28.Lowest.fabc z
+  Atlas28.CurrentData.central : ∀ (a b : Fin 3), z a b 0 = 0
+  Atlas28.CurrentData.adj : ∀ (a : Fin 3) (n : ℤ) (x y : V),
+      G ((M a n) x) y = G x ((M (Atlas28.Lowest.adjointColour a) (-n)) y)
+  Atlas28.CurrentData.preserve : ∀ (a : Fin 3) (n : ℤ), 0 ≤ n → ∀ (p : ℕ) (k : ℤ), ∀ x ∈ R p k, (M a n) x ∈ R p (k - n)
+  Atlas28.CurrentData.raise : ∀ (a : Fin 3) (n : ℕ),
+      0 < n → ∀ (p : ℕ) (k : ℤ), ∀ x ∈ R p k, (M a (-↑n)) x ∈ R (p + 1) (k + ↑n)
+  Atlas28.CurrentData.joint : ∀ (p h : ℕ), 0 < h → ∀ x ∈ R p ↑h, (∀ (a : Fin 3) (n : ℕ), 0 < n → (M a ↑n) x = 0) → x = 0
+  Atlas28.CurrentData.sugawara : ∀ (p t h : ℕ),
+      t ≤ h →
+        ∀ x ∈ R p ↑t,
+          (Atlas28.Lowest.contraction M h) x = (2 / ↑(2 * m + 1) * ↑t) • x + (-1 / 2) • Atlas28.Lowest.casimir M x
+  Atlas28.CurrentData.socle : ∀ (p h : ℕ),
+      0 < h →
+        ∀ x ∈ R (p + 1) ↑h,
+          x ∉ R p ↑h →
+            ∀ (c : ℂ),
+              (M 1 0) x = 0 →
+                (M 2 0) x = c • x →
+                  (∀ (a : Fin 3) (n : ℕ), 0 < n → (M a ↑n) x ∈ R p (↑h - ↑n)) →
+                    ∃ j, c = -(2 * ↑j) ∧ 2 * ↑h < (2 * ↑m + 1) * (↑j * (↑j + 1))
+  Atlas28.CurrentData.horizontal_image : ∀ (p h : ℕ),
+      ∀ x ∈ R (p + 1) ↑h, (M 2 0) x ∈ R p ↑h ⊔ Atlas28.currentImages M R p ↑h
+constructor:
+  Atlas28.CurrentData.mk.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℂ V] {m : ℕ} {R : ℕ → ℤ → Submodule ℂ V}
+    {G : V → V → ℂ} {M : Fin 3 → ℤ → Module.End ℂ V} {z : Fin 3 → Fin 3 → ℤ → ℂ} (herm : Atlas28.HermitianData G)
+    (finite : ∀ (p : ℕ) (n : ℤ), FiniteDimensional ℂ ↥(R p n)) (mono : ∀ (i j : ℕ) (n : ℤ), i ≤ j → R i n ≤ R j n)
+    (orth : ∀ (i j : ℕ) (n l : ℤ), n ≠ l → ∀ x ∈ R i n, ∀ y ∈ R j l, G x y = 0) (neg : ∀ (p : ℕ), ∀ n < 0, R p n = ⊥)
+    (zero_step : ∀ (n : ℤ), 0 < n → R 0 n = ⊥) (vacuum_eq : ∀ (p : ℕ), R p 0 = R 0 0)
+    (vacuum_pos : ∀ x ∈ R 0 0, x ≠ 0 → 0 < (G x x).re) (law : Atlas28.Square.CurrentLaw M Atlas28.Lowest.fabc z)
+    (central : ∀ (a b : Fin 3), z a b 0 = 0)
+    (adj : ∀ (a : Fin 3) (n : ℤ) (x y : V), G ((M a n) x) y = G x ((M (Atlas28.Lowest.adjointColour a) (-n)) y))
+    (preserve : ∀ (a : Fin 3) (n : ℤ), 0 ≤ n → ∀ (p : ℕ) (k : ℤ), ∀ x ∈ R p k, (M a n) x ∈ R p (k - n))
+    (raise : ∀ (a : Fin 3) (n : ℕ), 0 < n → ∀ (p : ℕ) (k : ℤ), ∀ x ∈ R p k, (M a (-↑n)) x ∈ R (p + 1) (k + ↑n))
+    (joint : ∀ (p h : ℕ), 0 < h → ∀ x ∈ R p ↑h, (∀ (a : Fin 3) (n : ℕ), 0 < n → (M a ↑n) x = 0) → x = 0)
+    (sugawara :
+      ∀ (p t h : ℕ),
+        t ≤ h →
+          ∀ x ∈ R p ↑t,
+            (Atlas28.Lowest.contraction M h) x = (2 / ↑(2 * m + 1) * ↑t) • x + (-1 / 2) • Atlas28.Lowest.casimir M x)
+    (socle :
+      ∀ (p h : ℕ),
+        0 < h →
+          ∀ x ∈ R (p + 1) ↑h,
+            x ∉ R p ↑h →
+              ∀ (c : ℂ),
+                (M 1 0) x = 0 →
+                  (M 2 0) x = c • x →
+                    (∀ (a : Fin 3) (n : ℕ), 0 < n → (M a ↑n) x ∈ R p (↑h - ↑n)) →
+                      ∃ j, c = -(2 * ↑j) ∧ 2 * ↑h < (2 * ↑m + 1) * (↑j * (↑j + 1)))
+    (horizontal_image : ∀ (p h : ℕ), ∀ x ∈ R (p + 1) ↑h, (M 2 0) x ∈ R p ↑h ⊔ Atlas28.currentImages M R p ↑h) :
+    Atlas28.CurrentData m R G M z
+@[expose] def Atlas28.SignedAt.{u_1} : {V : Type u_1} →
+  [inst : AddCommGroup V] →
+    [inst_1 : Module ℂ V] → {G : V → V → ℂ} → Atlas28.HermitianData G → (ℕ → ℤ → Submodule ℂ V) → ℤ → Prop :=
+fun {V} [AddCommGroup V] [Module ℂ V] {G} H R n =>
+  ∀ (p : ℕ), ∀ x ∈ Atlas28.layer H R p n, x ≠ 0 → 0 < (Atlas28.twist G p x x).re
+@[expose] def Atlas28.SeparatedAt.{u_1} : {V : Type u_1} →
+  [inst : AddCommGroup V] → [inst_1 : Module ℂ V] → (V → V → ℂ) → (ℕ → ℤ → Submodule ℂ V) → ℤ → Prop :=
+fun {V} [AddCommGroup V] [Module ℂ V] G R n => ∀ (p : ℕ), ∀ x ∈ R p n, (∀ y ∈ R p n, G y x = 0) → x = 0
+'Atlas28.Square.exists_stepProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Square.StepProjection.pair_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.HorizontalData.on_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.CurrentData.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.CurrentData.all_weights' depends on axioms: [propext, Classical.choice, Quot.sound]

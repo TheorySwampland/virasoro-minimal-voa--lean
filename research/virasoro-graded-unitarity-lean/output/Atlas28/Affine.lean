@@ -70,15 +70,18 @@ theorem mem_layer_succ (hmono : ∀ i j n, i ≤ j → R i n ≤ R j n)
 /-- The sign-weighted form on the ambient module for one given layer. -/
 def twist (G : V → V → ℂ) (p : ℕ) (x y : V) : ℂ := (-1 : ℂ) ^ p * G x y
 
+omit [AddCommGroup V] [Module ℂ V] in
 theorem twist_re (G : V → V → ℂ) (p : ℕ) (x y : V) :
     (twist G p x y).re = (-1 : ℝ) ^ p * (G x y).re := by
   have hc : (-1 : ℂ)^p = (((-1 : ℝ)^p : ℝ) : ℂ) := by simp
   rw [twist, hc, Complex.re_ofReal_mul]
 
+omit [AddCommGroup V] [Module ℂ V] in
 theorem twist_succ (G : V → V → ℂ) (p : ℕ) : twist G (p+1) = -twist G p := by
   funext x y
   simp [twist, pow_succ]
 
+omit [AddCommGroup V] [Module ℂ V] in
 theorem twist_eq_zero (G : V → V → ℂ) (p : ℕ) (x y : V) :
     twist G p x y = 0 ↔ G x y = 0 := by
   simp [twist]
@@ -222,7 +225,7 @@ theorem exists_stepProjection (R : ℕ → ℤ → Submodule ℂ V) (p h : ℕ)
   let w : Fin (h + 1) → ℤ := fun i => i.val
   have hw (i) : w i ≤ (h : ℤ) := by dsimp [w]; omega
   have projections (i : Fin (h + 1)) : ∃ T : Module.End ℂ V, Onto (R p (w i)) G T := by
-    letI := finite _ (hw i)
+    let _ := finite _ (hw i)
     exact exists_onto H _ (nd _ (hw i))
   choose U hU using projections
   let P : Module.End ℂ V := ∑ i, U i
@@ -409,7 +412,7 @@ theorem lower_mem (A : StepProjection R p h G P) (L : LayerAction R M s G)
     (hx : x ∈ layer H R (p + 1) n) (a : ι) {l : ℕ} (hl : 0 < l) :
     lower P (posMode M) a l x ∈ layer H R p (n - l) := by
   have hle : n - (l : ℤ) ≤ (h : ℤ) := by omega
-  rw [lower_apply, posMode]
+  change P (M a l x) ∈ layer H R p (n - l)
   refine ⟨A.image _ _ hle _ (L.preserve a l (by omega) (p + 1) n x hx.1), ?_⟩
   intro i hi y hy
   have ht := L.raise (s a) l hl i _ y hy
@@ -523,11 +526,11 @@ structure HorizontalData (M : Fin 3 → ℤ → Module.End ℂ V)
     (f : Fin 3 → Fin 3 → Fin 3 → ℂ) : Prop where
   mono : ∀ i j h, i ≤ j → R i h ≤ R j h
   preserve : ∀ a p h x, x ∈ R p h → M a 0 x ∈ R p h
-  stress : ∀ r p h x, x ∈ R p h → T r x ∈ R (p+1) (h + r + 2)
+  stress : ∀ (r : ℕ) p h x, x ∈ R p h → T r x ∈ R (p+1) (h + r + 2)
   bracket : ∀ a b (n : ℕ), 0 < n → ∀ x,
     M a 0 (M b (-(n : ℤ)) x) =
       (∑ c, f a b c • M c (-(n : ℤ)) x) + M b (-(n : ℤ)) (M a 0 x)
-  covariance : ∀ r a (m : ℤ) x, T r (M a m x) =
+  covariance : ∀ (r : ℕ) a (m : ℤ) x, T r (M a m x) =
     M a m (T r x) + ((-m : ℤ) : ℂ) • M a (-(r : ℤ) - 2 + m) x
 
 /-- The alphabet may use any encoding of the current and stress letters.
@@ -950,8 +953,8 @@ theorem all_weights : ∀ n : ℤ, SeparatedAt G R n ∧ SignedAt C.herm R n := 
   intro h hh hl hnd p x hx hne
   obtain ⟨P, A⟩ := exists_stepProjection R p h G C.herm (fun n _ => C.finite p n)
     (C.orth p) C.neg (fun n hn => hnd n hn p)
-  haveI := C.finite (p+1) h
-  haveI : FiniteDimensional ℂ (layer C.herm R (p+1) h) :=
+  have := C.finite (p+1) h
+  have : FiniteDimensional ℂ (layer C.herm R (p+1) h) :=
     Submodule.finiteDimensional_of_le (layer_le C.herm R (p+1) h)
   obtain ⟨r, hr, he⟩ := (C.projected A hh hl (hnd _ le_rfl)).positive hh x hx hne
   rw [he, Complex.ofReal_re]
@@ -961,6 +964,9 @@ end Atlas28.CurrentData
 end
 
 #check @Atlas28.CurrentData.all_weights
+#print Atlas28.CurrentData
+#print Atlas28.SignedAt
+#print Atlas28.SeparatedAt
 #print axioms Atlas28.Square.exists_stepProjection
 #print axioms Atlas28.Square.StepProjection.pair_nonneg
 #print axioms Atlas28.HorizontalData.on_quotient

@@ -25,9 +25,9 @@ $$
 
 在能量公式中，$G$ 取为已经乘入 $(-1)^{p+1}$ 的上层 Hermitian 型，使用 LeanVOA 的首槽反线性约定。这里 $p$ 是前一步，原稿的当前层编号换为 $p+1$。将未乘符号的型记作 $S$，令 $P$ 为到 $\bigoplus_{0\le b\le h}R_{p,b}$ 的 $S$ 自伴投影，$Q=1-P$。
 
-[投影构造](../Atlas28/Affine.lean) 的 `exists_onto` 用 $R_{p,b}$ 的有限基求解投影方程。将各个投影从 $b=0$ 加到 $b=h$，`exists_stepProjection` 用异权正交和限制型分离获得 `StepProjection R p h S P`。环境空间可无限维。前步为 $p=0$ 时仍投影到真空步，正权的整个第零步由归纳起点处理。
+[投影构造](../../output/Atlas28/Affine.lean) 的 `exists_onto` 用 $R_{p,b}$ 的有限基求解投影方程。将各个投影从 $b=0$ 加到 $b=h$，`exists_stepProjection` 用异权正交和限制型分离获得 `StepProjection R p h S P`。环境空间可无限维。前步为 $p=0$ 时仍投影到真空步，正权的整个第零步由归纳起点处理。
 
-[分层传递](../Atlas28/Affine.lean) 的 `StepProjection.signed` 允许同一投影用于乘入符号的 $G$。`upper_mem` 和 `lower_mem` 分别给出第 $p+1$ 层和第 $p$ 层的归属。`F_mem` 先在权 $h-n-\ell$ 证明双流像的归属，`X_mem` 用升权负流时，作用对象只在权 $h-\ell$。`upper_pos`、`lower_pos` 和 `pair_nonneg` 均只要求严格低权的分层符号。
+[分层传递](../../output/Atlas28/Affine.lean) 的 `StepProjection.signed` 允许同一投影用于乘入符号的 $G$。`upper_mem` 和 `lower_mem` 分别给出第 $p+1$ 层和第 $p$ 层的归属。`F_mem` 先在权 $h-n-\ell$ 证明双流像的归属，`X_mem` 用升权负流时，作用对象只在权 $h-\ell$。`upper_pos`、`lower_pos` 和 `pair_nonneg` 均只要求严格低权的分层符号。
 
 [投影对易式](../../output/Atlas28/Projected.lean) 使用 $A=QJ$、$D=J$、$B=PJ$、$E=QN$。在实际输入上 $D$ 的参数始终已落入前一步，故此处可直接使用 $J$。$E$ 已吸收 $d$，后续不得再乘一次。定义
 
@@ -59,6 +59,6 @@ Atlas28.Lowest.weightedEnergy h d S inc L v w =
 
 ## 接续点
 
-完整依赖顺序为 [Square](../../output/Atlas28/Square.lean) 和 [Lowest](../../output/Atlas28/Lowest.lean)，再至[投影后的局部定号](../../output/Atlas28/Projected.lean)，最后至[未投影的流系统与逐权归纳](../Atlas28/Affine.lean)。局部计算与归纳分别为可单独核验的模块，便于区分物理输入和有限维线性代数。每个模块都保留了上游署名与本地推导的边界。
+完整依赖顺序为 [Square](../../output/Atlas28/Square.lean) 和 [Lowest](../../output/Atlas28/Lowest.lean)，再至[投影后的局部定号](../../output/Atlas28/Projected.lean)，最后至[未投影的流系统与逐权归纳](../../output/Atlas28/Affine.lean)。局部计算与归纳分别为可单独核验的模块，便于区分物理输入和有限维线性代数。每个模块都保留了上游署名与本地推导的边界。
 
 当前进度和公理检查见[核验记录](../../work/STATE.md)。局部定号单独成立时仍须检查分层参数和实际模型的所有输入。

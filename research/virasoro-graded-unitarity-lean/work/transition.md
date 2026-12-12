@@ -37,9 +37,25 @@
 | (1)–(2) | [Socle.inversions_le、degree_le、gap_of_label_count](../draft/Atlas28/Height.lean) | 逆序对 $(i,j)$ 送至阈值 $x_i$ 及同一对上的单射。逐阈值消去 $c_t^2$，得 $h\le j+(m-1)j(j+1)$，包括 $m=1$。 |
 | 实际奇异空间 | [actual_spectrum、actual_gap、gap_on_representative](../draft/Atlas28/Spectrum.lean) | 用切片检测、角色界和排列理想输入得到严格模型。以最低权、任意复电荷调用 $\mathrm{rank\_le}$，由非零符号抽出标号和自旋，不用仿射幺正性。 |
 | (3) | [SugawaraSum](../draft/Atlas28/SugawaraSum.lean) | 以两个半区间处理负模与正模，保留零模的 $1/2$，权 $t\le h$ 使用同一个上界 $h$。 |
-| 限制根与归纳 | [CurrentData.separated、by_weight](../draft/Atlas28/Affine.lean) | 限制根的正流像位于同层低权，平方和为零。从简单商正流公共核为零推出当权限制分离，之后才取投影。 |
+| 限制根与归纳 | [CurrentData.separated、by_weight](../output/Atlas28/Affine.lean) | 限制根的正流像位于同层低权，平方和为零。从简单商正流公共核为零推出当权限制分离，之后才取投影。 |
 | (4)–(5) | [Square.contraction、square_identity、neg_energy_nonneg](../output/Atlas28/Square.lean) | 指标取全矩形，混合交换仅用于先降权的向量。换元和对偶颜色的转置关系消去两个额外和。 |
 | (6) 与最低权版本 | [exists_negative_lowest_real](../output/Atlas28/Lowest.lean)、[Lowest.LayerSign.positive](../output/Atlas28/Projected.lean) | 以 $a+b$ 为内积，取负 Rayleigh 特征空间，再取最低电荷。用缩放后的特征向量等式，不除以 Casimir 差，覆盖零差。 |
-| 余核与最低权计数 | [CurrentData.kill_horizontal、singular、all_weights](../draft/Atlas28/Affine.lean) | 降层全零时只用 $H_0$ 的像落入前步与负流像之和。保层全零时仅对非零最低权符号调用计数。 |
+| 余核与最低权计数 | [CurrentData.kill_horizontal、singular、all_weights](../output/Atlas28/Affine.lean) | 降层全零时只用 $H_0$ 的像落入前步与负流像之和。保层全零时仅对非零最低权符号调用计数。 |
 
 所有带显式假设的普通定理只能在相应前提另获证明后用于原题。上游自述、公理输出、当前机器的实际编译结果和 Comparator 验收分别记录。
+
+## 仿射归纳的字段与来源
+
+[实际 Lean 打印结果](verification/Affine.txt)中的 `CurrentData` 只对原空间给条件，参数依次是边界指标 $m$、步空间 $R$、第一槽反线性的型 $G$、整数流 $M$、中心项 $z$。以下对应 [Actual.data](../draft/Atlas28/Actual.lean) 的待验实例化。实际分层结论在 `all_weights` 中由这些字段推出。
+
+| 字段 | 模型来源及使用处 |
+| --- | --- |
+| `herm`、`orth` | `affineCompactLayerData` 的共轭、对称、对合和保步性质，配合不变型的异权正交。 |
+| `finite`、`mono`、`neg`、`zero_step` | `piece_finiteDimensional'`、`GradedFlag.mono`、VOA 正权条件与 `GradedFlag.bot`。 |
+| `vacuum_eq`、`vacuum_pos` | 权零真空线，规范化及 `isPosOn_layer_zero_vacuum`。这是唯一显式的正性输入。 |
+| `law`、`central`、`adj` | `aAction.current_comm`，$z_{ab}(n)=n k_{\rm act}\kappa_{ab}$。`aMode_rho` 和 `aMode_adj` 各有一个负号，相消后得到对偶颜色。 |
+| `preserve`、`raise` | `aMode_flag` 对于 $n\ge0$ 的步增量为零，对于 $n<0$ 为一。 |
+| `joint` | [正流核](../draft/Atlas28/Joint.lean)。取齐次提升，用 `grading_le_span_creation` 逐项配对，再用 Li 的逐权根定理。 |
+| `sugawara` | [实际零模公式](../draft/Atlas28/Sugawara.lean)。要求任意 $t\le h$ 的截断，覆盖先降权再代入原上界的情形。 |
+| `socle` | [奇异空间](../draft/Atlas28/Spectrum.lean)。只在非零的新层符号被所有正流杀掉、又是最低电荷向量时，调用无幺正性前提的秩界。 |
+| `horizontal_image` | [修正字](../draft/Atlas28/Horizontal.lean)在普遍模上的长度和权，再沿 `aMode_mkQ` 下降。已有 `HorizontalData.on_quotient` 给出负流像的包含，强于所需的模前步包含。 |
