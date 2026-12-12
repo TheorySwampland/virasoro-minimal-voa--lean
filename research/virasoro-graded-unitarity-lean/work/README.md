@@ -42,7 +42,7 @@ uv run --no-project python work/evidence.py
 | `creation` | [Creation](../output/Atlas28/Creation.lean) 和 [PrimarySource](../output/Atlas28/PrimarySource.lean) | 68 个上游文件，齐次张成、正流公共核和权一伴随 |
 | `comparison` | [Comparison](../output/Atlas28/Comparison.lean) | 100 个上游模块。任意实结构下与完整上游分级幺正性的双向等价，含准初级归约 |
 | `virasoro` | [Virasoro](../output/Atlas28/Virasoro.lean) | 99 个上游模块，不需要长度二符号结论。实际原商、实结构、严格前步、平面型与全参数条件转移 |
-| `through` | [ThroughTwo](../output/Atlas28/ThroughTwo.lean) | 与本机当前小段验收一致。115 个模块，含分次型拆分、七份兼容改动与自对偶删节 |
+| `through` | [ThroughTwo](../output/Atlas28/ThroughTwo.lean) | 与早期长度二验收一致。115 个模块，含分次型拆分、七份兼容改动与自对偶删节 |
 | `two` | [ThroughTwo](../output/Atlas28/ThroughTwo.lean) | 单元内 114 个模块，沿用删节的 `VirasoroSelfDual` |
 | `solution --port --narrow` | [实际解答](../output/Solution.lean) | 本端锁版编译的工程。866 件上游与 46 件其他源码，含原定义、解答和三件逐字抽取的声明。 |
 | `solution` | [Solution](../output/Solution.lean) | 单元内原版 1,300 个模块，包括原版 `VirasoroSelfDual`。排除只为长度二独立验收而加的两个模块 |

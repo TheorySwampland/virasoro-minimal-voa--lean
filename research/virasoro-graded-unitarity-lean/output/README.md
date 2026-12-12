@@ -2,7 +2,7 @@
 
 默认入口 [Solution.lean](Solution.lean) 证明 `ResearchAtlas.Atlas0028VirasoroGradedUnitarity.graded_unitary`。对每个奇数 $q\ge 5$、所有自然数权 $h$ 和滤过步 $p$，原题的两个平面测试均成立。[同权商版本](../work/verification/Actual.txt) 也已单独证明。请见[完整定理及用语](../work/theorem.md)、[实际类型与公理](../work/verification/Final.txt)和[核验记录](../work/STATE.md)。
 
-[原定义](ResearchAtlas/Atlas0028VirasoroGradedUnitarity/Definition.lean) 与 72201c4 逐字一致。本目录没有含占位的题面模块。[Audit.lean](Audit.lean) 只导入解答，核查最终定理与关键中间引理。[Atlas28.lean](Atlas28.lean) 是早期抽象组件的单独入口，只依赖 mathlib 和题面定义。
+[原定义](ResearchAtlas/Atlas0028VirasoroGradedUnitarity/Definition.lean) 与 72201c4 逐字一致。本目录没有含占位的题面模块。[Audit.lean](Audit.lean) 只导入解答，核查最终定理与关键中间引理。[Atlas28.lean](Atlas28.lean) 是早期抽象组件的单独入口，只依赖 mathlib 和题面定义。其中关于草稿的注释保留了该阶段的状态，具体简单商的应用现已在 [Actual](Atlas28/Actual.lean) 通过。
 
 恢复最小交付工程请在单元根目录运行 `uv run --no-project python work/restore.py solution --port --narrow --directory reproduce`。该命令仅写入新的 `work/cache/reproduce`。独立环境中可在生成目录内运行 `lake build Solution`、`lake env lean -j1 Audit.lean` 和 `lake comparator --config comparator.json --json`。本机遵守[队列约定](../ENTRY.md)，复用缓存和双导出验证的步骤见[恢复说明](../work/README.md)。
 
