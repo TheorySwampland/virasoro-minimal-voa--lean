@@ -107,6 +107,13 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 """+between(a,'namespace VOA.TwoSeries.JetPoincareArr','/-- The core input of the endpoint')+"""end
 end VOA.TwoSeries.JetPoincareArr
 """
+    # The uniform proof uses HighReduce directly at every positive degree.
+    # LiftDegN's shared definitions have already moved into JetGrading.
+    h=file('HighJet')
+    files[h]=files[h].replace('import VOA.Examples.TwoSeriesLiftDegN',
+        '-- Atlas 28 uses only the general jet shift calculus.\n'
+        'import VOA.Examples.TwoSeriesTailWitt').replace('open InclLow SingTailDiag LiftDegN TailWitt',
+        'open InclLow LiftDegN TailWitt')
     return {f:s.encode() for f,s in files.items()}
 
 if __name__=='__main__':
@@ -143,7 +150,7 @@ def slice_only(lib):
         s=s[:start].rstrip()+'\n\n-- Atlas 28 uses the socle transfer directly. The extra application is omitted.\n'+s[end:]
         if name=='DSSlice':
             s=s.replace('import VOA.Examples.TwoSeriesPoincareZero',
-                        'import VOA.Examples.TwoSeriesHighEndpoint')
+                        '-- Atlas 28 uses the slice without the separate low-degree transfer.')
         out[f]=s.encode()
     # The application via a previously assumed maximal generator is
     # unnecessary in the proof of the unconditional slice theorem.

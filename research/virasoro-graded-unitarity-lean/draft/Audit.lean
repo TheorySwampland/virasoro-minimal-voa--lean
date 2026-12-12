@@ -9,6 +9,10 @@ import Solution
 #check @Atlas28.Transport.singular
 #check @Atlas28.actual_spectrum
 #check @Atlas28.affine_input
+#check @Atlas28.virasoro_input
+#check @Atlas28.Virasoro.quotient_conj
+#check @Atlas28.Virasoro.quotient_plane
+#check @Atlas28.on_quotient
 #check @Atlas28.Link.from_rank
 #check @ResearchAtlas.Atlas0028VirasoroGradedUnitarity.graded_unitary
 
@@ -33,5 +37,9 @@ import Solution
 #print axioms Atlas28.Link.source_on
 #print axioms Atlas28.rank_input
 #print axioms Atlas28.transfer_input
+#print axioms Atlas28.virasoro_input
+#print axioms Atlas28.Virasoro.quotient_conj
+#print axioms Atlas28.Virasoro.quotient_plane
+#print axioms Atlas28.on_quotient
 #print axioms Atlas28.Link.from_rank
 #print axioms ResearchAtlas.Atlas0028VirasoroGradedUnitarity.graded_unitary

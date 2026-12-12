@@ -5,7 +5,7 @@ Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license in output/VOA/LICENSE.
 -/
 import Atlas28.Transport
-import Atlas28.Poincare
+import Atlas28.Membership
 import VOA.Examples.TwoSeriesArakawaUnconditional
 
 /-!
@@ -22,7 +22,6 @@ namespace Atlas28
 
 open VOA VOA.TwoSeries VOA.TwoSeries.StrictModel VOA.TwoSeries.DSSlice
 open VOA.TwoSeries.SliceMap VOA.TwoSeries.ModelChar
-open VOA.TwoSeries.StrictModel.HighEndpoint
 open VOA.SocleEval VOA.SocleDual VOA.KoszulConcrete VOA.ConcreteHodge
 open VOA.GradedUnitaryCohomology VOA.Sl2CosetConcrete
 
@@ -30,11 +29,10 @@ theorem actual_spectrum (t : ℕ) : TwoSeriesSocleSpectrum (t+1) := by
   have hn : 1 ≤ t+1 := Nat.succ_pos _
   have hd : TwoSeriesModelDetects (t+1) :=
     twoSeriesModelDetects_of_dsSlice t (dsSliceMap _ _) (twoSeries_sliceArakawa t)
-  have hh : JetPoincareHigh (t+1) := fun N k E _ _ => Jet.poincare hn N k E
   apply twoSeriesSocleSpectrum_of_models
   intro p
   exact twoSeriesSocleModel_of_strict hn hd (twoSeriesModelCharacter_all _ hn) p
-    (modelSocleSpectrum_of_membership (modelSocleMembership_of_jetPoincare hn hh p))
+    (Jet.model_spectrum hn p)
 
 /-- The rank slot on the actual simple quotient. At the successor index,
 the full filtration kernel, the descended action, the conformal subspace
@@ -68,7 +66,7 @@ end Atlas28
 #print axioms VOA.TwoSeries.DSSlice.twoSeriesModelDetects_of_dsSlice
 #print axioms VOA.TwoSeries.ModelChar.twoSeriesModelCharacter_all
 #print axioms VOA.TwoSeries.StrictModel.twoSeriesSocleModel_of_strict
-#print axioms VOA.TwoSeries.StrictModel.HighEndpoint.modelSocleMembership_of_jetPoincare
+#print axioms Atlas28.Jet.model_spectrum
 #print axioms Atlas28.actual_spectrum
 #print axioms Atlas28.actual_rank
 #print axioms Atlas28.gap_on_representative

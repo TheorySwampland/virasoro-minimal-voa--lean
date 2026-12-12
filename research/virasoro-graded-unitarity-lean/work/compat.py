@@ -47,4 +47,7 @@ import Mathlib.Tactic.Ring
       · simp [jetDerVal, killU_shiftVar_one]
     rw [Derivation.leibniz, map_mul, Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add,
       map_mul, map_mul, hp, smul_eq_mul, smul_eq_mul, hx]''')
+    add('Commutative/InfiniteJet','Mathlib.Algebra.MvPolynomial.Variables')
+    for key in ('Filtered/LiModeLeibniz','Filtered/LiModeJacobi'):
+        update(key,'cbz_eq_zero_of_lt (by positivity) hlarge','cbz_lt (by positivity) hlarge')
     return changes

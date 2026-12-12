@@ -188,3 +188,9 @@
 * [Transport](verification/Transport.txt) 通过，94 行，2.39 秒，无警告。24 项公理查询均在许可范围内。其 `original` 只要求各正指标的完整奇异谱，结论含原始的所有奇参数、权和长度。已核对上游第一因子分次商的作用、权空间和奇异子空间与本端构造定义相等。见[双语说明的中文部分](transition.md)和[英文部分](argument.md)。
 * 自 08:39 节点新增上游 81 件、22,662 行。83 次尝试合计 460.86 秒，含队列 462.14 秒，成功用时 401.11 秒，最大驻留 2,514,223,104 字节，最高 footprint 578,301,848 字节。`SymbolModelJetDual` 补入导子李括号的直接依赖，先在生成元上证明等式再用乘积法则，见 [compat.py](compat.py)。已验上游 695 件、195,163 行。原版 578 件、分叉 43 件、本端整理 66 件、拆分 8 件。已验本端模块 55 件、10,087 行，扣除上游抽取为 52 件、9,258 行。
 * `transport --port` 恢复的上游子图为 683 件。完整解答的 874 件中已验 692 件，余 182 件。先按段核验 `TwoSeriesStrictEndpoint` 的 118 件新依赖，再接特征标、射流与切片。完整题面已隔离导出，尚未导出解答或运行比较。
+
+## 09:05 UTC 内存压力恢复点
+
+* 09:05:46 已验至 `VOA.Commutative.QEuler`。此后内存压力到 2，暂停新增，当前无本端编译在排队。自 08:56 节点新增 68 件上游源码、12,937 行。70 次尝试实耗 226.68 秒，含排队 227.89 秒，成功合计 223.73 秒。最大驻留 2,332,590,080 字节，最高 footprint 511,550,992 字节。`InfiniteJet` 直接导入多元多项式变量引理，Li 乘积和 Jacobi 两步均直接使用已引入的同陈述 `VOA.cbz_lt`。此时累计核验上游 763 件、208,100 行。634 件原版、49 件分叉、72 件本端整理、8 件拆分。
+* [Membership](../draft/Atlas28/Membership.lean) 将全部正次数的情形统一交给已证的 [Jet.poincare](verification/Poincare.txt)。此稿待验。静态删去另三件次数分支及 `TwoSeriesHighEndpoint`，[原版及移植版](README.md)仍各可恢复 1,300 件。主线 870 件已验 760 件。接续目标依次为 `TwoSeriesStrictEndpoint`、`TwoSeriesModelCharEndpoint`、`TwoSeriesHighReduce`、本端 `Membership`、`TwoSeriesArakawaUnconditional`、`Spectrum`、`Actual`、`Solution` 与 `Audit`。
+* 新增 [离线核对程序](evidence.py)。09:06 核对时主线 916 个文件中尚有 114 件未列入成功记录，包括 110 件上游与四个本端文件。题面已导出，解答待验。未取得 Comparator 判定。

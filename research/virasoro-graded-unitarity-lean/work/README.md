@@ -96,3 +96,5 @@
 * `regrouped` 表示将原声明单独置入新文件，没有同名原文件。它们仍计入复用源码。
 
 [验收过程](verification/judge.json) 由 `uv run --no-project python work/attest.py` 依据实际命令和导出记录生成。命令中的目录统一写作 `$UNIT`、`$RESEARCH`、`$HOME`。每一步分别记录退出状态、时间和摘要。只有 `compare` 阶段完成才有比较器判定。
+
+[离线核对程序](evidence.py) 用 `uv run --no-project python work/evidence.py` 运行，无需构建缓存。它从原始快照和移植差分重建所选的 `solution --port --narrow` 图，核对交付源码与成功记录的逐文件摘要、题面、版本、配置及各阶段的源码树摘要。若存在比较报告，则比对原始 JSON 摘要，读取已保存的最终声明公理及判定。此程序只检查材料间的一致性。复验数学证明需调用 Lean。
