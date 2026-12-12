@@ -3,7 +3,7 @@ The definitions clusterAtLeast, inversions and socleDegree below are taken from
 VOA/Examples/TwoSeriesInvariantsSocle.lean, LeanVOA
 faedf8eb9e3fe275d3ac09e645aac694e496e965, in a separate namespace.
 Copyright (c) 2026 Fedor K. Popov. All rights reserved.
-Released under the Apache 2.0 license as described in ../VOA/LICENSE.
+Released under the Apache 2.0 license as described in output/VOA/LICENSE.
 -/
 module
 
@@ -57,8 +57,7 @@ private theorem card_rectangle (t : ℕ) :
   rw [card_univ, Fintype.card_fin] at hc
   unfold clusterAtLeast
   rw [rectangle, card_product]
-  congr 1
-  omega
+  exact congrArg (fun k => (univ.filter fun i => t ≤ (x i : ℕ)).card * k) (by omega)
 
 theorem inversions_le :
     inversions x ≤ ∑ t ∈ Ico 1 m, clusterAtLeast x t * (j - clusterAtLeast x t) := by
@@ -67,7 +66,8 @@ theorem inversions_le :
     rw [Finset.card_sigma]
     exact Finset.sum_congr rfl fun t _ => card_rectangle x t
   rw [← hc, inversions]
-  apply Finset.card_le_card_of_injOn (fun p : Fin j × Fin j => ⟨(x p.1 : ℕ), p⟩)
+  apply Finset.card_le_card_of_injOn (fun p : Fin j × Fin j =>
+    (⟨(x p.1 : ℕ), p⟩ : Σ _ : ℕ, Fin j × Fin j))
   · intro p hp
     have hlt : (x p.2 : ℕ) < (x p.1 : ℕ) := (Finset.mem_filter.mp hp).2.2
     apply Finset.mem_sigma.mpr

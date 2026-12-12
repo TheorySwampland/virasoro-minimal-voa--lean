@@ -6,7 +6,7 @@ Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license (see input/leanvoa/LICENSE).
 -/
 import Atlas28.SugawaraSum
-import Atlas28.LowestCurrent
+import Atlas28.Projected
 import VOA.Examples.TwoSeriesHodgeGoodness
 import VOA.Examples.AffineSl2BelowCriticalFlag
 import VOA.Examples.AffineSl2L0Cov

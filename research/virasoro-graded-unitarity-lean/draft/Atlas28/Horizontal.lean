@@ -9,7 +9,7 @@ VOA/Examples/AffineSl2GoodFiltration.lean
 Copyright (c) 2026 Leonardo Rastelli. All rights reserved.
 Released under the Apache 2.0 license in output/VOA/LICENSE.
 -/
-import Atlas28.HorizontalCore
+import Atlas28.Affine
 import VOA.Examples.AdamovicSymbolDescent
 import VOA.Examples.TwoSeriesHodgeGoodness
 

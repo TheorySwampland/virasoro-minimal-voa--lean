@@ -24,9 +24,9 @@
 | (1)–(2) | [Socle.inversions_le、degree_le、gap_of_label_count](../draft/Atlas28/Height.lean) | 逆序对 $(i,j)$ 送至阈值 $x_i$ 及同一对上的单射。逐阈值消去 $c_t^2$，得 $h\le j+(m-1)j(j+1)$，包括 $m=1$。 |
 | 实际奇异空间 | [actual_spectrum、actual_gap、gap_on_representative](../draft/Atlas28/Spectrum.lean) | 用切片检测、角色界和排列理想输入得到严格模型。以最低权、任意复电荷调用 $\mathrm{rank\_le}$，由非零符号抽出标号和自旋，不用仿射幺正性。 |
 | (3) | [SugawaraSum](../draft/Atlas28/SugawaraSum.lean) | 以两个半区间处理负模与正模，保留零模的 $1/2$，权 $t\le h$ 使用同一个上界 $h$。 |
-| 限制根与归纳 | [CurrentData.separated、by_weight](../draft/Atlas28/Induction.lean) | 限制根的正流像位于同层低权，平方和为零。从简单商正流公共核为零推出当权限制分离，之后才取投影。 |
+| 限制根与归纳 | [CurrentData.separated、by_weight](../draft/Atlas28/Affine.lean) | 限制根的正流像位于同层低权，平方和为零。从简单商正流公共核为零推出当权限制分离，之后才取投影。 |
 | (4)–(5) | [Square.contraction、square_identity、neg_energy_nonneg](../output/Atlas28/Square.lean) | 指标取全矩形，混合交换仅用于先降权的向量。换元和对偶颜色的转置关系消去两个额外和。 |
-| (6) 与最低权版本 | [exists_negative_lowest_real](../output/Atlas28/Lowest.lean)、[Lowest.LayerSign.positive](../draft/Atlas28/LowestSign.lean) | 以 $a+b$ 为内积，取负 Rayleigh 特征空间，再取最低电荷。用缩放后的特征向量等式，不除以 Casimir 差，覆盖零差。 |
+| (6) 与最低权版本 | [exists_negative_lowest_real](../output/Atlas28/Lowest.lean)、[Lowest.LayerSign.positive](../draft/Atlas28/Projected.lean) | 以 $a+b$ 为内积，取负 Rayleigh 特征空间，再取最低电荷。用缩放后的特征向量等式，不除以 Casimir 差，覆盖零差。 |
 | 余核与最低权计数 | [CurrentData.kill_horizontal、singular、all_weights](../draft/Atlas28/Affine.lean) | 降层全零时只用 $H_0$ 的像落入前步与负流像之和。保层全零时仅对非零最低权符号调用计数。 |
 
 所有带显式假设的普通定理只能在相应前提另获证明后用于原题。上游自述、公理输出、当前机器的实际编译结果和 Comparator 验收分别记录。

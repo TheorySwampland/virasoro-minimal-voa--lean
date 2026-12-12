@@ -1,0 +1,41 @@
+# Atlas 28 proof map
+
+Read the [verification record](STATE.md) before citing this work. The final model instantiation and Comparator acceptance remain open. The following account explains how the source is organized and which assumptions each theorem consumes.
+
+## Virasoro side
+
+The [locked target](../input/comparator/Challenge.lean) has two conclusions on representatives in `List ℕ →₀ ℂ`. In the first, a representative in the plane radical of its own step must lie in the **full homogeneous radial radical**. In the second, a non-null representative that passes the strict earlier-step plane tests must have a strictly positive signed real diagonal. The strict test remains empty on letters at length zero, so only the zero linear combination is available there.
+
+Write $x_u=L_{-2-u_1}\cdots L_{-2-u_r}\Omega$ and $\pi a=\sum_u a_u x_u$. The finite recursive computation in [Moment](../output/Atlas28/Moment.lean) proves the arbitrary-insertion identity by moving one nonnegative mode through a suffix. A crossing replaces two modes by one or zero modes. This gives the depth invariant in `vacuumMoment_go_eq`. The order of the accumulated prefix is preserved. The recursion is interpreted against a normalized bilinear form $\beta$ with $L_m$ adjoint to $L_{-m}$. In particular the plane matrix at separation $i$ has the exact word formula
+$$
+B_h(u,v)=\sum_{j=0}^{h}\frac{\beta(E^j x_u,E^j x_v)}{(j!)^2},
+\qquad E=L_1 .
+$$
+For complex coefficients [State](../output/Atlas28/State.lean) and [Bridge](../output/Atlas28/Bridge.lean) recover $B_h(a,b)=\beta(T_h\pi a,\rho\pi b)$, where $T_h=\sum_{j=0}^hD^j E^j/(j!)^2$ and $D=L_{-1}$. The real structure fixes each word. No assertion of linear independence of the words occurs in this passage.
+
+The [plane argument](../output/Atlas28/Plane.lean) works with finite-dimensional steps $F_{h,p}$ of an infinite-dimensional ambient space. It uses only the radial layer signs through the desired length at every weight. Both $D$ and $E$ preserve length bounds by [Shift](../output/Atlas28/Shift.lean), including the term $[L_1,L_{-2}]=3L_{-1}$ acting on the tail. Thus $T_h$ preserves each step. Radial orthogonality to earlier steps is stable under applying $E$ because its adjoint $D$ preserves those steps too. Consequently the signed plane diagonal is a sum of nonnegative numbers on each radial layer. Its constant term is strictly positive on a nonzero vector.
+
+Surjectivity of $T_h$ on earlier steps now converts a plane test $\beta(T_hx,y)=0$ into a radial test $\beta(x,z)=0$ for every $z=T_h y$ there. If $T_h x=0$, the resulting radial layer sign forces $x=0$. Finite dimension gives surjectivity on the current step. This is induction on length, including zero and repeated steps. It yields `step_nondegenerate` and `layer_pos` without assuming nondegeneracy of the plane form. For the identification of the homogeneous kernel, every weight-$h$ word has length at most $h$. The forward direction uses all those tests, and the reverse direction is linearity.
+
+The [actual quotient adapter](../draft/Atlas28/Virasoro.lean) is a separate obligation. It uses the normalized simple form `Bsimp`, the quotient image of the sorted span and LeanVOA's length-preserving insertion theorem. In the comparison of layers, the conjugation appears on the first input in LeanVOA. Symmetry of the bilinear form identifies its signed diagonal with the diagonal used here. The formula for general complex representatives still has the conjugation on the second input.
+
+## Current side
+
+Take $Q=2t+5$, $m=t+1$, $k=-2+2/(2m+1)$. The [transfer](../draft/Atlas28/Transfer.lean) is the final Popov–Rastelli conditional theorem applied at $t$. It requires the simple affine vacuum module with the corrected filtration counting a current and the Sugawara state as one factor each.
+
+The candidate [current induction](../draft/Atlas28/Affine.lean) first derives separation at weight $h>0$. A vector in the radical of a restricted step has all its positive-current images in the same layer of strictly lower weights. The Sugawara sum paired with the vector is zero because its value preserves that step. The common signs of the lower images force every positive current to kill the vector. The joint kernel is trivial in positive weight by negative-current spanning and the simple quotient radical theorem.
+
+There is now a self-adjoint projection $P$ onto the preceding step in weights at most $h$. Put $Q'=1-P$. In the Chevalley basis use the dual current family $N_a(n)=d_a J_{s(a)}(-n)$ with $s$ exchanging $e,f$ and $d=(1,1,1/2)$. For positive indices put $A=Q'J$, $B=PJ$, $E'=Q'N$. The real part of the signed layer form is used in [the square calculation](../output/Atlas28/Square.lean). With $X=\sum_u E'_u B_u$ and $F_{iu}=B_uA_i-B_iA_u$, the contraction $\sum_u E'_u F_{iu}=A_iX$ follows from the two projected commutators and a reindexing. The mixed commutator is evaluated after $B_u$. Keeping the entire rectangular summation range is essential because the terms obtained by exchanging the order can survive even when the original double image is zero. The resulting estimate is $\operatorname{Re}a(Xv,v)\le0$.
+
+In [Lowest](../output/Atlas28/Lowest.lean) the positive auxiliary form $g=a+b$ makes a negative direction of $G$ into a negative generalized eigenvector $G(v,w)=\theta g(v,w)$ of lowest horizontal charge $r$. This only uses that $r$ is real. No decomposition into irreducible horizontal representations or prior evenness of the spectrum is needed. The [local sign argument](../draft/Atlas28/Projected.lean) uses the Casimir gap $\lambda=2h/(2m+1)-r^2/4+r/2$. For $a(v,v)=0$ the actual nonzero singular symbol gives $r=-2j$ and a strict negative gap by the [degree bound](../draft/Atlas28/Height.lean). For $b(v,v)=0$ the horizontal image lies in the span of negative-current images modulo the preceding step. The adjoint test gives $H_0v=0$, hence a positive gap. Both contradict $a-b=\lambda G$ on the given direction. In the remaining case,
+$$
+(-2\theta)Xv=(1-\lambda\theta)v,\qquad
+1-\lambda\theta=\frac{2b(v,v)}{a(v,v)+b(v,v)}>0 .
+$$
+The square estimate contradicts the positivity of $a(v,v)$. This scaling also works at zero gap.
+
+The required [symbol result](../draft/Atlas28/Spectrum.lean) is built without assuming affine positivity. The rank bound counts labels whose degree is $j+\sum_{s=1}^{m-1}(c_s^2+c_s)+\mathrm{inv}$. A descending pair maps injectively to the pair with threshold the value of its first letter. The rectangle at threshold $s$ has $c_s(j-c_s)$ elements. This yields $h\le j+(m-1)j(j+1)$ and the required strict inequality for $h>0$.
+
+## Attribution and limit
+
+The upstream library is [LeanVOA v1.1](https://github.com/Fedor-Popov/Lean_VOA/tree/faedf8eb9e3fe275d3ac09e645aac694e496e965) by Fedor K. Popov and Leonardo Rastelli, under [Apache-2.0](../input/leanvoa/LICENSE). Its [paper](https://arxiv.org/abs/2611.06616v5) states the affine-to-Virasoro implication. The additional argument comes from the [fixed filtered-sign manuscript](../input/atlas/attempt/20261211-filtered-sign/proof.md) and its [independent review](../input/review/virasoro-proof.md). The distinction between these sources and the proven Lean statements is material. A proof of the implication alone leaves its premise open.
