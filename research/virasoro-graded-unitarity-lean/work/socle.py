@@ -20,9 +20,33 @@ def socle_files(lib):
         data[f]=s.encode()
     short('TwoSeriesCharacterGU','uses only the all-index character.',
         [('import VOA.Examples.LYGramRankCharacter\n','')])
-    short('JetProductEndpoint','retains only the jet series identity and bound.',
-        [('import VOA.Examples.LYGramEndpoint\n','')],'namespace VOA.AdamovicSymbol')
-    short('JetFermionicIdentity','omits the separate Lee–Yang transfer.',stop='namespace VOA.AdamovicSymbol')
+    # Use the all-index fermionic lower bound. The JetProductBound and
+    # the extra computations of only indices one and two are independent.
+    short('TwoSeriesModelCharBlocks','uses the model at arbitrary index.',
+        [('import VOA.Examples.TwoSeriesStrictLevelOne','import VOA.Examples.TwoSeriesStrictEndpoint')])
+    short('TwoSeriesMembershipLine','uses the socle theorem at arbitrary index.',
+        [('import VOA.Examples.TwoSeriesModelSocleLevelOne','import VOA.Examples.TwoSeriesModelSocleEndpoint')])
+    short('TwoSeriesModelCharLower','retains finite dimensionality at all indices.',
+        stop='/-! ### Weights -/',end='\nend\nend VOA.TwoSeries.ModelChar\n')
+    ident=EX/'JetFermionicIdentity.lean'
+    s=lib[ident].decode()
+    a=s.index('theorem sum_gaussian_eq_pairSum')
+    b=s.index('/--',a)
+    data[ident]=(s[:s.index('import ')] +
+        '-- Atlas 28 uses the Gaussian sum identity for arbitrary n.\n'
+        'import VOA.Commutative.QBinomialFiniteSum\n'
+        'import VOA.Examples.JetFermionicMoment\n'
+        'import VOA.Examples.JetProductCount\n\n'+
+        s[s.index('namespace VOA.JetFermionic'):s.index('noncomputable section')]+
+        'noncomputable section\n\n'+s[a:b].rstrip()+'\n\nend\nend VOA.JetFermionic\n').encode()
+    endpoint=EX/'TwoSeriesModelCharEndpoint.lean'
+    s=lib[endpoint].decode()
+    data[endpoint]=(s[:s.index('/-!')] +
+        '-- Atlas 28 uses the model character estimate for every positive n.\n'+
+        s[s.index('namespace VOA.TwoSeries.ModelChar'):s.index('noncomputable section')]+
+        'noncomputable section\n\n'+
+        s[s.index('theorem twoSeriesModelCharacter_all'):s.index('/-- The fermionic lower bound holds')]+
+        s[s.index('def twoSeriesStrictModel_all'):]).encode()
     short('AdamovicDescCyclic','uses the level-independent part of the detection argument.',
         [('import VOA.Examples.JetFermionicIdentity','import VOA.Examples.AdamovicSymbolDescent')],
         '/-! ### Specialization to `L_{-4/3}', '\nend Desc\nend\nend VOA.AdamovicSymbol\n')

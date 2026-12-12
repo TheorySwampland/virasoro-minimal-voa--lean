@@ -1,0 +1,15 @@
+@Atlas28.Jet.membership_in_box : ∀ {n r N : ℕ},
+  1 ≤ n →
+    N < r →
+      ∀ (d : ℤ),
+        VOA.TwoSeries.StrictModel.vMem (VOA.TwoSeries.StrictModel.Rn n) (VOA.TwoSeries.StrictModel.tn n) r d (2 * N) ≤
+          VOA.TwoSeries.StrictModel.boxW (VOA.TwoSeries.StrictModel.tn n) N (r - N) (d - ↑r)
+@Atlas28.Jet.membership : ∀ {n : ℕ}, 1 ≤ n → ∀ (r : ℕ), VOA.TwoSeries.StrictModel.ModelSocleMembership n r
+@Atlas28.Jet.model_spectrum : ∀ {n : ℕ}, 1 ≤ n → ∀ (r : ℕ), VOA.TwoSeries.StrictModel.ModelSocleSpectrum n r
+'VOA.TwoSeries.StrictModel.HighReduce.vMem_le_box_of_jetPoincare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VOA.TwoSeries.StrictModel.boxCount_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Jet.membership_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Jet.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Jet.model_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]

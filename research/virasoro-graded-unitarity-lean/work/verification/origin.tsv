@@ -429,6 +429,14 @@ VOA/Examples/InvariantSymbolBridge.lean	release	136	0	VOA/Examples/InvariantSymb
 VOA/Examples/InvariantSymbolCyclic.lean	edited	421	1	VOA/Examples/InvariantSymbolCyclic.lean		e5a9cc217522397261fa847d962ca44618c0c2967283afea01e781b949520cf2
 VOA/Examples/InverseDSLeeYangFockVirasoro.lean	edited	298	0	VOA/Examples/InverseDSLeeYangFockVirasoro.lean|VOA/Examples/LatticeBackgroundChargeA.lean	Fedor K. Popov|Leonardo Rastelli	cd748e09f0da656b2809b386338f5312ea62b4dc118d434ec97c160dfefe4c80
 VOA/Examples/InverseDSVirasoroVerma.lean	edited	411	1	VOA/Examples/InverseDSVirasoroVerma.lean|VOA/Examples/InverseDSLeeYangWardClosure.lean	Leonardo Rastelli	fd00dafd2846724ec035ef265f4580a419d5f504161ad00352da7b52f5ed2fc9
+VOA/Examples/JetFermionicIdentity.lean	edited	30	0	VOA/Examples/JetFermionicIdentity.lean	Fedor Popov	36b50dd57a408555ffe537d854a0dff0eb19c862d77ffd6d7637af6e283409fa
+VOA/Examples/JetFermionicMoment.lean	release	324	0	VOA/Examples/JetFermionicMoment.lean	Fedor Popov	a115aa8efc8129b5b2d021404a06fbcdd7eef9f0bffcc718d305271ff6658792
+VOA/Examples/JetProductCount.lean	port	229	1	VOA/Examples/JetProductCount.lean	Fedor Popov	c2a67d6a502d72a40233f32c8a14c15fc1dd75070688efe0ec6cbeff80e8ecbc
+VOA/Examples/JetProductLocal.lean	edited	559	0	VOA/Examples/JetProductLocal.lean	Fedor Popov	c891d358d34cfaa9846d80e75c532c33daa2c12f0509d068416e409c9fbc3e44
+VOA/Examples/JetProductLower.lean	edited	369	1	VOA/Examples/JetProductLower.lean	Fedor Popov	c2e9e5bb24c04c32d262095705b43cb808f7137ace57b422acc29a61ce543ca7
+VOA/Examples/JetProductModes.lean	release	234	0	VOA/Examples/JetProductModes.lean	Fedor Popov	63e9e0df22898d87cfc7b95015efca1ed1047db7fd104b023e3c876200df6944
+VOA/Examples/JetProductRank.lean	port	377	1	VOA/Examples/JetProductRank.lean	Fedor Popov	055336af748335f9c30497e47724a73a82370bd8dc1ed72c1bcd088ecae9efc3
+VOA/Examples/JetProductReduce.lean	release	408	0	VOA/Examples/JetProductReduce.lean	Fedor Popov	ab85da529763d3423a5b04c70e43a48ce832509fcedff92c215d08af69a500a1
 VOA/Examples/JetStrictEndpoint.lean	edited	74	0	VOA/Examples/JetStrictEndpoint.lean	Fedor Popov	32da6cb3bb96283da7330c70321c66462303bbf45f6c394f0974c444ad44a362
 VOA/Examples/JetStrictSqueeze.lean	release	389	0	VOA/Examples/JetStrictSqueeze.lean	Fedor Popov	bb7cd3d7067f1fdd9fb017e141f7795157c89d233adc7db27d29700239f911be
 VOA/Examples/KoszulConcreteBlocks.lean	release	545	0	VOA/Examples/KoszulConcreteBlocks.lean	Fedor Popov	279c004665c79bd02f85183ae0f89468fabf2d518579291535f7158977681944
@@ -571,6 +579,13 @@ VOA/Examples/SymplecticFermionY.lean	release	152	0	VOA/Examples/SymplecticFermio
 VOA/Examples/TwoSeriesAffine.lean	release	189	0	VOA/Examples/TwoSeriesAffine.lean	Fedor K. Popov	07f12445b509a57f851525490dd3c7751b4d04db1a9ac3deea02b1ae36f0ba95
 VOA/Examples/TwoSeriesArrangementGen.lean	edited	214	0	VOA/Examples/TwoSeriesArrangementGen.lean|VOA/Examples/TwoSeriesJetPoincareArr.lean|VOA/Examples/TwoSeriesArrangementSym.lean	Fedor K. Popov	3aec5f04a893bc79d47e154578beeb6fd83dfdabdea3e4ebaf2501c7aef85052
 VOA/Examples/TwoSeriesAssembly.lean	release	196	0	VOA/Examples/TwoSeriesAssembly.lean	Fedor K. Popov	98e8ed7c92aab80f1034579008d036540a56eba35aa34c2fdf2d8ee5601b26dd
+VOA/Examples/TwoSeriesBoxFusion.lean	release	770	0	VOA/Examples/TwoSeriesBoxFusion.lean	Fedor K. Popov	dd599ac9d7cf1d846e490d0492124040aa623aead41b06da089bfa5e162a5fbc
+VOA/Examples/TwoSeriesBoxGrassmann.lean	release	552	0	VOA/Examples/TwoSeriesBoxGrassmann.lean	Fedor K. Popov	0a06c9d3484222d3c93e9111d5c35417465d2971e067cf182dffb35ae9b16add
+VOA/Examples/TwoSeriesBoxRelations.lean	release	283	0	VOA/Examples/TwoSeriesBoxRelations.lean	Fedor K. Popov	23155baa5e9fd49ad3c29408e3ae914a5fa19b49dba8c6ad86cb75434090cfcb
+VOA/Examples/TwoSeriesBoxSpan.lean	release	179	0	VOA/Examples/TwoSeriesBoxSpan.lean	Fedor K. Popov	7a9894eee6b14cf3100bc3578cc626c2829359a65d42d342ed248dd02a81a5db
+VOA/Examples/TwoSeriesBoxSym.lean	release	154	0	VOA/Examples/TwoSeriesBoxSym.lean	Fedor K. Popov	53c7ce3dcbb444655c801b63d4cf6486922b64d39dcc938caae968399e79e923
+VOA/Examples/TwoSeriesBoxTwo.lean	release	288	0	VOA/Examples/TwoSeriesBoxTwo.lean	Fedor K. Popov	e460aa68fcbef35d148ae88c9e0bd0204634f5ed44a005febb8dae51edac4b9c
+VOA/Examples/TwoSeriesBoxWords.lean	release	372	0	VOA/Examples/TwoSeriesBoxWords.lean	Fedor K. Popov	f2c85ed857298c65fb719f703e5e0869e7f37b6a1eeda86df90a13520094f6aa
 VOA/Examples/TwoSeriesCharacterAGCombinatorics.lean	release	371	0	VOA/Examples/TwoSeriesCharacterAGCombinatorics.lean	Fedor K. Popov	cda53b6194083213d159b683fba28008d66531eaeacfc9bb2c3f4bae64cd8b14
 VOA/Examples/TwoSeriesCharacterAGEval.lean	release	323	0	VOA/Examples/TwoSeriesCharacterAGEval.lean	Fedor K. Popov	f35ce1919b73a35107843090957c02d535e2af144772cfc958fce3457563bc7a
 VOA/Examples/TwoSeriesCharacterAGFormal.lean	regrouped	337	0	VOA/Examples/TwoSeriesCharacterAGIdentity.lean|VOA/Examples/TwoSeriesCharacterKacCount.lean	Fedor K. Popov	e5779f27d0dbbfa54b8c127c6c66e92dfeb2a6f162361d1add661eb96174b417
@@ -585,9 +600,13 @@ VOA/Examples/TwoSeriesCharacterLeading.lean	release	309	0	VOA/Examples/TwoSeries
 VOA/Examples/TwoSeriesCharacterReduction.lean	release	239	0	VOA/Examples/TwoSeriesCharacterReduction.lean	Fedor K. Popov	b60a79da0538beae7badfff35148d0766f67ed893e27a5cfd7976583ee3404aa
 VOA/Examples/TwoSeriesCharacterSpanning.lean	edited	409	0	VOA/Examples/TwoSeriesCharacterSpanning.lean	Fedor K. Popov	8f5e6f2d89d34ced2b0990757edff66246fe1705b990060da87dd76571176198
 VOA/Examples/TwoSeriesCoset.lean	release	286	0	VOA/Examples/TwoSeriesCoset.lean	Fedor K. Popov	0d6a8b6b541ae0305e090b14e043541e14ab66dcd9885798e93f646cfe37eba5
+VOA/Examples/TwoSeriesDetectFunctional.lean	release	283	0	VOA/Examples/TwoSeriesDetectFunctional.lean	Fedor K. Popov	3d9041d05945ae3bea130ba4d195b8317de5e7f5d1db339690739ea69bd30675
 VOA/Examples/TwoSeriesFactors.lean	release	179	0	VOA/Examples/TwoSeriesFactors.lean	Fedor K. Popov	60bc94567a430fcdc899b00f1b8d84cf2c874cb83a4cae641e77a04fbecd2af0
 VOA/Examples/TwoSeriesGenInclLex.lean	port	364	1	VOA/Examples/TwoSeriesGenInclLex.lean	Fedor K. Popov	e9224c7a526876f6a97023358d60b4fab3de636fedb3ba14679cf9940076bc0f
 VOA/Examples/TwoSeriesGenInclPolynomial.lean	regrouped	261	0	VOA/Examples/TwoSeriesGenIncl.lean	Fedor K. Popov	69ec12f32fd472ac2e352f07d33de429958ac97a8adad2930d071d71da0d1d44
+VOA/Examples/TwoSeriesHighJet.lean	edited	330	0	VOA/Examples/TwoSeriesHighJet.lean	Fedor K. Popov	00b91ca4daead765d4996ac91865bbcac9e89d01792caee0743b82e0df9722bc
+VOA/Examples/TwoSeriesHighModel.lean	release	428	0	VOA/Examples/TwoSeriesHighModel.lean	Fedor K. Popov	6f8550fec88d26684b9e58cff7c8e2f4e6133a1956f2db20754ad84352b46d9a
+VOA/Examples/TwoSeriesHighReduce.lean	release	394	0	VOA/Examples/TwoSeriesHighReduce.lean	Fedor K. Popov	7a24a293634b25e293e910fbf36d25c98dcfd057403197a28c1fa9381fa1c88c
 VOA/Examples/TwoSeriesHodge.lean	release	259	0	VOA/Examples/TwoSeriesHodge.lean	Fedor K. Popov	16fbf83a15b98b5e0b9e1345860a50ac705ccb3a025141c25fa945afc6f9cbad
 VOA/Examples/TwoSeriesHodgeBG.lean	release	718	0	VOA/Examples/TwoSeriesHodgeBG.lean	Fedor K. Popov	f03d66f9f781360fdb12815662fed5248c191e837b1c998a6f28121d7e21b993
 VOA/Examples/TwoSeriesHodgeConjIdentity.lean	release	592	0	VOA/Examples/TwoSeriesHodgeConjIdentity.lean	Fedor K. Popov	2df8c34429f45362cb653171c7d76b678361d5dbe91009ace5865f3535f6f9cf
@@ -599,6 +618,9 @@ VOA/Examples/TwoSeriesHodgeHarmonic.lean	release	581	0	VOA/Examples/TwoSeriesHod
 VOA/Examples/TwoSeriesHodgeInputs.lean	release	88	0	VOA/Examples/TwoSeriesHodgeInputs.lean	Fedor K. Popov	7a4c026527d8d33036825417a8b6b4a04b6fd86d6c23c1a2bc6c31c0b16ef8cf
 VOA/Examples/TwoSeriesHodgeKahler.lean	release	312	0	VOA/Examples/TwoSeriesHodgeKahler.lean	Fedor K. Popov	08d8612e6197c7fa40c192e582ff8f49add60c3a5f4f8559e540282302ec0ccb
 VOA/Examples/TwoSeriesImage.lean	release	216	0	VOA/Examples/TwoSeriesImage.lean	Fedor K. Popov	a4a5da1aab73bd791e3d568c0660877f5f2e5769614d2c9f58cdcceb5234ca0f
+VOA/Examples/TwoSeriesInclDegOne.lean	edited	523	0	VOA/Examples/TwoSeriesInclDegOne.lean	Fedor K. Popov	dc037930e1288c63360853288555fc00fa130564282d5cba03351299beb939ae
+VOA/Examples/TwoSeriesInclLead.lean	release	201	0	VOA/Examples/TwoSeriesInclLead.lean	Fedor K. Popov	3c757aa1b683cfeb2cf5c055bf5fc005175e590bc85fb2b57087d1721fbde250
+VOA/Examples/TwoSeriesInclLow.lean	edited	744	0	VOA/Examples/TwoSeriesInclLow.lean	Fedor K. Popov	3daacec55adee279799bea6ab784c2ff09a3fe5cece9a7e3418d9e54f27fbfae
 VOA/Examples/TwoSeriesInvariantsSocle.lean	edited	414	0	VOA/Examples/TwoSeriesInvariantsSocle.lean	Fedor K. Popov	2ca3472cd3136880bfc4f87533cf4c9cd389b795895e3e7fe52412574733ca88
 VOA/Examples/TwoSeriesJetGrading.lean	regrouped	248	1	VOA/Examples/TwoSeriesMembershipLine.lean|VOA/Examples/TwoSeriesMembershipEndpoint.lean|VOA/Examples/TwoSeriesInclLow.lean|VOA/Examples/TwoSeriesLiftDegN.lean|VOA/Examples/TwoSeriesHighJet.lean|VOA/Examples/TwoSeriesHighDegSucc.lean	Fedor K. Popov	88e35ca596c6d70bd7d25818571b53d6d53cb94bd9a92b23615e99330e781d10
 VOA/Examples/TwoSeriesJetPoincareArr.lean	edited	473	0	VOA/Examples/TwoSeriesJetPoincareArr.lean	Fedor K. Popov	686163db8c322b00cf2a6d23881ec5ca05f6cfe9b57e065c2633716decf69fbf
@@ -623,6 +645,25 @@ VOA/Examples/TwoSeriesKoszulSymbol.lean	release	542	0	VOA/Examples/TwoSeriesKosz
 VOA/Examples/TwoSeriesKoszulSymbolMaps.lean	release	267	0	VOA/Examples/TwoSeriesKoszulSymbolMaps.lean	Fedor K. Popov	b9108e6dd93c8f31afcce40c663b772d0dba5a631592cf4d9f88244f376734bd
 VOA/Examples/TwoSeriesKoszulU.lean	release	251	0	VOA/Examples/TwoSeriesKoszulU.lean	Fedor K. Popov	da58b599ac57a4b7f373c83b674d6c22ac0d4c6b2308c328091adb9eba158ace
 VOA/Examples/TwoSeriesLevels.lean	edited	242	0	VOA/Examples/TwoSeriesLevels.lean	Fedor K. Popov	141247fdc80153749be722b808231b3716c9a3910f7b457711788aff890598cc
+VOA/Examples/TwoSeriesMembershipEndpoint.lean	edited	238	0	VOA/Examples/TwoSeriesMembershipEndpoint.lean	Fedor K. Popov	8a6e41305d436559cad106e2ad05d0b8ba331c7176651cae35fc1970244c6712
+VOA/Examples/TwoSeriesMembershipLine.lean	edited	295	0	VOA/Examples/TwoSeriesMembershipLine.lean	Fedor K. Popov	7d4a9dd9b3fb763f2000774042220ceaafb3e49c6e0924f97371d5cb66c8df16
+VOA/Examples/TwoSeriesMembershipTest.lean	edited	182	0	VOA/Examples/TwoSeriesMembershipTest.lean	Fedor K. Popov	c6c89bc21e1f55b3baac2f77d398e47e8936eafdf7789580966c07906158adf9
+VOA/Examples/TwoSeriesModelCharBlocks.lean	edited	334	0	VOA/Examples/TwoSeriesModelCharBlocks.lean	Fedor K. Popov	77f6bc3ce647668d0d14aeac19f7f2e6eaf4d8d6fa416b167219c1a932263697
+VOA/Examples/TwoSeriesModelCharBlocksG.lean	release	289	0	VOA/Examples/TwoSeriesModelCharBlocksG.lean	Fedor K. Popov	e04fcaf3b59419646e732ad1127870693b219d7fd8deb4a8704003c6e4154a96
+VOA/Examples/TwoSeriesModelCharChain.lean	release	142	0	VOA/Examples/TwoSeriesModelCharChain.lean	Fedor K. Popov	f86a95d7dfcebf10baedd2bef3f0e3ac01cb0963007026ea0b6c13541a283f5d
+VOA/Examples/TwoSeriesModelCharCountG.lean	release	274	0	VOA/Examples/TwoSeriesModelCharCountG.lean	Fedor K. Popov	269f2f55fd614300407200b2c52bb0c912dc7ebeb8abea896c2c74db76b5ca9b
+VOA/Examples/TwoSeriesModelCharEndpoint.lean	edited	37	0	VOA/Examples/TwoSeriesModelCharEndpoint.lean	Fedor K. Popov	99db7db25d74091559a26f8e59f2749dcd488371e9255f607bef2080da9cee72
+VOA/Examples/TwoSeriesModelCharEval.lean	edited	394	1	VOA/Examples/TwoSeriesModelCharEval.lean	Fedor K. Popov	31722ea3ed0a2b841b7154e9cde004bd48d84bc0efb92845c99ab638d8333a1e
+VOA/Examples/TwoSeriesModelCharFS.lean	port	425	1	VOA/Examples/TwoSeriesModelCharFS.lean	Fedor K. Popov	766390dfea1e9dbf6b45771eab2501409cfbc3add4fa48411f644eaf9d2fe308
+VOA/Examples/TwoSeriesModelCharFermionic.lean	release	368	0	VOA/Examples/TwoSeriesModelCharFermionic.lean	Fedor K. Popov	64ca1b03df7b5c3aca2e29f703be0d18d6ed03ea0b26472984ca4a08ece03a92
+VOA/Examples/TwoSeriesModelCharGF.lean	edited	281	0	VOA/Examples/TwoSeriesModelCharGF.lean	Fedor K. Popov	dd99e53cc74ca6bcca78d6aab095562cfa1d0ba580059aa1f3c60f0348290ceb
+VOA/Examples/TwoSeriesModelCharIndep.lean	port	303	1	VOA/Examples/TwoSeriesModelCharIndep.lean	Fedor K. Popov	219c023d518a00d115357d13ebc7243dbf1202ea3d23e197d9ab66d394fd839c
+VOA/Examples/TwoSeriesModelCharLower.lean	edited	83	1	VOA/Examples/TwoSeriesModelCharLower.lean	Fedor K. Popov	7a113dd067a7e153d5b96df72f6501f25ed8b9e58a64f13ea3a02e88fa5e7590
+VOA/Examples/TwoSeriesModelCharLowerG.lean	port	404	1	VOA/Examples/TwoSeriesModelCharLowerG.lean	Fedor K. Popov	e9011583d886bbd4ddf8dedd87b869f9fc8c1a829899e83902626180b9261531
+VOA/Examples/TwoSeriesModelCharProfile.lean	release	718	0	VOA/Examples/TwoSeriesModelCharProfile.lean	Fedor K. Popov	1261956ea22555750ce094cd14bfa68856338f4e812eb60d2c128b10b6bd96fd
+VOA/Examples/TwoSeriesModelSocleCartan.lean	release	369	0	VOA/Examples/TwoSeriesModelSocleCartan.lean	Fedor K. Popov	cb4b9b5e9f9cd557b931a1e4195fe42745201b8e175467af11932079fda51d1a
+VOA/Examples/TwoSeriesModelSocleEndpoint.lean	release	260	0	VOA/Examples/TwoSeriesModelSocleEndpoint.lean	Fedor K. Popov	bb5b52d6e954b5ea65ea16b2c2b83cf54f7ed980cafdee79e8abaa4b00c08187
+VOA/Examples/TwoSeriesModelSocleSing.lean	release	266	0	VOA/Examples/TwoSeriesModelSocleSing.lean	Fedor K. Popov	aa28e5aba18a65b8db3119459d4e883c8bf9b48d82cea8b67c2e20f71ad1a0df
 VOA/Examples/TwoSeriesSocleCountGordon.lean	edited	40	0	VOA/Examples/TwoSeriesSocleCountGordon.lean	Fedor K. Popov	21df1f6e5321b37d29b7d6323024534e31746f03bcc9a5aadc279f142aa7e8fd
 VOA/Examples/TwoSeriesSocleCountIdentity.lean	regrouped	174	0	VOA/Examples/TwoSeriesInvariantsSocle.lean|VOA/Examples/TwoSeriesSocleCountGordon.lean	Fedor K. Popov	3b738bd9848c75235fd51bfceb427646a129d4593b01b7e8f37556582bf9916f
 VOA/Examples/TwoSeriesSocleCountMultisum.lean	edited	367	0	VOA/Examples/TwoSeriesSocleCountMultisum.lean	Fedor K. Popov	e6a7432c6a0b71f8fcc75afb1839059ecfcf0da5a33a6c58598aa5bb2422c378
@@ -637,6 +678,7 @@ VOA/Examples/TwoSeriesStrictGrading.lean	release	157	0	VOA/Examples/TwoSeriesStr
 VOA/Examples/TwoSeriesStrictRing.lean	port	232	1	VOA/Examples/TwoSeriesStrictRing.lean	Fedor K. Popov	7a0e2e57b73a8f1804b30a33db2b2b491121855ee33f33c2276cefbbc15e3a5c
 VOA/Examples/TwoSeriesStrictSqueeze.lean	release	245	0	VOA/Examples/TwoSeriesStrictSqueeze.lean	Fedor K. Popov	56551273a86651dc764db8e8918a75500eb23716e8aecc9acedb106c051f3d9b
 VOA/Examples/TwoSeriesStrictWords.lean	release	291	0	VOA/Examples/TwoSeriesStrictWords.lean	Fedor K. Popov	b3714607a18efc5279472ca44f05ef06f78ed490ae4ef8dff167aa05122e218b
+VOA/Examples/TwoSeriesTailWitt.lean	release	669	0	VOA/Examples/TwoSeriesTailWitt.lean	Fedor K. Popov	4a32b6e7575715a7c665862620e03aff2c1b31a1fa2cc9ee150c6ba0129245c1
 VOA/Examples/VirasoroAdmissibleCombinatorics.lean	release	423	0	VOA/Examples/VirasoroAdmissibleCombinatorics.lean	Leonardo Rastelli	caa9dd0326bbcebc521bc4bab34bec78a32976a3bb6cad502d1b15b5dcd4033d
 VOA/Examples/VirasoroBSARecursion.lean	edited	345	1	VOA/Examples/VirasoroBSARecursion.lean	Fedor K. Popov	322fad66c376f41028d436f5e405644ce773e975a4911a2da727b48dadb14579
 VOA/Examples/VirasoroBoundaryRealStructure.lean	release	71	0	VOA/Examples/VirasoroBoundaryRealStructure.lean	Leonardo Rastelli	29d8bef5b806289d2421be1834b49d11357a5b8d28cc076683188966b138c05c

@@ -69,6 +69,8 @@ end Atlas28
 #print axioms VOA.TwoSeries.StrictModel.modelCharacterBound_of
 #print axioms VOA.TwoSeries.SliceMap.twoSeries_sliceArakawa
 #print axioms VOA.TwoSeries.DSSlice.twoSeriesModelDetects_of_dsSlice
+#print axioms VOA.TwoSeries.ModelChar.fermSeries_eq_product
+#print axioms VOA.TwoSeries.ModelChar.fermSeries_le_model
 #print axioms VOA.TwoSeries.ModelChar.twoSeriesModelCharacter_all
 #print axioms VOA.TwoSeries.StrictModel.twoSeriesSocleModel_of_strict
 #print axioms Atlas28.Jet.model_spectrum

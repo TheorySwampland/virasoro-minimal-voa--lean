@@ -50,4 +50,15 @@ import Mathlib.Tactic.Ring
     add('Commutative/InfiniteJet','Mathlib.Algebra.MvPolynomial.Variables')
     for key in ('Filtered/LiModeLeibniz','Filtered/LiModeJacobi'):
         update(key,'cbz_eq_zero_of_lt (by positivity) hlarge','cbz_lt (by positivity) hlarge')
+    add('JetProductLower','Mathlib.Data.Sym.Card')
+    update('TwoSeriesModelCharEval','lowC 0 3 a = -MvPolynomial.C (X a)',
+        'lowC 0 3 a = -(MvPolynomial.C (X a : TPoly) : MPoly TPoly)')
+    add('TwoSeriesModelCharGF','Mathlib.RingTheory.MvPowerSeries.Rename')
+    update('TwoSeriesMembershipTest', '''  simp [ψn, tn, testT, testSer]
+  first
+    | exact (Ideal.Quotient.lift_mk ..).trans (MvPolynomial.aeval_X ..)
+    | (rw [Ideal.Quotient.lift_mk]; simp)''', '''  -- Atlas 28 evaluates the lift on this generator before reducing the series.
+  change testT n (X m) = _
+  rw [testT, MvPolynomial.aeval_X, testSer, PowerSeries.coeff_mk]''')
+    add('TwoSeriesInclDegOne','Mathlib.RingTheory.PowerSeries.Binomial')
     return changes

@@ -42,12 +42,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('name', help='a module, or Audit for work/Audit.lean')
     parser.add_argument('--draft', action='store_true', help='read a module from draft/')
+    parser.add_argument('--final', action='store_true', help='check output/Audit.lean against output objects')
     opts = parser.parse_args()
+    if opts.final and (opts.draft or opts.name != 'Audit'):
+        parser.error('--final accepts only Audit from output/')
     name = opts.name
     if not re.fullmatch(r'[\w]+(?:\.[\w]+)*',name) or name.endswith('.Challenge'):
         raise ValueError(name)
     audit = name == 'Audit'
-    folder = unit/'draft' if opts.draft else unit/'work' if audit else out
+    folder = unit/'draft' if opts.draft else unit/'work' if audit and not opts.final else out
     src = folder / Path(*name.split('.')).with_suffix('.lean')
     if not src.is_file(): raise FileNotFoundError(src)
     digest = hashlib.sha256(src.read_bytes()).hexdigest()
