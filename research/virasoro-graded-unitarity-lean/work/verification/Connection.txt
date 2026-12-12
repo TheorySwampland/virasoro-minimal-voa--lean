@@ -1,0 +1,116 @@
+@Atlas28.Connection.joint_kernel : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} (B : W.InvariantForm) {U : Type u_2} [inst_2 : AddCommGroup U] [inst_3 : Module ℂ U]
+  (S : ℤ → Submodule ℂ U) (π : U →ₗ[ℂ] V) (J : Fin 3 → ℤ → Module.End ℂ U) (M : Fin 3 → ℤ → Module.End ℂ V),
+  (∀ {h : ℤ}, 0 < h → S h ≤ Submodule.span ℂ {x | ∃ a m y, 0 < m ∧ y ∈ S (h - ↑m) ∧ x = (J a (-↑m)) y}) →
+    (∀ {h : ℤ}, ∀ v ∈ S h, (∀ w ∈ S h, (B.form (π v)) (π w) = 0) → π v = 0) →
+      (∀ (a : Fin 3) (n : ℤ) (x : U), (M a n) (π x) = π ((J a n) x)) →
+        (∀ (a : Fin 3) (n : ℤ) (x y : V), (B.form ((M a n) x)) y = -(B.form x) ((M a (-n)) y)) →
+          ∀ {h : ℤ},
+            0 < h → ∀ {x : V}, x ∈ Submodule.map π (S h) → (∀ (a : Fin 3) (n : ℕ), 0 < n → (M a ↑n) x = 0) → x = 0
+@Atlas28.Connection.current_of_compact : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} (B : W.InvariantForm) (R : VOA.RealStructure W) (F : VOA.GradedFlag W),
+  (∀ (p : ℕ) (n : ℤ), ∀ x ∈ F.piece p n, R.rho x ∈ F.piece p n) →
+    B.Normalized →
+      (∀ (x y : V), (B.form (R.rho x)) (R.rho y) = (starRingEnd ℂ) ((B.form x) y)) →
+        B.IsSymmetric →
+          (∀ (x : V), R.rho (R.rho x) = x) →
+            ∀ (m : ℕ) (M : Fin 3 → ℤ → Module.End ℂ V) (k : ℂ) (κ : Fin 3 → Fin 3 → ℂ),
+              (∀ (a b : Fin 3) (i j : ℤ),
+                  M a i * M b j - M b j * M a i =
+                    ∑ d, Atlas28.Lowest.fabc a b d • M d (i + j) +
+                      if i + j = 0 then (↑i * k * κ a b) • LinearMap.id else 0) →
+                (∀ (a : Fin 3) (n : ℤ) (x : V), R.rho ((M a n) x) = -(M (Atlas28.Lowest.adjointColour a) n) (R.rho x)) →
+                  (∀ (a : Fin 3) (n : ℤ) (x y : V), (B.form ((M a n) x)) y = -(B.form x) ((M a (-n)) y)) →
+                    (∀ (a : Fin 3) (n : ℤ) (p : ℕ) (w : ℤ),
+                        ∀ x ∈ F.piece p w, (M a n) x ∈ F.piece (p + if 0 ≤ n then 0 else 1) (w - n)) →
+                      (∀ (p h : ℕ),
+                          0 < h → ∀ x ∈ F.piece p ↑h, (∀ (a : Fin 3) (n : ℕ), 0 < n → (M a ↑n) x = 0) → x = 0) →
+                        (∀ (p t h : ℕ),
+                            t ≤ h →
+                              ∀ x ∈ F.piece p ↑t,
+                                (Atlas28.Lowest.contraction M h) x =
+                                  (2 / ↑(2 * m + 1) * ↑t) • x + (-1 / 2) • Atlas28.Lowest.casimir M x) →
+                          (∀ (p h : ℕ),
+                              0 < h →
+                                ∀ x ∈ F.piece (p + 1) ↑h,
+                                  x ∉ F.piece p ↑h →
+                                    ∀ (c : ℂ),
+                                      (M 1 0) x = 0 →
+                                        (M 2 0) x = c • x →
+                                          (∀ (a : Fin 3) (n : ℕ), 0 < n → (M a ↑n) x ∈ F.piece p (↑h - ↑n)) →
+                                            ∃ j, c = -(2 * ↑j) ∧ 2 * ↑h < (2 * ↑m + 1) * (↑j * (↑j + 1))) →
+                            (∀ (p h : ℕ),
+                                ∀ x ∈ F.piece (p + 1) ↑h,
+                                  (M 2 0) x ∈ F.piece p ↑h ⊔ Atlas28.currentImages M F.piece p ↑h) →
+                              Atlas28.CurrentData m F.piece (VOA.sesqForm B R) M fun a b i => ↑i * k * κ a b
+@Atlas28.Connection.of_current : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} (B : W.InvariantForm) (R : VOA.RealStructure W) (F : VOA.GradedFlag W),
+  (∀ (p : ℕ) (n : ℤ), ∀ x ∈ F.piece p n, R.rho x ∈ F.piece p n) →
+    B.IsSymmetric →
+      ∀ {m : ℕ} {M : Fin 3 → ℤ → Module.End ℂ V} {z : Fin 3 → Fin 3 → ℤ → ℂ},
+        Atlas28.CurrentData m F.piece (VOA.sesqForm B R) M z → VOA.GradedUnitary B R F
+@Atlas28.Connection.of_graded_unitary : ∀ {V : Type u_1} [inst : AddCommGroup V] [inst_1 : Module ℂ V]
+  {W : VOA.VertexOperatorAlgebra V} (B : W.InvariantForm) (R : VOA.RealStructure W) (F : VOA.GradedFlag W) {q : ℕ},
+  (∀ (h p : ℕ), Atlas28.wordSpan (Atlas28.wordVector W.L W.vacuum) h p = F.piece p ↑h) →
+    ↑(ResearchAtlas.Atlas0028VirasoroGradedUnitarity.centralCharge q) = W.centralCharge →
+      B.Normalized →
+        B.IsSymmetric →
+          VOA.GradedUnitary B R F →
+            ∀ (h p : ℕ),
+              have B' :=
+                ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+                  (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+              (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                    (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                        ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → B' a b = 0) →
+                      ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+                ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                    ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                      (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                          (∀ u ∈ b.support,
+                              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                            B' a b = 0) →
+                        0 < (-1) ^ p * (B' a a).re
+def VOA.GradedUnitary.{u} : {𝒱 : Type u} →
+  [inst : AddCommGroup 𝒱] →
+    [inst_1 : Module ℂ 𝒱] →
+      {W : VOA.VertexOperatorAlgebra 𝒱} → W.InvariantForm → VOA.RealStructure W → VOA.GradedFlag W → Prop :=
+fun {𝒱} [AddCommGroup 𝒱] [Module ℂ 𝒱] {W} B R F =>
+  ∀ (n : ℤ), VOA.GradedUnitaryAt F n (VOA.LiRadical.gradedForm B n) (VOA.gradedSesq B R n)
+def VOA.GradedUnitaryAt.{u} : {𝒱 : Type u} →
+  [inst : AddCommGroup 𝒱] →
+    [inst_1 : Module ℂ 𝒱] →
+      {W : VOA.VertexOperatorAlgebra 𝒱} →
+        VOA.GradedFlag W → (n : ℤ) → LinearMap.BilinForm ℂ ↥(W.grading n) → VOA.SesqForm ↥(W.grading n) → Prop :=
+fun {𝒱} [AddCommGroup 𝒱] [Module ℂ 𝒱] {W} F n β h => VOA.LayerNondegenerate F n β ∧ VOA.LayerPositive F n β h
+def VOA.LayerNondegenerate.{u} : {𝒱 : Type u} →
+  [inst : AddCommGroup 𝒱] →
+    [inst_1 : Module ℂ 𝒱] →
+      {W : VOA.VertexOperatorAlgebra 𝒱} → VOA.GradedFlag W → (n : ℤ) → LinearMap.BilinForm ℂ ↥(W.grading n) → Prop :=
+fun {𝒱} [AddCommGroup 𝒱] [Module ℂ 𝒱] {W} F n β => ∀ (p : ℕ), (β.restrict (F.pieceIn p n)).Nondegenerate
+def VOA.LayerPositive.{u} : {𝒱 : Type u} →
+  [inst : AddCommGroup 𝒱] →
+    [inst_1 : Module ℂ 𝒱] →
+      {W : VOA.VertexOperatorAlgebra 𝒱} →
+        VOA.GradedFlag W → (n : ℤ) → LinearMap.BilinForm ℂ ↥(W.grading n) → VOA.SesqForm ↥(W.grading n) → Prop :=
+fun {𝒱} [AddCommGroup 𝒱] [Module ℂ 𝒱] {W} F n β h => ∀ (p : ℕ), VOA.IsPosOn (VOA.signedForm h p) (F.layer n β p)
+def VOA.GradedFlag.layer.{u} : {𝒱 : Type u} →
+  [inst : AddCommGroup 𝒱] →
+    [inst_1 : Module ℂ 𝒱] →
+      {W : VOA.VertexOperatorAlgebra 𝒱} →
+        VOA.GradedFlag W → (n : ℤ) → LinearMap.BilinForm ℂ ↥(W.grading n) → ℕ → Submodule ℂ ↥(W.grading n) :=
+fun {𝒱} [AddCommGroup 𝒱] [Module ℂ 𝒱] {W} F n β p => F.pieceIn p n ⊓ β.orthogonal (F.pieceLT p n)
+def VOA.IsPosOn.{u_1} : {E : Type u_1} →
+  [inst : AddCommGroup E] → [inst_1 : Module ℂ E] → VOA.SesqForm E → Submodule ℂ E → Prop :=
+fun {E} [AddCommGroup E] [Module ℂ E] h S => ∀ x ∈ S, x ≠ 0 → ∃ r, 0 < r ∧ h.toFun x x = ↑r
+'VOA.isPosOn_layer_zero_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Connection.hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Connection.joint_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Connection.vacuum_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Connection.current_of_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Connection.of_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Connection.real_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Connection.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Connection.of_graded_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]

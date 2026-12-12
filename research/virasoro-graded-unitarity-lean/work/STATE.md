@@ -57,9 +57,15 @@
 ## 04:50 UTC 接续
 
 * [Cyclic.to_vacuum](verification/Cyclic.txt) 04:43:58 已通过，225 行，2.97 秒，含排队 36.06 秒。由任意非零 Virasoro 真空作用构造循环子空间与对偶真空，两者的求值配对足以计算给定递归。只采用该表示的矩阵元等式。未假设该表示简单或幺正。
-* 为在小范围内验收上游接口，[分次型拆分](partition.py)将 `gradedForm` 和 `gradedForm_apply` 原文移入单独文件，`GradedUnitarity` 除改用该导入外仅采用分叉的一处 API 更新。原版的 `InvariantFormRadical`、`GradedUnitarity` 已纳入补充归档，现为 1,191 个原文件和输出树内 111 个未改原文件。全部 1,302 个 SHA-256 和分叉 Git blob 已重核。独立 [Connection](../draft/Atlas28/Connection.lean) 的静态闭包从 49 个上游模块降至 11 个，包括此前验过的 6 个。
+* 为在小范围内验收上游接口，[分次型拆分](partition.py)将 `gradedForm` 和 `gradedForm_apply` 原文移入单独文件，`GradedUnitarity` 除改用该导入外仅采用分叉的一处 API 更新。原版的 `InvariantFormRadical`、`GradedUnitarity` 已纳入补充归档，现为 1,191 个原文件和输出树内 111 个未改原文件。全部 1,302 个 SHA-256 和分叉 Git blob 已重核。独立 [Connection](../output/Atlas28/Connection.lean) 的静态闭包从 49 个上游模块降至 11 个，包括此前验过的 6 个。
 
 ## 04:52 UTC 接续
 
 * 04:50:33 已通过 Fock 入口全部 14 个原版模块。04:51:20 [Exhaustive](../output/Atlas28/Exhaustive.lean) 已无条件证明每步和严格前步的两套测试等价。原题第一条覆盖 $p\ge\lfloor h/2\rfloor$，两条覆盖 $p>\lfloor h/2\rfloor$，均无需奇数或表示假设。[Lean 输出](verification/Exhaustive.txt)含四个实际类型与九条公理列表，包括上游 `Lld_virasoro`、`Lld_vacuum`、`exists_lam`。仅三项标准公理。本轮 7.54 秒，含排队 37.03 秒，最大驻留 1,914,650,624 字节。
 * 本地已逐项编译 17 个证明模块，共 4,997 行，不计原定义、第三方、检查脚本与汇总入口。合并单字结论，两个命题共同尚待覆盖的是 $2\le p\le\lfloor h/2\rfloor$。其中当步非退化仅待 $2\le p<\lfloor h/2\rfloor$，签名需含最后一步。全题路线仍用未截断的转移。没有运行 Comparator。
+
+## 04:58 UTC 接续
+
+* 已核验 [Connection](../output/Atlas28/Connection.lean)，283 行。04:56:51 本轮无警告，6.81 秒，含排队 41.94 秒，最大驻留 1,944,584,192 字节。[打印结果](verification/Connection.txt)列出齐次商核、紧实结构下的流归纳输入、`CurrentData → GradedUnitary` 及 `GradedUnitary →` 原题两项结论的全参数形式。九条传递公理报告均只含标准三项。两箭头各有其余结构前提，见具体打印。核心上游 11 个模块已通过，和 Fock 入口合并计 19 个，其中有 1 个新拆分模块。
+* 默认 [Atlas28](../output/Atlas28.lean) 汇总入口 04:57:52 编译通过，实际 2.39 秒。逐项通过的 18 个本地证明模块 5,280 行。另有两个独立入口 `Atlas28.Exhaustive`、`Atlas28.Connection` 使用精简的上游依赖。未进行整套清洁构建。
+* 全题接续稿在 [Actual](../draft/Atlas28/Actual.lean)、[Joint](../draft/Atlas28/Joint.lean) 与 [Virasoro](../draft/Atlas28/Virasoro.lean) 改为调用已核查的连接引理。所有入口的静态依赖重算成功，完整转移仍需 1,300 个上游原文件。实际商的实例及末端解答均未验收。

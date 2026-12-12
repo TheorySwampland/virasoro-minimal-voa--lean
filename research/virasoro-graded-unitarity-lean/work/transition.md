@@ -46,7 +46,7 @@
 
 ## 仿射归纳的字段与来源
 
-[实际 Lean 打印结果](verification/Affine.txt)中的 `CurrentData` 只对原空间给条件，参数依次是边界指标 $m$、步空间 $R$、第一槽反线性的型 $G$、整数流 $M$、中心项 $z$。以下对应 [Actual.data](../draft/Atlas28/Actual.lean) 的待验实例化。实际分层结论在 `all_weights` 中由这些字段推出。
+[实际 Lean 打印结果](verification/Affine.txt)中的 `CurrentData` 只对原空间给条件，参数依次是边界指标 $m$、步空间 $R$、第一槽反线性的型 $G$、整数流 $M$、中心项 $z$。在 [Connection](../output/Atlas28/Connection.lean) 中，`current_of_compact` 负责流代数、伴随、分次和真空，`of_current` 负责到上游分级幺正性的提升，`of_graded_unitary` 负责从 Virasoro 端返回原测试。见[实际类型](verification/Connection.txt)。以下对应 [Actual.data](../draft/Atlas28/Actual.lean) 的待验实例化。实际分层结论在 `all_weights` 中由这些字段推出。
 
 | 字段 | 模型来源及使用处 |
 | --- | --- |

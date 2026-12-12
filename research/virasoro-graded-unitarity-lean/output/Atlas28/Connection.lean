@@ -1,3 +1,9 @@
+/-
+The span induction in joint_kernel adapts LeanVOA faedf8eb,
+VOA/Examples/AffineSl2BelowCriticalNoWall.lean, lines 151–162.
+Copyright (c) 2026 Fedor K. Popov. All rights reserved.
+Released under the Apache 2.0 license (see input/leanvoa/LICENSE).
+-/
 import Atlas28.Affine
 import Atlas28.Bridge
 import VOA.Core.GradedUnitarity
@@ -60,6 +66,35 @@ theorem vacuum_pos (hn : B.Normalized) (x : V) (hx : x ∈ F.piece 0 0) (hne : x
 
 variable (hflag : ∀ p n, ∀ x ∈ F.piece p n, R.rho x ∈ F.piece p n)
 
+/-- The nonnegative modes on a quotient have trivial joint positive
+kernel in positive degree, by the homogeneous radical criterion. -/
+theorem joint_kernel {U : Type*} [AddCommGroup U] [Module ℂ U]
+    (S : ℤ → Submodule ℂ U) (π : U →ₗ[ℂ] V)
+    (J : Fin 3 → ℤ → Module.End ℂ U) (M : Fin 3 → ℤ → Module.End ℂ V)
+    (creation : ∀ {h : ℤ}, 0 < h → S h ≤ Submodule.span ℂ
+      {x | ∃ (a : Fin 3) (m : ℕ) (y : U), 0 < m ∧
+        y ∈ S (h-m) ∧ x = J a (-(m : ℤ)) y})
+    (radical : ∀ {h : ℤ}, ∀ v ∈ S h, (∀ w ∈ S h, B.form (π v) (π w) = 0) → π v = 0)
+    (intertwine : ∀ a n x, M a n (π x) = π (J a n x))
+    (adj : ∀ a (n : ℤ) x y, B.form (M a n x) y = -B.form x (M a (-n) y))
+    {h : ℤ} (hh : 0 < h) {x : V} (hx : x ∈ (S h).map π)
+    (hkill : ∀ a (n : ℕ), 0 < n → M a n x = 0) : x = 0 := by
+  obtain ⟨v, hv, rfl⟩ := Submodule.mem_map.mp hx
+  apply radical v hv
+  intro y hy
+  have hspan := creation hh hy
+  clear hy
+  induction hspan using Submodule.span_induction with
+  | mem z hz =>
+    obtain ⟨a, n, w, hn, _, rfl⟩ := hz
+    rw [← intertwine]
+    have he := adj a n (π v) (π w)
+    rw [hkill a n hn, map_zero, LinearMap.zero_apply, eq_neg_iff_add_eq_zero, zero_add] at he
+    exact he
+  | zero => rw [map_zero, map_zero]
+  | add a b _ _ ha hb => rw [map_add, map_add, ha, hb, add_zero]
+  | smul c a _ ha => rw [map_smul, map_smul, ha, smul_zero]
+
 section Affine
 
 include hflag
@@ -108,6 +143,60 @@ theorem of_current (hsym : B.IsSymmetric)
   have h := C.all_weights n
   exact ⟨nondegenerate B R F hflag hsym n h.1, positive B R F hflag C.herm n h.2⟩
 
+/-- The affine field identities in the upstream conventions suffice for
+the induction. The bracket has an operator-valued central term, while
+the two minus signs in compact conjugation and adjunction cancel. -/
+theorem current_of_compact (hB : B.Normalized)
+    (hconj : ∀ x y, B.form (R.rho x) (R.rho y) = (starRingEnd ℂ) (B.form x y))
+    (hsym : B.IsSymmetric) (hsq : ∀ x, R.rho (R.rho x) = x)
+    (m : ℕ) (M : Fin 3 → ℤ → Module.End ℂ V) (k : ℂ) (κ : Fin 3 → Fin 3 → ℂ)
+    (law : ∀ a b (i j : ℤ), M a i * M b j - M b j * M a i =
+      (∑ d, Lowest.fabc a b d • M d (i+j)) +
+        if i+j = 0 then ((i : ℂ)*k*κ a b) • LinearMap.id else 0)
+    (realMode : ∀ a (n : ℤ) x, R.rho (M a n x) = -M (Lowest.adjointColour a) n (R.rho x))
+    (adj : ∀ a (n : ℤ) x y, B.form (M a n x) y = -B.form x (M a (-n) y))
+    (shift : ∀ a (n : ℤ) p w, ∀ x ∈ F.piece p w,
+      M a n x ∈ F.piece (p + if 0 ≤ n then 0 else 1) (w-n))
+    (joint : ∀ p (h : ℕ), 0 < h → ∀ x ∈ F.piece p h,
+      (∀ a (n : ℕ), 0 < n → M a n x = 0) → x = 0)
+    (sugawara : ∀ p (t h : ℕ), t ≤ h → ∀ x ∈ F.piece p t, Lowest.contraction M h x =
+      (2 / ((2 * m + 1 : ℕ) : ℂ) * t) • x + (-1 / 2 : ℂ) • Lowest.casimir M x)
+    (socle : ∀ p (h : ℕ), 0 < h → ∀ x ∈ F.piece (p+1) h, x ∉ F.piece p h →
+      ∀ c : ℂ, M 1 0 x = 0 → M 2 0 x = c • x →
+      (∀ a (n : ℕ), 0 < n → M a n x ∈ F.piece p ((h : ℤ)-n)) →
+      ∃ j : ℕ, c = -(2 * (j : ℂ)) ∧
+        2 * (h : ℝ) < (2 * (m : ℝ) + 1) * (j * ((j : ℝ) + 1)))
+    (horizontal : ∀ p (h : ℕ), ∀ x ∈ F.piece (p+1) h,
+      M 2 0 x ∈ F.piece p h ⊔ currentImages M F.piece p h) :
+    CurrentData m F.piece (sesqForm B R) M (fun a b i => (i : ℂ)*k*κ a b) where
+  herm := hermitian B R hconj hsym hsq
+  finite := finite F
+  mono _ _ n := F.mono n
+  orth := orth B R F hflag
+  neg := negative F
+  zero_step := F.bot
+  vacuum_eq := vacuum_eq F
+  vacuum_pos := vacuum_pos B R F hB
+  law := by
+    intro a b i j x
+    have he := LinearMap.congr_fun (law a b i j) x
+    by_cases hz : i+j = 0 <;>
+      simpa only [hz, ite_true, ite_false, LinearMap.sub_apply, mul_apply_eq_comp,
+        LinearMap.add_apply, LinearMap.sum_apply, LinearMap.smul_apply,
+        LinearMap.id_apply, LinearMap.zero_apply] using he
+  central := by intro a b; simp
+  adj a n x y := by
+    rw [sesqForm_apply, sesqForm_apply, realMode, map_neg, LinearMap.neg_apply, adj, neg_neg]
+  preserve a n hn p w x hx := by
+    simpa only [ite_eq_left hn, add_zero] using shift a n p w x hx
+  raise a n hn p w x hx := by
+    have he : ¬ (0 : ℤ) ≤ -(n : ℤ) := by omega
+    simpa only [ite_eq_right he, sub_neg_eq_add] using shift a (-(n : ℤ)) p w x hx
+  joint := joint
+  sugawara := sugawara
+  socle := socle
+  horizontal_image := horizontal
+
 end Affine
 
 variable {q : ℕ}
@@ -140,9 +229,8 @@ theorem sign (hsym : B.IsSymmetric) {p : ℕ}
   let z : W.grading h := ⟨x, F.le_grading i h hx⟩
   have hz : z ∈ F.layer h (LiRadical.gradedForm B h) i := by
     refine ⟨hx, ?_⟩
-    rw [LinearMap.BilinForm.mem_orthogonal_iff]
+    change ∀ y ∈ F.pieceLT i h, B.form (y : V) x = 0
     intro y hy
-    change B.form (y : V) x = 0
     rw [hsym (y : V) x]
     cases i with
     | zero =>
@@ -174,10 +262,21 @@ theorem of_graded_unitary (hc : (centralCharge q : ℂ) = W.centralCharge)
 end Atlas28.Connection
 end
 
+#check @Atlas28.Connection.joint_kernel
+#check @Atlas28.Connection.current_of_compact
 #check @Atlas28.Connection.of_current
 #check @Atlas28.Connection.of_graded_unitary
+#print VOA.GradedUnitary
+#print VOA.GradedUnitaryAt
+#print VOA.LayerNondegenerate
+#print VOA.LayerPositive
+#print VOA.GradedFlag.layer
+#print VOA.IsPosOn
+#print axioms VOA.isPosOn_layer_zero_vacuum
 #print axioms Atlas28.Connection.hermitian
+#print axioms Atlas28.Connection.joint_kernel
 #print axioms Atlas28.Connection.vacuum_pos
+#print axioms Atlas28.Connection.current_of_compact
 #print axioms Atlas28.Connection.of_current
 #print axioms Atlas28.Connection.real_vacuum
 #print axioms Atlas28.Connection.sign

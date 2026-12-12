@@ -6,7 +6,7 @@
 
 1. [Solution.lean](Solution.lean) 保留固定题面中的定理名、参数和结论。解答不导入题面，也不使用其占位。它调用 [from_affine](Atlas28/Transfer.lean) 和 [affine_input](Atlas28/Actual.lean)。
 2. [Transfer](Atlas28/Transfer.lean) 的转移定理取指标 $t$，上下游各自的真实索引为 $m=t+1$ 和 $Q=2t+5$。[Virasoro](Atlas28/Virasoro.lean) 对应字、商、实结构和两个平面测试。另有[长度二核对入口](Atlas28/ThroughTwo.lean)，从全题依赖中分离。
-3. [Actual](Atlas28/Actual.lean) 中的 `data` 是唯一将具体边界模型接到 [CurrentData](../output/Atlas28/Affine.lean) 的地方。交叉核对 [Joint](Atlas28/Joint.lean)、[Sugawara](Atlas28/Sugawara.lean)、[Horizontal](Atlas28/Horizontal.lean) 和 [Spectrum](Atlas28/Spectrum.lean)。`kAct` 是流的中心项指标，`kA` 是载体的指标，二者的等式在上游 `CosetLevels.kAct_eq`。
+3. [Actual](Atlas28/Actual.lean) 中的 `data` 是唯一将具体边界模型接到 [CurrentData](../output/Atlas28/Affine.lean) 的地方。实际类型见[已核验的连接](../work/verification/Connection.txt)，其中 `current_of_compact` 包含对紧共轭、流代数及步移的统一处理。交叉核对 [Joint](Atlas28/Joint.lean)、[Sugawara](Atlas28/Sugawara.lean)、[Horizontal](Atlas28/Horizontal.lean) 和 [Spectrum](Atlas28/Spectrum.lean)。`kAct` 是流的中心项指标，`kA` 是载体的指标，二者的等式在上游 `CosetLevels.kAct_eq`。
 4. [Affine](../output/Atlas28/Affine.lean) 把低权归纳、[有界投影](../output/Atlas28/Affine.lean)和[最低权符号](../output/Atlas28/Projected.lean)结合。分次商仅在保层能量为零时使用。降层能量为零时，[零模像](../output/Atlas28/Affine.lean)与伴随已足够。
 5. [平方和](square/interface.md)与[论文映射](../work/transition.md)列出更细的对应。抽象模块只需要 mathlib。先核查独立输入 [Height](../output/Atlas28/Height.lean)、[SugawaraSum](../output/Atlas28/SugawaraSum.lean)、[水平作用引理](../output/Atlas28/Affine.lean)，再核实 [CurrentData.all_weights](../output/Atlas28/Affine.lean) 的传递公理和全体字段。实际模型的定号需要所有字段的证明。
 

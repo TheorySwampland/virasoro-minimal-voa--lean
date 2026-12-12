@@ -1,4 +1,4 @@
-import Atlas28.Bridge
+import Atlas28.Connection
 import VOA.Examples.VirasoroLengthTwoBoundary
 
 /-!
@@ -65,19 +65,8 @@ theorem span_eq (c : ℂ) (h p : ℕ) :
 
 theorem real_vacuum {q : ℕ} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
     (R : RealStructure (virasoroSimple c)) :
-    RealVacuum q (virasoroSimple c).L (virasoroSimple c).vacuum (Bsimp c).form R.rho where
-  normalized := Bsimp_normalized c
-  kill m hm := ((virasoroSimple c).creation (virasoroSimple c).conformalVector).2
-    (m+1) (by omega)
-  adj := (Bsimp c).virasoro_adj
-  rel m n := by
-    rw [hc]
-    exact (virasoroSimple c).L_virasoro m n
-  translate := ((virasoroSimple c).creation (virasoroSimple c).conformalVector).2
-    (-1+1) (by omega)
-  antilinear := R.antilinear
-  vacuum := R.map_vacuum
-  mode := R.rho_L
+    RealVacuum q (virasoroSimple c).L (virasoroSimple c).vacuum (Bsimp c).form R.rho :=
+  Connection.real_vacuum (Bsimp c) R hc (Bsimp_normalized c)
 
 /-- The full homogeneous radial kernel agrees with vanishing in the quotient.
 This equivalence does not use any graded positivity. -/
@@ -101,32 +90,8 @@ theorem sign {c : ℂ} {p : ℕ} (R : RealStructure (virasoroSimple c))
     (hp : ∀ (h i : ℕ), i ≤ p →
       IsPosOn (signedForm (gradedSesq (Bsimp c) R (h : ℤ)) i)
         ((virGradedFlag c).layer h (LiRadical.gradedForm (Bsimp c) h) i)) :
-    RadialSign (wordSpan (words c)) (Bsimp c).form R.rho p := by
-  intro h i hi x hx hn ho
-  rw [span_eq] at hx
-  let z : (virasoroSimple c).grading h := ⟨x, goodFil_le_grading c i _ hx⟩
-  have hz : z ∈ (virGradedFlag c).layer h (LiRadical.gradedForm (Bsimp c) h) i := by
-    refine ⟨hx, ?_⟩
-    rw [LinearMap.BilinForm.mem_orthogonal_iff]
-    intro y hy
-    change (Bsimp c).form (y : Space c) x = 0
-    rw [Bsimp_isSymmetric c (y : Space c) x]
-    cases i with
-    | zero =>
-      rw [GradedFlag.pieceLT_zero, Submodule.mem_bot] at hy
-      rw [hy]
-      exact map_zero _
-    | succ i =>
-      apply ho i (Nat.lt_succ_self _)
-      rw [span_eq]
-      exact hy
-  obtain ⟨r, hr, hrz⟩ := hp h i hi z hz (fun he => hn (congrArg Subtype.val he))
-  change (-1 : ℂ)^i * (Bsimp c).form (R.rho x) x = (r : ℂ) at hrz
-  rw [Bsimp_isSymmetric c (R.rho x) x] at hrz
-  have he := congrArg Complex.re hrz
-  rw [show (-1 : ℂ)^i = (((-1 : ℝ)^i : ℝ) : ℂ) by simp only [Complex.ofReal_pow, Complex.ofReal_neg, Complex.ofReal_one],
-      Complex.re_ofReal_mul, Complex.ofReal_re] at he
-  exact he.symm ▸ hr
+    RadialSign (wordSpan (words c)) (Bsimp c).form R.rho p :=
+  Connection.sign (Bsimp c) R (virGradedFlag c) (span_eq c) (Bsimp_isSymmetric c) hp
 
 theorem of_graded_unitary {q : ℕ} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
     (R : RealStructure (virasoroSimple c)) (hg : VirGradedUnitary c R) (h p : ℕ) :
@@ -135,7 +100,8 @@ theorem of_graded_unitary {q : ℕ} {c : ℂ} (hc : (centralCharge q : ℂ) = c)
     (∀ a : State, InStep h p a → ¬ NullAt q h a →
       (∀ b : State, (∀ u ∈ b.support, weight u = h ∧ u.length < p) → B a b = 0) →
       0 < (-1 : ℝ) ^ p * (B a a).re) :=
-  (real_vacuum hc R).of_radial h p (sign R fun n i _ => (hg n).2 i)
+  Connection.of_graded_unitary (Bsimp c) R (virGradedFlag c) (span_eq c)
+    hc (Bsimp_normalized c) (Bsimp_isSymmetric c) hg h p
 
 theorem central_eq (n : ℕ) : (centralCharge (2*n+1) : ℂ) = boundaryCharge n := by
   unfold boundaryCharge
