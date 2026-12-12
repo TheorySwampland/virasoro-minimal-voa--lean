@@ -1,0 +1,43 @@
+def Atlas28.Gordon.Fits : ℕ → ℕ → ℕ → Prop :=
+fun n h p => ∀ (s : ℕ), 2 * p * (s + 1) ≤ h + n * s * (s + 1)
+@Atlas28.Gordon.energy : ∀ {n : ℕ} (w : List ℕ),
+  VOA.TwoSeriesCharacter.GordonGood n w → Atlas28.Gordon.Fits n (VOA.VirModule.energyVir w) w.length
+Atlas28.Gordon.full_test : ∀ (n h p : ℕ),
+  ¬Atlas28.Gordon.Fits n h (p + 1) →
+    ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+      (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b →
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+                (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry (2 * n + 3) h) a b =
+              0) ↔
+        ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt (2 * n + 3) h a
+Atlas28.Gordon.quadratic : ∀ (q : ℕ),
+  5 ≤ q →
+    Odd q →
+      ∀ (h p : ℕ),
+        (q - 3) / 2 * h < p * (p + (q - 3) / 2) →
+          have B :=
+            ResearchAtlas.Atlas0028VirasoroGradedUnitarity.pairing
+              (ResearchAtlas.Atlas0028VirasoroGradedUnitarity.planeEntry q h);
+          (∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                    ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p b → B a b = 0) →
+                  ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a) ∧
+            ∀ (a : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+              ResearchAtlas.Atlas0028VirasoroGradedUnitarity.InStep h p a →
+                ¬ResearchAtlas.Atlas0028VirasoroGradedUnitarity.NullAt q h a →
+                  (∀ (b : ResearchAtlas.Atlas0028VirasoroGradedUnitarity.State),
+                      (∀ u ∈ b.support,
+                          ResearchAtlas.Atlas0028VirasoroGradedUnitarity.weight u = h ∧ List.length u < p) →
+                        B a b = 0) →
+                    0 < (-1) ^ p * (B a a).re
+'VOA.VirModule.bsaSource_mem_maxIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeries.twoSeries_hasJetRelations_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VOA.TwoSeriesCharacter.goodFil_eq_gordonSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Gordon.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Gordon.Fits.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Gordon.exhausted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Gordon.full_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Gordon.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas28.Gordon.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]

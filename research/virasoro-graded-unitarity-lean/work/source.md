@@ -1,6 +1,6 @@
 # 上游声明索引
 
-各节名对应本单元的 Lean 模块。链接逐条指向 Fedor K. Popov 与 Leonardo Rastelli 的 [LeanVOA v1.1 固定源码](https://github.com/Fedor-Popov/Lean_VOA/tree/faedf8eb9e3fe275d3ac09e645aac694e496e965)，行号按原文件计算。共 225 个声明位置，包括目标定义、证明使用的引理及需要核对的上游数据。当前是否编译过相应声明，请查[模块范围](verification/scope.tsv)及[状态](STATE.md)。源码中有开放问题的旧注释，实际使用的前提以定理类型为准。
+各节名对应本单元的 Lean 模块。链接逐条指向 Fedor K. Popov 与 Leonardo Rastelli 的 [LeanVOA v1.1 固定源码](https://github.com/Fedor-Popov/Lean_VOA/tree/faedf8eb9e3fe275d3ac09e645aac694e496e965)，行号按原文件计算。共 236 个声明位置，包括目标定义、证明使用的引理及需要核对的上游数据。当前是否编译过相应声明，请查[模块范围](verification/scope.tsv)及[状态](STATE.md)。源码中有开放问题的旧注释，实际使用的前提以定理类型为准。
 
 * [输入与归属](../input/README.md)记录原版及兼容分叉的区别、许可和具体源码差分。
 * [本地证明对照](transition.md)说明每组声明的用途，特别是实际单商的秩界不需要仿射幺正性，最终转移则需要。
@@ -107,6 +107,16 @@
 ## Top
 
 * `QuasiPrimaryDecomp` 的 [`L1_Lneg1_grading`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/QuasiPrimaryDecomp.lean#L53)
+
+## Gordon
+
+* `VirasoroSingularGram` 的 [`Lop_positive_eq_zero_of_one_two`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroSingularGram.lean#L25)、[`singular_mem_maxIdeal`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroSingularGram.lean#L95)
+* `VirasoroBSARecursion` 的 [`bsaSource_mem_maxIdeal`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroBSARecursion.lean#L336)
+* `TwoSeriesCharacterLeading` 的 [`HasJetRelations`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterLeading.lean#L270)、[`twoSeries_hasJetRelations`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterLeading.lean#L302)
+* `TwoSeriesCharacterSpanning` 的 [`GordonGood`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterSpanning.lean#L103)、[`goodFil_eq_gordonSpan`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterSpanning.lean#L397)
+* `TwoSeriesCharacterReduction` 的 [`goodFil_top'`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterReduction.lean#L181)、[`goodFil_eq_span_gFamily`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterReduction.lean#L127)
+* `TwoSeriesCharacterEndpoint` 的 [`twoSeries_hasJetRelations_all`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterEndpoint.lean#L67)
+* `TwoSeriesCharacterAGCombinatorics` 的 [`gordonGood_tail`](https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesCharacterAGCombinatorics.lean#L33)
 
 ## Link
 

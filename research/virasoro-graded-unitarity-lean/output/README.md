@@ -7,6 +7,7 @@
 | 模块 | 结论与检验 |
 | --- | --- |
 | [Link](Atlas28/Link.lean) | [从两项上游输入到原结论](../work/verification/Link.txt)，固定 `twoSeriesLevels (t+1)`，包含指标一。尚需证成秩界与陪集转移。 |
+| [Gordon](Atlas28/Gordon.lean) | [统一长度界](../work/verification/Gordon.txt)给出所有奇数 $q=2n+3\ge5$ 在 $nh<p(p+n)$ 及更精细的分段界下的原题结论。 |
 | [Poincare](Atlas28/Poincare.lean) | [射流理想的 Poincaré 引理](../work/verification/Poincare.txt)对所有正指标和任意截断、次数、权成立。 |
 | [Arrangement](Atlas28/Arrangement.lean) | [全指标排列理想包含](../work/verification/Arrangement.txt)包含零变量，不限制多项式次数和截断。 |
 | [Six](Atlas28/Six.lean) | [权至七的原结论](../work/verification/Six.txt)覆盖所有奇数 $q\ge5$、任意步，含行列式为零的两个边界值。 |

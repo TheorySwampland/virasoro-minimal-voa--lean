@@ -20,6 +20,7 @@
 | `current` | [Rank](../output/Atlas28/Rank.lean) 和 [AffineStep](../output/Atlas28/AffineStep.lean) | 80 个上游文件，与短入口共用 54 项，净增 26 项。给定紧实结构的流作用与奇异符号秩界时在实际仿射商上完成归纳 |
 | `conjugation` | [Conjugation](../output/Atlas28/Conjugation.lean) | 82 个上游文件。额外两件为真空模泛性质与流实现。实非临界等级上的紧共轭及其向商的下降 |
 | `link` | [Link](../output/Atlas28/Link.lean) | 143 个上游文件，实际参数、两个简单商、两个实结构、奇异秩和转移的完整合成 |
+| `gordon` | [Gordon](../output/Atlas28/Gordon.lean) | 124 个上游模块，实际商的字长上界，给出超过此界时的两条原题结论 |
 | `jet` | [Poincare](../output/Atlas28/Poincare.lean) | 9 个上游文件，全指标、全次数的射流理想 Poincaré 引理 |
 | `arrangement` | [Arrangement](../output/Atlas28/Arrangement.lean) | 4 个上游文件，包含零变量和所有正指标的排列理想定理 |
 | `six` | [Six](../output/Atlas28/Six.lean) | 116 个上游文件，长度二及稳定步外另核验至权七，全部参数与步 |
@@ -49,18 +50,21 @@
 * [levels.py](levels.py) 移出九条边界算术声明，让两系列数值参数的证明无需导入奇异向量的构造。后者仍经同一文件取得这些声明。
 * [arrangement.py](arrangement.py) 按原命名空间复原排列理想的定义和一般证明。其余引用同一组定义。略去单独的指标二例子。新增的 [Jet.all](verification/Arrangement.txt) 在指标一同时处理正变量数和零变量数。
 * [jet.py](jet.py) 从六个模块逐字移出两系列的多项式声明，用准确的导入重建射流商环，保留所有正指标的极化论证。主程序以同一份奇异谱同时调用 `rank_le` 和 `twoSeries_gradedUnitary_of_socleSpectrum`。相应可略去按次数分区的输入和另依赖最大生成元假设的端点。原版树和未缩减的兼容树将 `Arrangement` 的多项式导入名还原为原版的 `TwoSeriesGenIncl`，证明正文保持不变。
+* [character.py](character.py) 将奇异向量属于极大理想的证明与行列式估计分开。Benoit–Saint-Aubin 递推直接导入分拆基，Gordon 张成直接导入 GetD，证明正文保留。
 * 保留短入口的分次型拆分和 `VirasoroSelfDual` 的两个引理，复用共同部分。长度二专用的两个文件不在全题调用路径中。
 * `AffineSl2BoundaryMainTheorems` 只取第一命名空间，保留上下界和全部特征标等式，直接导入它们使用的 `AffineSl2BoundaryVacuumCharacter`。略去后面的泊松等价。
 * `AffineSl2BoundaryMaximalIdeal` 中的 `exists_positiveCurrentSingular_of_currentStable` 原声明和商中的权一证明不变。改用已编译的 [current_bottom](verification/Bottom.txt) 选最低权，免除通过普通模与 Zhu 代数的构造。具体调用未验收。
 * `Classification/COne/Inputs` 保留 `vacuumSeries`、`eulerSeries`、`IVirasoro` 三个定义的全文及其必需的权与特征标定义，略去格点和模数据分类分支。`IVirasoro` 仍是命题的定义，未把其成立加入前提。
 
-`uv run --no-project python work/reuse.py` 逐项核对短入口与兼容版全题的源码及其传递导入。以 `--narrow` 切换到缩减候选，`--record` 写出[基线](verification/reuse.tsv)和[缩减版](verification/reuse-narrow.tsv)对应的表。兼容版 1,300 项、370,291 行，短入口中 93 项字节和依赖相同。缩减候选直接使用全参数射流引理后共 1,091 项、306,748 行。包括独立入口所用的 153 个已验上游文件，静态新增范围为 938 项。此数是源文件级比较结果。实际对象还须逐个检查来源、工具链、选项、依赖和本机编译记录。未启动整树重放。
+`uv run --no-project python work/reuse.py` 逐项核对短入口与兼容版全题的源码及其传递导入。以 `--narrow` 切换到缩减候选，`--record` 写出[基线](verification/reuse.tsv)和[缩减版](verification/reuse-narrow.tsv)对应的表。兼容版 1,300 项、370,291 行，短入口中 93 项字节和依赖相同。缩减候选分离奇异根引理后共 1,092 项、306,771 行。包括独立入口所用的 162 个已验上游文件，静态新增范围为 930 项。此数是源文件级比较结果。实际对象还须逐个检查来源、工具链、选项、依赖和本机编译记录。未启动整树重放。
 
 ## 编译
 
 已有共享缓存时，在原单元用 `uv run --no-project python work/serial.py <module>` 检查一个源模块，如 `Atlas28.Bridge`。该脚本只将锁和低优先级前缀加在实际 Lean 命令上，禁止再套锁。用 `--draft` 时读取 `draft/`，把 olean 放在独立的 `draft/.lake/`，不会加入已验收模块的搜索路径。`Audit` 指向[部分结论检查](Audit.lean)，`Audit --draft` 指向[未来的整题检查](../draft/Audit.lean)。每次退出都记录排队加运行秒数、实际命令墙钟秒数、CPU 和内存，临时日志在 `work/cache/`。
 
 本机窗口内用 `uv run --no-project python work/segment.py 0` 只核对净余范围。正整数表示本次小段实际尝试的模块数。在每个模块前检查共享队列，发现占用即退出，模块由 `serial.py` 各自持锁。默认只接受原 114 项及单独拆出的 `GradedForm`。该范围已通过后才可用 `uv run --no-project python work/prepare_current.py --install` 补齐允许的[额外 26 项](current.txt)，再用 `work/segment.py <数目> --current` 同样逐项核验。这两个入口均不会扩展到全题转移。原 `VirasoroSelfDual` 的删节来自 [trim.py](trim.py)，兼容修订来自 [port_two.py](port_two.py)，两条分次型声明的原文抽取见 [partition.py](partition.py)。未经窗口安排，不得把单模块命令串成整批重放。
+
+[window.py](window.py) 只核验已选定的[全称传递模块](window.txt)。传参数 0 只看范围，传 1 至 5 请求一次短段。每条命令单独排队，遇到占用即退出，失败后不自动重试。名单及该窗口历史尝试合计不得超过 100 个不同的上游模块。
 
 在恢复的独立源码树中，常规环境下用 `lake build` 构建其入口，用 `lake env lean -j1 Audit.lean` 复核已附的审计入口。大规模依赖或复跑须先按 Owner 调度取得窗口，本机应按 `order.txt` 每次只取一个模块，在各项实际命令上加 [ENTRY](../ENTRY.md) 的前缀，不把全工程放在同一次持锁中。带缓存的直接 Lean 验收与从清洁源码重建分别记录。
 

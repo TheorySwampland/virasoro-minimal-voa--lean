@@ -4,7 +4,7 @@
 
 ## 当前入口
 
-* 固定题面和全题候选见 [ENTRY](../ENTRY.md) 与 [Solution](../draft/Solution.lean)。锁定工具链上已经证明所有奇数 $q\ge5$ 的 [任意权的两步和稳定步](verification/ThroughTwo.txt) 以及 [权至七的所有步](verification/Six.txt)。两条同时未覆盖的范围为 $h\ge8$ 且 $3\le p\le\lfloor h/2\rfloor$。第一条另已覆盖 $p=\lfloor h/2\rfloor$。
+* 固定题面和全题候选见 [ENTRY](../ENTRY.md) 与 [Solution](../draft/Solution.lean)。锁定工具链上已经证明所有奇数 $q\ge5$ 的 [任意权的两步和稳定步](verification/ThroughTwo.txt) 以及 [权至七的所有步](verification/Six.txt)。另由 [Gordon](verification/Gordon.txt) 证明如下统一范围。令 $q=2n+3$，若某个 $s\ge0$ 满足 $2p(s+1)>h+ns(s+1)$，则两条结论都成立。仅需第一条时可将此判别中的 $p$ 换为 $p+1$。全题尚余的范围满足 $h\ge8$、$3\le p\le\lfloor h/2\rfloor$ 且 $p(p+n)\le nh$。
 * [双向等价](verification/Comparison.txt)把全题与 LeanVOA 的 `VirGradedUnitary` 真正等同。[实准初级判据](verification/Residual.txt)给出等价的符号条件。两者都是归约。
 * [实际仿射商](verification/Conjugation.txt) 已完成紧共轭、商上的流作用和由[奇异秩界](verification/Rank.txt)到所有整数权、所有修正滤过步的分级幺正性。仍需实际取得该秩界并接入上游转移。[恢复说明](README.md)中的 `conjugation`、`current`、`comparison`、`residual`、`six` 使用已逐项核验的源码。[Link](verification/Link.txt) 已通过，恰有秩和转移两项待接。全称转移按最新窗口限额逐项继续，整套重放暂缓。未运行 Comparator。
 
@@ -139,3 +139,9 @@
 
 * [射流 Poincaré 引理](verification/Poincare.txt) 于 07:08:32 通过，7.43 秒，五条公理报告均只含三项标准公理。新增上游五个文件 1,283 行，末次成功轮次合计 27.43 秒。首次极化应用缺少 `sum_div`，补直接导入 `Mathlib.Algebra.BigOperators.Field` 后通过。共享窗口已用 9/100 个不同的上游模块。两组上游合计 2,648 行，末次成功实跑 42.04 秒，计一次失败为 48.30 秒。
 * 已从输入重建 `jet`，上游九项，独立核验使用的 [实参和结论](../output/Atlas28/Poincare.lean) 保留整个商和所有参数。完整基线和兼容基线仍为上游 1,300 项。缩减候选改为直接复用完整奇异谱，静态上游 1,091 项，尚余 938 项。全题没有完成编译或 Comparator 验收。已验 48 个本地文件、9,499 行，扣除三件声明抽取得 45 件、8,670 行。另有 155 个上游模块、60,464 行。
+
+## 07:17 UTC 接续
+
+* [Gordon](verification/Gordon.txt) 于 07:16:34 在原题锁定版一次通过，156 行，实耗 2.31 秒，驻留峰值 1,976,369,152 字节。包括奇异向量入根、全参数射流关系和张成定理的九项公理查询，均只含标准三项。覆盖范围见页首。
+* [窗口](window.txt) 第二组九个上游模块共 2,450 行。十一轮实际命令合计 58.40 秒，含队列 58.59 秒，最大驻留 2,018,705,408 字节。先后恢复 `VirasoroPartitionBasis` 和 `Mathlib.Data.List.GetD` 两个直接导入后全部通过。当前已用 18/100 个不同的上游模块，均在缩减版全题闭包内。静态余量 930 个。
+* 已验 49 个本地 Lean 文件、9,655 行，扣除三件声明抽取得 46 件、8,826 行。另有 164 个上游文件、62,914 行。已恢复 `gordon` 与缩减全题源码。尚无整题编译和 Comparator 结论。

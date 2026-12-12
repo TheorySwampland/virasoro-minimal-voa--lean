@@ -139,3 +139,7 @@ $$
 [已验的射流结论](verification/Poincare.txt)中，$J_n$ 由 $(\sum_{i\ge0}T_i z^i)^n$ 的全部系数生成。固定次数 $k$ 和权 $E$，每个 $T_i$ 的权为 $i+1$。若所有 $i\ge N$ 的偏导属于 $J_n$，则 $F$ 在商环中等于同次数同权且全部下标小于 $N$ 的单项式的线性组合。这里 $n\ge1$，而 $N,k,E$ 可以为零。直接调用 Popov 的极化引理，配合 [Jet.all](verification/Arrangement.txt)，无需拆分次数范围。
 
 [谱构造稿](../draft/Atlas28/Spectrum.lean) 将此结果限制至模型所需的范围，尚需严格模型、特征标和切片检测。[仿射入口](../draft/Atlas28/Actual.lean) 在 `rank_input` 中只使用奇异秩不等式，`transfer_input` 则把同一份完整谱和实结构已校准的仿射结论交给 `twoSeries_gradedUnitary_of_socleSpectrum`。这个转移仍需要谱中的横截性。
+
+## 商中的统一长度界
+
+在 $q=2n+3$ 处，上游奇异向量递推给出全部射流关系，进而可用满足 $w_i\ge w_{i+n}+2$ 的有序字张成实际商。由 $i+ns<p$ 得 $w_i\ge2s$。[Gordon.energy](verification/Gordon.txt) 对 $s$ 与字递归，证明 $2p(s+1)\le h+ns(s+1)$。取 $s=\lfloor p/n\rfloor$，利用 $(p-ns)(n(s+1)-p)\ge0$ 得 $p(p+n)\le nh$。若任一必要不等式失效，严格前步已经张成整个同权商。[full_test](verification/Gordon.txt) 将此等式用于原题平面测试，对任意第一槽代表元都与同权全径向零测试等价。原题第二条在这个范围没有非零层向量。此处只使用张成上界。
