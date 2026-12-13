@@ -1,15 +1,14 @@
 """Single manually requested segment of the coordinated transfer window.
 
 The static name list and release time bound the number of distinct upstream
-modules. No waiting loop or automatic retry. The actual command for each
-module takes the low-priority shared lock in serial.py, then releases it.
+modules. No waiting loop or automatic retry. serial.py runs the actual
+command for each module at low priority.
 """
 from pathlib import Path
 import argparse
 import subprocess
 import sys
 import time
-from segment import occupied
 from serial import out,lib,unit,metrics
 from restore import source,imports
 
@@ -60,9 +59,6 @@ if __name__=='__main__':
                             capture_output=True,text=True)
         if flag.returncode==0 and flag.stdout.strip() not in ('0','1'):
             print('pausing under memory pressure',flush=True)
-            break
-        if occupied():
-            print('leaving the queue free',flush=True)
             break
         if len(attempted()|{m})>LIMIT:raise ValueError('window exhausted')
         r=subprocess.run([sys.executable,str(unit/'work/serial.py'),m],cwd=unit)

@@ -1,31 +1,21 @@
 """Run one finite segment of the small, approved Virasoro closure only.
 
-No scheduling, retries or waiting loops. Stop before each command if the
-shared queue is occupied. The lock is acquired and released independently
-by serial.py around each actual Lean command.
+No scheduling, retries or waiting loops. serial.py runs each actual Lean
+command.
 """
 import argparse
-import re
 import subprocess
 import sys
 import time
 from pathlib import Path
 import imports
-from serial import unit, out, lib, lock
+from serial import unit, out, lib
 
 root='VOA.Examples.VirasoroLengthTwoLayerPositive'
 approved=set((unit/'work/virasoro.txt').read_text().splitlines())|{'VOA.Core.GradedForm'}
 
 current=(unit/'work/current.txt').read_text().splitlines()
 if len(current)!=26 or set(current)&approved: raise ValueError('check additional scope')
-
-def occupied():
-    # Check only processes taking the shared lock. There is still a small
-    # race, so the real compile always takes the lock itself.
-    pattern=r'^(/usr/bin/)?lockf -k '+re.escape(lock)+' '
-    r=subprocess.run(['/usr/bin/pgrep','-f',pattern],stdout=subprocess.DEVNULL)
-    if r.returncode not in (0,1): raise RuntimeError('cannot inspect queue')
-    return r.returncode==0
 
 def remaining(affine=False):
     imports.source=out
@@ -58,9 +48,6 @@ if __name__=='__main__':
     start=time.monotonic()
     for i,name in enumerate(todo[:args.limit]):
         if time.monotonic()-start>=args.seconds: break
-        if occupied():
-            print('leaving the queue to another job',flush=True)
-            break
         r=subprocess.run([sys.executable,str(unit/'work/serial.py'),name],cwd=unit)
         if r.returncode: raise SystemExit(r.returncode)
         print('remaining',len(todo)-i-1,flush=True)

@@ -53,7 +53,7 @@
 
 ## 依赖和归属
 
-[工具链](lean-toolchain)固定 Lean 4.37.0-rc1，[Lake 锁文件](lake-manifest.json)固定 mathlib 31ce06ea 和传递依赖。独立重建、选择共享缓存和单队列约束见[恢复说明](../work/README.md)。纯 mathlib 部分的默认入口不需要编译下方保留的整个上游目录。
+[工具链](lean-toolchain)固定 Lean 4.37.0-rc1，[Lake 锁文件](lake-manifest.json)固定 mathlib 31ce06ea 和传递依赖。独立重建与选择共享缓存见[恢复说明](../work/README.md)。纯 mathlib 部分的默认入口不需要编译下方保留的整个上游目录。
 
 [VOA](VOA/) 保存所需的 LeanVOA 源码选集。原作 Fedor K. Popov、Leonardo Rastelli，使用 [Apache-2.0](VOA/LICENSE)，逐文件作者和改动见原文件头、[归属说明](VOA/NOTICE.md)与[输入快照](../input/README.md)。抽象组件借用的定义和引理逐个在文件头注明。为了保留所有输入，单元还含完整转移的原版源码差额及另一个版本的兼容改动。
 

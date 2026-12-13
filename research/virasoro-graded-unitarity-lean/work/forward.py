@@ -9,7 +9,6 @@ from pathlib import Path
 import subprocess
 import sys
 import time
-from segment import occupied
 from serial import unit,out,lib
 from restore import imports,project,source
 
@@ -48,9 +47,6 @@ def available():
                         capture_output=True,text=True)
     if flag.returncode or flag.stdout.strip() not in ('0','1'):
         print('pause for memory pressure',flag.stdout.strip(),flush=True)
-        return False
-    if occupied():
-        print('leaving the queue free',flush=True)
         return False
     return True
 

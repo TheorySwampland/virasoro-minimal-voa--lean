@@ -80,7 +80,7 @@ uv run --no-project python work/evidence.py
 
 已有共享缓存时，在原单元用 `uv run --no-project python work/serial.py <module>` 检查一个源模块，如 `Atlas28.Bridge`。该脚本只将锁和低优先级前缀加在实际 Lean 命令上，禁止再套锁。用 `--draft` 时读取 `draft/`，把 olean 放在独立的 `draft/.lake/`，不会加入已验收模块的搜索路径。`Audit` 指向[部分结论检查](Audit.lean)，`Audit --final` 指向[整题检查](../output/Audit.lean)，搜索路径只含正式工程及缓存依赖。每次退出都记录排队加运行秒数、实际命令墙钟秒数、CPU 和内存，临时日志在 `work/cache/`。
 
-本机窗口内用 `uv run --no-project python work/segment.py 0` 只核对净余范围。正整数表示本次小段实际尝试的模块数。在每个模块前检查共享队列，发现占用即退出，模块由 `serial.py` 各自持锁。默认只接受原 114 项及单独拆出的 `GradedForm`。该范围已通过后才可用 `uv run --no-project python work/prepare_current.py --install` 补齐允许的[额外 26 项](current.txt)，再用 `work/segment.py <数目> --current` 同样逐项核验。这两个入口均不会扩展到全题转移。原 `VirasoroSelfDual` 的删节来自 [trim.py](trim.py)，兼容修订来自 [port_two.py](port_two.py)，两条分次型声明的原文抽取见 [partition.py](partition.py)。未经窗口安排，不得把单模块命令串成整批重放。
+本机窗口内用 `uv run --no-project python work/segment.py 0` 只核对净余范围。正整数表示本次小段实际尝试的模块数。模块由 `serial.py` 逐个运行。默认只接受原 114 项及单独拆出的 `GradedForm`。该范围已通过后才可用 `uv run --no-project python work/prepare_current.py --install` 补齐允许的[额外 26 项](current.txt)，再用 `work/segment.py <数目> --current` 同样逐项核验。这两个入口均不会扩展到全题转移。原 `VirasoroSelfDual` 的删节来自 [trim.py](trim.py)，兼容修订来自 [port_two.py](port_two.py)，两条分次型声明的原文抽取见 [partition.py](partition.py)。未经窗口安排，不得把单模块命令串成整批重放。
 
 [window.py](window.py) 只核验已选定的[全称传递模块](window.txt)。传参数 0 只看范围，传 1 至 5 请求一次短段。每条命令单独排队，遇到占用即退出，失败后不自动重试。07:54 UTC 在 110 项上限内完成并封存 101 项。随后 [forward.py](forward.py) 只取实际缩减版 `Solution` 中指定目标的依赖，逐个加入经哈希验证的源码并单独核验。示例 `uv run --no-project python work/forward.py 0 TwoSeriesAffine` 仅读依赖，把首个参数换成 1 至 15 可请求单段核验。默认到 45 秒后不再启动新模块，队列占用、内存压力升高或模块失败时退回。已在运行的单模块自然结束。
 

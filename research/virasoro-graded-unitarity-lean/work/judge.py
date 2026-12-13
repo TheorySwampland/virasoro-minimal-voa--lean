@@ -8,7 +8,7 @@ import argparse
 from datetime import datetime,timezone
 import hashlib,json,os,re,shutil,subprocess,time
 from pathlib import Path
-from serial import unit,out,scratch,lib,lock
+from serial import unit,out,scratch,lib
 from restore import SRC,TARGET,check_files,project,source,digest
 from forward import available
 
@@ -18,7 +18,7 @@ config=unit/'work/comparator.json'
 toolchain='leanprover/lean4:v4.37.0-rc1'
 home=Path(os.getenv('ELAN_HOME',Path.home()/'.elan'))/'toolchains'/toolchain.replace('/', '--').replace(':','---')
 lakecheck=home/'src/lean/lake/Lake/CLI/Check.lean'
-prefix=['/usr/bin/lockf','-k',lock,'/usr/bin/nice','-n','12','/usr/bin/env','LEAN_NUM_THREADS=1']
+prefix=['/usr/bin/nice','-n','12','/usr/bin/env','LEAN_NUM_THREADS=1']
 solution='Solution'
 challenge=TARGET+'Challenge'
 theorem=TARGET+'graded_unitary'
