@@ -2,7 +2,7 @@
 
 ## 当前结果
 
-[全参数证明](../output/Solution.lean)与[固定比较器报告](verification/comparator.json)已在本仓 `08155a7ecef45207a471db47d4ee79a17296b27b` 一并保存。原题取 Atlas #28 版本 `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b`。正式验收针对定理 1.1 的附录 A 原字表述。附录 B 的备选论证、论文其他推论和文字解释均须单独评估。
+[全参数证明](../output/Solution.lean)与[固定比较器报告](verification/comparator.json)已在本仓 `000965efb508df43d00d49757189f808fe7118e4` 一并保存。原题取 Atlas #28 版本 `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b`。正式验收针对定理 1.1 的附录 A 原字表述。附录 B 的备选论证、论文其他推论和文字解释均须单独评估。
 
 | 对应处 | 实际 Lean 证据 |
 | --- | --- |
@@ -23,7 +23,7 @@ Both word tests in Appendix A have been proved in Lean 4.37.0-rc1 for every odd 
 
 ## 历史随稿与当前证明
 
-核对的旧随稿为 `sidecar/virasoro-graded-unitarity` 在 `ad2387f78159ac905891be2493cb170ab4fac8df` 的副本。旧包的 13 个证明文件来自 `6b65e3ba4cb15aa0ccd45e5a068aba60a43ddb6e`。它直接证明 $p\le1$ 的全部权或 $h\le3$ 的全部步，并包含需实例化的抽象引理。旧包的 48 项历史公理查询和本次终检的 27 项选查对象不同，两份清单有重叠，不宜相加。原题全称判定依据为本次 `accepted` 的原始 JSON。
+核对的旧随稿为 `sidecar/virasoro-graded-unitarity` 在 `ad2387f78159ac905891be2493cb170ab4fac8df` 的副本。旧包的 13 个证明文件来自 `0739d161efa977e0788296a0609bfdd5c9be7caf`。它直接证明 $p\le1$ 的全部权或 $h\le3$ 的全部步，并包含需实例化的抽象引理。旧包的 48 项历史公理查询和本次终检的 27 项选查对象不同，两份清单有重叠，不宜相加。原题全称判定依据为本次 `accepted` 的原始 JSON。
 
 13 件旧证明源码在本单元均逐字保留。12 件进入完整解答，另一个 [OneMoment](../output/Atlas28/OneMoment.lean) 留作独立核对。新解答通过实际仿射商、奇异谱、陪集转移和有序字实现将条件全部消去。恢复包包含 866 个实际使用的 LeanVOA 模块。采用 [Popov 与 Rastelli 的原版](https://github.com/Fedor-Popov/Lean_VOA/tree/faedf8eb9e3fe275d3ac09e645aac694e496e965)和 [jcguu95 等人的兼容分叉](https://github.com/jcguu95/Lean_VOA/tree/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1)，保留 [Apache-2.0](../output/VOA/LICENSE)、作者声明、改动说明和文件来源表。
 
@@ -41,4 +41,4 @@ uv run --no-project python work/archive.py review-copy
 
 独立工程位于 `work/cache/review-copy`。压缩包位于 `work/cache/review-copy.tar.gz`，内部顶层名为 `atlas28`。验证脚本只需 Python 标准库。构建和重跑比较器还需要锁定的 Lean、mathlib 及传递依赖。缓存覆盖、编译对象、导出流和私有工作目录均不进入压缩包。包内 `comparator.json` 是配置，`evidence/comparator.json` 才是未经改动的验收结果。未处理原始时间与路径的中间文件只保存在本地工作缓存。
 
-2026-12-12 UTC 用本单元提交 `e4e9903` 的纯源码副本离线恢复，得到的归档与本端 `work/cache/atlas28.tar.gz` 逐字节一致。该归档的 SHA-256 为 `74eef6a9ba81ba51502da24e2d8acc4b460a256852b0ccc1b373f29860c99257`。不同压缩库可能生成不同的压缩字节。核对内部文件可使用包中的 `verify.py`。
+2026-12-12 UTC 用本单元提交 `f99fb61` 的纯源码副本离线恢复，得到的归档与本端 `work/cache/atlas28.tar.gz` 逐字节一致。该归档的 SHA-256 为 `74eef6a9ba81ba51502da24e2d8acc4b460a256852b0ccc1b373f29860c99257`。不同压缩库可能生成不同的压缩字节。核对内部文件可使用包中的 `verify.py`。

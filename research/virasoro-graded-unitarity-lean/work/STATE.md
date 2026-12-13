@@ -24,7 +24,7 @@
 
 ## 03:52 UTC 接续
 
-* `7c18eb2`、`a6d415c`、`7aecda7`、`a542529` 中的 Moment、State、Square、Plane、Shift、WordFinite、Bridge、Lowest 已分别编译。见[对应表](transition.md)。其中 `RealVacuum.of_radial` 已给原题两个结论的条件转接，保留表示和径向符号输入。并未证明全参数径向符号。
+* `16ec953`、`84185f2`、`fdb4384`、`12439b5` 中的 Moment、State、Square、Plane、Shift、WordFinite、Bridge、Lowest 已分别编译。见[对应表](transition.md)。其中 `RealVacuum.of_radial` 已给原题两个结论的条件转接，保留表示和径向符号输入。并未证明全参数径向符号。
 * 本轮已编译原版 LeanVOA 的三个基础模块。114 个模块的局部入口尚未建完。03:50:42 按协调端指令改为 `ising.lock` 单队列、低优先级，一次仅允许必要短验收。此前 `SquareProjection` 的旧队列项在确认未启动 Lean 后撤回，未停止任何已运行的编译。暂缓上游整套构建和 Comparator 重放。草稿保留未来接合点。
 * `draft/Atlas28` 保存尚未核验的上游实例化。当前没有通过 Comparator 的解答。切勿把上游 `hA` 或本单元 `CurrentData` 当作免费输入。
 
@@ -222,5 +222,5 @@
 
 ## 09:43 UTC 离线移交核对
 
-* 从提交 `e4e9903e72e01d566159527c2e183467b1e25a68` 仅导出本单元的 Git 树，在没有 `.lake` 或原工作缓存的目录内用 `uv run --no-project --offline` 实际执行记录核对、源码恢复、独立校验与归档。生成的压缩包与工作副本生成的压缩包逐字节一致，2,974,720 字节，SHA-256 为 `74eef6a9ba81ba51502da24e2d8acc4b460a256852b0ccc1b373f29860c99257`。另与比较仓 72201c4 和原稿仓 3b2c24f 的 Git 对象直接比对了两份 Lean 输入和三份核心原稿，均一致。
+* 从提交 `f99fb6185fb8f97250ef72073e4cd9cd7bdb7c85` 仅导出本单元的 Git 树，在没有 `.lake` 或原工作缓存的目录内用 `uv run --no-project --offline` 实际执行记录核对、源码恢复、独立校验与归档。生成的压缩包与工作副本生成的压缩包逐字节一致，2,974,720 字节，SHA-256 为 `74eef6a9ba81ba51502da24e2d8acc4b460a256852b0ccc1b373f29860c99257`。另与比较仓 72201c4 和原稿仓 3b2c24f 的 Git 对象直接比对了两份 Lean 输入和三份核心原稿，均一致。
 * 此阶段为独立源码还原与归档核对，未重新执行整树编译。私有审阅副本可以直接由[随稿说明](supplement.md)中的命令恢复，不需要将本机缓存纳入版本管理。
