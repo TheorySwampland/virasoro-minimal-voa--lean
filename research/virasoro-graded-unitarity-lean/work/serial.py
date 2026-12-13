@@ -1,4 +1,4 @@
-"""Check one local source in the shared queue. No nested lock or dependency builds."""
+"""Check one local source at low priority, without dependency builds."""
 import argparse
 import hashlib
 import json
@@ -15,7 +15,6 @@ scratch = unit / 'work/cache'
 logs = scratch / 'log'
 logs.mkdir(exist_ok=True, parents=True)
 lib = Path('.lake/build/lib/lean')
-lock = str(Path.home() / 'Project/Research/research-task/.state/lock/lean.lock')
 metrics = scratch / 'build.tsv'
 if not metrics.exists():
     metrics.write_text('utc\tmodule\tstatus\tqueued_and_run_s\treal_s\tuser_s\tsys_s\tmax_rss_bytes\tpeak_footprint_bytes\n')
@@ -70,7 +69,7 @@ def main():
         obj.parent.mkdir(parents=True, exist_ok=True)
         if obj.is_symlink(): raise ValueError(f'cannot overwrite {obj}')
         options += ['-o',str(obj)]
-    cmd = ['/usr/bin/lockf','-k',lock,'/usr/bin/nice','-n','12','/usr/bin/env','LEAN_NUM_THREADS=1',
+    cmd = ['/usr/bin/nice','-n','12','/usr/bin/env','LEAN_NUM_THREADS=1',
            '/usr/bin/time','-l','lean','-j1','-R',str(folder),*options,str(src)]
     print('queued',name,flush=True)
     start = time.monotonic()

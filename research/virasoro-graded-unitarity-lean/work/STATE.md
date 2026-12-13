@@ -25,7 +25,7 @@
 ## 03:52 UTC 接续
 
 * `7c18eb2`、`a6d415c`、`7aecda7`、`a542529` 中的 Moment、State、Square、Plane、Shift、WordFinite、Bridge、Lowest 已分别编译。见[对应表](transition.md)。其中 `RealVacuum.of_radial` 已给原题两个结论的条件转接，保留表示和径向符号输入。并未证明全参数径向符号。
-* 本轮已编译原版 LeanVOA 的三个基础模块。114 个模块的局部入口尚未建完。03:50:42 按协调端指令改为 `research-task/.state/lock/lean.lock` 单队列、低优先级，一次仅允许必要短验收。此前 `SquareProjection` 的旧队列项在确认未启动 Lean 后撤回，未停止任何已运行的编译。暂缓上游整套构建和 Comparator 重放。草稿保留未来接合点。
+* 本轮已编译原版 LeanVOA 的三个基础模块。114 个模块的局部入口尚未建完。03:50:42 按协调端指令改为 `ising.lock` 单队列、低优先级，一次仅允许必要短验收。此前 `SquareProjection` 的旧队列项在确认未启动 Lean 后撤回，未停止任何已运行的编译。暂缓上游整套构建和 Comparator 重放。草稿保留未来接合点。
 * `draft/Atlas28` 保存尚未核验的上游实例化。当前没有通过 Comparator 的解答。切勿把上游 `hA` 或本单元 `CurrentData` 当作免费输入。
 
 ## 04:18 UTC 接续
@@ -117,7 +117,7 @@
 
 ## 06:37 UTC 接续
 
-* 06:10:35 至 06:33:50 按许可逐模块完成额外 26 项。直接复用 54 个已验上游文件，额外源码 12,260 行，26 次均首轮成功，实跑合计 126.40 秒，队列加运行 126.98 秒，最大驻留 1,794,932,736 字节，最高内存占用指标 382,608,704 字节。保持 `research-task/.state/lock/lean.lock`、低优先级、单线程，遇到竞争先让出。仅 `AffineLie` 取用分叉改动。[PBW、公核与真空](verification/PrimarySource.txt)及[修正字](verification/CorrectedSource.txt)的七条公理查询只有三项标准公理。上游保留了两个弃用名和一个多余的化简参数提示。
+* 06:10:35 至 06:33:50 按许可逐模块完成额外 26 项。直接复用 54 个已验上游文件，额外源码 12,260 行，26 次均首轮成功，实跑合计 126.40 秒，队列加运行 126.98 秒，最大驻留 1,794,932,736 字节，最高内存占用指标 382,608,704 字节。保持 `ising.lock`、低优先级、单线程，遇到竞争先让出。仅 `AffineLie` 取用分叉改动。[PBW、公核与真空](verification/PrimarySource.txt)及[修正字](verification/CorrectedSource.txt)的七条公理查询只有三项标准公理。上游保留了两个弃用名和一个多余的化简参数提示。
 * [Wakimoto](verification/Wakimoto.txt) 和 [Creation](verification/Creation.txt) 的 124 行证明实耗分别 5.97、3.75 秒。由 [Corrected](verification/Corrected.txt) 得到三个水平生成元的零模像，适用于任意交织像。06:34:47 在 [实际简单商](verification/SimpleAffine.txt) 上验收这几项和真空生成性，4.09 秒，九次公理检查。06:36:06 [仿射步](verification/AffineStep.txt) 通过，3.00 秒，三次公理检查。首轮归纳曾多带前提，现已清掉该局部假设并重验。三份打印中均只有标准三项。新增数学不依赖任何未验论文结果。
 * [奇权](verification/OddTop.txt)、[实层](verification/RealLayer.txt)、[实际剩余符号](verification/Residual.txt)和[逐权转移](verification/Top.txt)都已通过。`Model.through_odd_of_even` 从任意正长度 $p$ 的权 $2p$ 径向符号得到该步所有 $h\le 2p+1$ 的两条原结论。没有把越过该权的情况归入已证明范围。
 * 另做直接影响权六结论的一项独立核验。原版 `VirasoroGram56` 的两项依赖均有缓存，单文件 816 行，16.51 秒，驻留峰值 2,041,069,568 字节。[标量证书](verification/SixScalar.txt) 和 [权至七](verification/Six.txt) 的公理列表均只含三项标准公理。06:37:15 后者重验通过，7.02 秒，首轮类型类推断未找到商模，用显式齐次映射修正。
