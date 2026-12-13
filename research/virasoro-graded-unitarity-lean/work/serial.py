@@ -15,7 +15,7 @@ scratch = unit / 'work/cache'
 logs = scratch / 'log'
 logs.mkdir(exist_ok=True, parents=True)
 lib = Path('.lake/build/lib/lean')
-lock = '/Users/Reiko/Project/Research/research-discussion/zoo/resource/ising.lock'
+lock = str(Path.home() / 'Project/Research/research-task/.state/lock/lean.lock')
 metrics = scratch / 'build.tsv'
 if not metrics.exists():
     metrics.write_text('utc\tmodule\tstatus\tqueued_and_run_s\treal_s\tuser_s\tsys_s\tmax_rss_bytes\tpeak_footprint_bytes\n')
