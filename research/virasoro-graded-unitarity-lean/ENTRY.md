@@ -33,3 +33,7 @@
 正式项目放在 `output/`，交付前确认构建通过。项目应有清楚的架构，并随附必要源码、修改过的第三方代码、工具链和依赖的版本及恢复说明，使其能够独立构建和分发。参考原文与采用版本保存在 `input/`。
 
 将最终定理的实际完整 Lean 类型整理成便于 Owner 阅读的形式，保留全部参数和假设，包括隐式参数与类型类参数。说明自定义概念和额外假设，并列明实际公理依赖。Owner 核对陈述是否表达了原题，Lean 检查证明的正确性。
+
+## 旧路径
+
+`input/` 与验收记录 `work/verification/judge.json` 保留当时的原样，不随路径迁移改写；其中 research-discussion 的 `zoo/atlas/`、`zoo/lean/` 已撤销，现为 research-task 的 `task/research-swarm/atlas/`、`task/research-swarm/lean/`，`zoo/resource/ising.lock` 现为 `research-task/.state/lock/lean.lock`。
