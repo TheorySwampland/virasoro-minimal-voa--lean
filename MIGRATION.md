@@ -14,4 +14,4 @@ Files whose SHA-256 or Git blob hash is recorded elsewhere keep their original b
 
 On 2026-12-29 the private repository `ACACIA0047/constructive-qft-comparator` became `ACACIA0047/constructive-qft--comparator`. In the research workspace, read `Lean/constructive-qft-comparator` as `constructive-qft--comparator` at the workspace root.
 
-The archived Atlas input keeps the original `lakefile.toml` and `lake-manifest.json` under `input/atlas/lean/`. Use the new address with the exact revision and subdirectory recorded there. The Lake package name remains `constructive_qft_comparator`.
+The archived Atlas input keeps the original `lakefile.toml` and `lake-manifest.json` under `input/comparator/`. Use the new address with the exact revision and subdirectory recorded there. The Lake package name remains `constructive_qft_comparator`.
