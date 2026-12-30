@@ -16,14 +16,14 @@ graded unitarity of the boundary admissible L<sub>k</sub>(sl₂) implies that of
 library declares no axiom of its own.
 
 - **Release:** v1.1 (tag `v1.1`; previous releases v1.06, v1.05 and v1.0). Lean v4.35.0-rc3, Mathlib `b63f6e8a`
-- **Monster package:** [`MoonshineCFSG/`](MoonshineCFSG/), a separate Lake package that depends on this library and on
-  AxiomMath's CFSG library, where `GmatEqAutO` is proved (see its [README](MoonshineCFSG/README.md)). The library
+- **Monster package:** `MoonshineCFSG/`, a separate Lake package that depends on this library and on
+  AxiomMath's CFSG library, where `GmatEqAutO` is proved (see its README). The library
   itself depends only on Mathlib.
-- **Book:** [`Notes/book.pdf`](Notes/book.pdf), *Vertex Operator Algebras in Lean* (sources in
-  [`Notes/Textbook/`](Notes/Textbook/))
-- **Brief:** [`Notes/brief.pdf`](Notes/brief.pdf), the book's headline statements with their Lean names and verbatim
+- **Book:** `Notes/book.pdf`, *Vertex Operator Algebras in Lean* (sources in
+  `Notes/Textbook/`)
+- **Brief:** `Notes/brief.pdf`, the book's headline statements with their Lean names and verbatim
   Lean, without proofs
-- **Release note:** [`Notes/arxiv.tex`](Notes/arxiv.tex)
+- **Release note:** `Notes/arxiv.tex`
 - **License:** Apache-2.0
 
 The library formalizes, on top of Mathlib, the algebraic theory of VOAs: formal calculus and locality from first
@@ -43,7 +43,7 @@ The headline results, with what each assumes. Every listed declaration depends o
 stated with a hypothesis in the library is the Monster identification, whose hypothesis `GmatEqAutO`
 (G<sub>mat</sub> = `AutO`) is AxiomMath's theorem `CFSG.Blueprint.NativeSporadic.MonsterModel.gmat_eq_griess`.
 Its proof passes through the Stroth–Leon–Sims recognition of the Baby Monster. The package
-[`MoonshineCFSG/`](MoonshineCFSG/) discharges it:
+`MoonshineCFSG/` discharges it:
 `VOA.Moonshine.ConwayNorton.monstrousMoonshine_unconditional` states monstrous moonshine for AxiomMath's Monster with
 no hypotheses, and its axioms are the three standard ones. Since the package imports `gmat_eq_griess` itself, this
 also checks that theorem's axiom footprint.
@@ -141,7 +141,7 @@ keeps the synthesis depth the library is built with.
 The book and the Brief are built with LuaLaTeX from `Notes/Textbook/`: `lualatex book.tex` (three passes) and
 `lualatex brief.tex` (two passes).
 
-The Monster package is a separate Lake package; see [`MoonshineCFSG/README.md`](MoonshineCFSG/README.md). Building
+The Monster package is a separate Lake package; see `MoonshineCFSG/README.md`. Building
 it (`cd MoonshineCFSG && lake build`) compiles about 20,000 modules of AxiomMath's library from source, since AxiomMath
 publishes no build cache: this takes many hours and a lot of memory and disk. Nothing else in the repository needs it.
 

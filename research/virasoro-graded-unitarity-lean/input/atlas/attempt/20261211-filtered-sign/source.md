@@ -11,7 +11,7 @@
 ## 本机证据
 
 * [状态与 2026-11-16 评估](https://github.com/ACACIA0047/research-task/tree/04c8d54a0360cb69a1a367f75580c1c4d5343076/problem/virasoro-graded-unitarity-28)登记为 Partial。评估明确只读记录，未复核证明。
-* [旧单元](https://github.com/ACACIA0047/virasoro-minimal-voa/tree/47256158d79266eae56cdcea295379985c97d737/research/virasoro-graded-unitarity)报告全部 $q$ 的 $p\le4$，全部层在 $q=5$ 到权 44、$q=7$ 到权 25，以及 $c\le-8192P^2$ 时的 $p\le P$。这些为原稿报告，不能用最后一项交换量词。旧稿的平面型归约可直接检查，详见下文。
+* [旧单元](https://github.com/TheorySwampland/virasoro-minimal-voa/tree/47256158d79266eae56cdcea295379985c97d737/research/virasoro-graded-unitarity)报告全部 $q$ 的 $p\le4$，全部层在 $q=5$ 到权 44、$q=7$ 到权 25，以及 $c\le-8192P^2$ 时的 $p\le P$。这些为原稿报告，不能用最后一项交换量词。旧稿的平面型归约可直接检查，详见下文。
 * research-discussion 的 zoo/atlas/STATUS.state.md 启动时标记本端在研，随后标为候选在审，避免重复已证参数及条件仿射转移。zoo/lean/review/partial-algebra.md 记载对奇数 $5\le q\le17$、$0\le h\le12$ 的 91 个矩阵另做了精确复算。该项没有验证无界层。
 
 ## 形式等价

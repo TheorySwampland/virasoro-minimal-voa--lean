@@ -1,10 +1,10 @@
 # 28. Graded unitarity of (2,q) Virasoro minimal VOAs (corrected parity)
 
-[Main comparison table](../hep-th-open-problems-significance-2026-09-28.md#problem-28) · [Review record](../records/a-grade-review-2026-09-29.md)
+Main comparison table · Review record
 
 Stable problem ID: 28. Reviewed 2026-09-29. **Well-posedness: Repaired. Precision: A. Open status: Supported open.**
 
-Current significance reviewed 2026-10-08; [full review](../records/full-current-significance-review-2026-10-08.md#problem-28).
+Current significance reviewed 2026-10-08; full review.
 
 **Specified proposition.** For every odd integer \(q\geq5\), let \(V_q=L(c_q,0)\) be the simple Virasoro vacuum VOA with \(c_q=13-12/q-3q\), vacuum \(\Omega\), and conformal vector \(T=L_{-2}\Omega\). Give all states internal degree \(d=0\), and let \(\rho\) be the unique antilinear VOA automorphism fixing \(\Omega,T\), so \(\rho^2=1\). For integers \(p\geq0\) set
 \[

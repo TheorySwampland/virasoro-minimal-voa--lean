@@ -1,6 +1,6 @@
 # Virasoro Graded Unitarity #28 · Proof Review
 
-[STATUS.state.md](../STATUS.state.md) · [Interface Review](virasoro-update.md)
+STATUS.state.md · [Interface Review](virasoro-update.md)
 
 2026-12-12。Lacia 独立复核了 t14m 在 `research-atlas-cache@7a25168b` 的 [proof.md][main] 和 [affine.md][ce]。**式 (4)–(6) 成立，归纳没有调用当权正性，两个零项分支均能排除。** 取 [Interface Review](virasoro-update.md) 的 Transfer 与 Independent input 两节所核对的转移和奇异空间上界为输入，论证在纸面上覆盖 [Atlas #28][problem] 的全部奇数 $Q\ge5$ 及全部权、滤过步。本次没有重证上游结果、审查备选严格嵌入的每个引理或执行 Lean 构建。
 
@@ -152,14 +152,14 @@ $$
 
 综上，仿射归纳所需的外部数学输入是实际分次商上的正流奇异空间界。随后用上游条件转移，得到原题两项结论。**纸面审查通过的范围止于上述推导**，上游输入的 Lean 版接合及全题核验仍须分别验证。
 
-[interface]: https://github.com/ACACIA0047/research-atlas-cache/blob/3b2c24f57bdceb0c8ec527e645aa81baaaf49221/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/interface.md#L33-L69
-[main]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md
-[ce]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/affine.md
-[problem]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/problem.md
-[normal]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L45-L68
-[eq4]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L68-L94
-[eq5]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L94-L104
-[eq6]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L106-L119
-[count]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L17-L43
-[diag]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L121-L128
-[plane]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/source.md#形式等价
+[interface]: https://github.com/TheorySwampland/research-atlas-cache/blob/3b2c24f57bdceb0c8ec527e645aa81baaaf49221/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/interface.md#L33-L69
+[main]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md
+[ce]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/affine.md
+[problem]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/problem.md
+[normal]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L45-L68
+[eq4]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L68-L94
+[eq5]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L94-L104
+[eq6]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L106-L119
+[count]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L17-L43
+[diag]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L121-L128
+[plane]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/source.md#形式等价

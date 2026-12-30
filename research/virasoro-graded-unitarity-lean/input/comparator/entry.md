@@ -1,10 +1,10 @@
 # 28. Graded unitarity of (2,q) Virasoro minimal VOAs (corrected parity)
 
-[Main comparison table](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/hep-th-open-problems-significance-2026-09-28.md#problem-28) · [Review record](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/records/a-grade-review-2026-09-29.md)
+[Main comparison table](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/hep-th-open-problems-significance-2026-09-28.md#problem-28) · [Review record](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/records/a-grade-review-2026-09-29.md)
 
 Stable problem ID: 28. Reviewed 2026-09-29. **Well-posedness: Repaired. Precision: A. Open status: Supported open.**
 
-Current significance reviewed 2026-10-08; [full review](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/records/full-current-significance-review-2026-10-08.md#problem-28).
+Current significance reviewed 2026-10-08; [full review](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/records/full-current-significance-review-2026-10-08.md#problem-28).
 
 **Specified proposition.** For every odd integer \(q\geq5\), let \(V_q=L(c_q,0)\) be the simple Virasoro vacuum VOA with \(c_q=13-12/q-3q\), vacuum \(\Omega\), and conformal vector \(T=L_{-2}\Omega\). Give all states internal degree \(d=0\), and let \(\rho\) be the unique antilinear VOA automorphism fixing \(\Omega,T\), so \(\rho^2=1\). For integers \(p\geq0\) set
 \[

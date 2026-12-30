@@ -68,15 +68,15 @@ GradedUnitary (affineForm L) (affineRealStructure L) (affineFlag L) →
 | 流模平方和、谱分解、两种边界情况及全参数归纳 | 8–20 |
 | 同一工具链下合计，假设纸面论证通过独立复核 | **18–45** |
 
-按[现行换算][lstatus]约占 codex4 参考周额度 **1.8%–4.5%**。这是[规划估算][calibration]，未含上游移植修复或纸面缺口，不能由 37 万行依赖推算兼容性成本。[旧评估][old] 的 9–19 千行针对 91 个矩阵的有限证书，路线与范围不同。
+按现行换算约占 codex4 参考周额度 **1.8%–4.5%**。这是[规划估算][calibration]，未含上游移植修复或纸面缺口，不能由 37 万行依赖推算兼容性成本。[旧评估][old] 的 9–19 千行针对 91 个矩阵的有限证书，路线与范围不同。
 
 建议首轮先在同一工具链上验证转移入口及其传递公理，分别验收不带 `hA` 的奇异向量界与只加入 $p\le2$ 的原题两条结论。对完整原题，待平方和恒等式及 $b(v,v)=0$ 的余核论证审定、上游兼容性确认后再决定是否全面启动。
 
-[attempt]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/ATTEMPT.md
-[paperchain]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L17-L43
-[caseA]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L125-L126
-[proof]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md
-[upstream]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/upstream.md
+[attempt]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/ATTEMPT.md
+[paperchain]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L17-L43
+[caseA]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L125-L126
+[proof]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md
+[upstream]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/upstream.md
 [status]: https://github.com/ACACIA0047/research-atlas-comparator/blob/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/problem/0028-virasoro-graded-unitarity/status.toml
 [paper]: https://arxiv.org/abs/2611.06616v5
 [voa]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/README.md#L1-L27
@@ -92,7 +92,7 @@ GradedUnitary (affineForm L) (affineRealStructure L) (affineFlag L) →
 [affineData]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesAffine.lean#L34-L45
 [aParity]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesAffine.lean#L93-L133
 [cost]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2GoodFiltration.lean#L53-L86
-[strict]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/strict.md
+[strict]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/strict.md
 [aux]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesAffine.lean#L145-L159
 [norm]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesHodgeGeometry.lean#L67-L87
 [compact]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesHodgeBG.lean#L542-L569
@@ -120,21 +120,21 @@ GradedUnitary (affineForm L) (affineRealStructure L) (affineFlag L) →
 [sing]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesSocleDualCore.lean#L44-L57
 [rank]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesSocleDualCore.lean#L220-L227
 [grdim]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesSocleDual.lean#L72-L90
-[height]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/height.md
+[height]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/height.md
 [label]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesInvariantsSocle.lean#L277-L300
-[affine]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/affine.md
-[nondeg]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L45-L58
+[affine]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/affine.md
+[nondeg]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L45-L58
 [system]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2BelowCriticalNoWall.lean#L64-L104
 [nowall]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2BelowCriticalNoWall.lean#L292-L309
 [suga]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/AffineSl2BelowCriticalCompact.lean#L203-L209
-[layer]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L60-L68
+[layer]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L60-L68
 [zero]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesHodgeGood.lean#L270-L290
 [mod]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/ConcreteHodgeLayers.lean#L295-L320
 [allshift]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/BRSTGoodnessMatter.lean#L168-L174
-[modes]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L68-L104
+[modes]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L68-L104
 [dce]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/TwoSeriesKoszulSymbolMaps.lean#L204-L219
-[exclude]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L106-L128
-[return]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L130-L147
+[exclude]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L106-L128
+[return]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/proof.md#L130-L147
 [definition]: https://github.com/ACACIA0047/research-atlas-comparator/blob/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/lean/ResearchAtlas/Atlas0028VirasoroGradedUnitarity/Definition.lean#L21-L84
 [gu]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/GradedUnitarity.lean#L503-L558
 [l19]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/Notes/Textbook/chapters/L19.tex#L983-L1058
@@ -151,12 +151,11 @@ GradedUnitary (affineForm L) (affineRealStructure L) (affineFlag L) →
 [rad]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroQuotientForm.lean#L69-L91
 [gram]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroQuotientForm.lean#L132-L154
 [translation]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Examples/VirasoroFiltrationTranslation.lean#L193-L212
-[source]: https://github.com/ACACIA0047/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/source.md
+[source]: https://github.com/TheorySwampland/research-atlas-cache/blob/7a25168bd5e0406bcb05bb2a352a81c4e2523416/problem/0028-virasoro-graded-unitarity/attempt/20261211-filtered-sign/source.md
 [split]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/GradedUnitarity.lean#L592-L599
 [localsplit]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/VOA/Core/GradedUnitarity.lean#L413-L427
 [vmath]: https://github.com/Fedor-Popov/Lean_VOA/blob/faedf8eb9e3fe275d3ac09e645aac694e496e965/lake-manifest.json#L1-L13
 [cmake]: https://github.com/ACACIA0047/research-atlas-comparator/blob/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/lean/lakefile.toml#L1-L15
 [ctool]: https://github.com/ACACIA0047/research-atlas-comparator/blob/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/lean/lean-toolchain
-[lstatus]: ../STATUS.state.md#shortlist
-[calibration]: calibration.md
-[old]: partial-algebra.md#virasoro-graded-unitarity-28
+[calibration]: https://github.com/TheorySwampland/planar-n4-amplitude--lean/blob/main/research/six-point-monotonicity-lean/work/calibration.md
+[old]: ../../../../../../research-task/task/research-swarm/lean/review/partial-algebra.md#virasoro-graded-unitarity-28
