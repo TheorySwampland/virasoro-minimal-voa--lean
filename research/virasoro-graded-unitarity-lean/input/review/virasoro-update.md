@@ -158,4 +158,4 @@ GradedUnitary (affineForm L) (affineRealStructure L) (affineFlag L) →
 [cmake]: https://github.com/ACACIA0047/research-atlas-comparator/blob/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/lean/lakefile.toml#L1-L15
 [ctool]: https://github.com/ACACIA0047/research-atlas-comparator/blob/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/lean/lean-toolchain
 [calibration]: https://github.com/TheorySwampland/planar-n4-amplitude--lean/blob/main/research/six-point-monotonicity-lean/work/calibration.md
-[old]: ../../../../../../research-task/task/research-swarm/lean/review/partial-algebra.md#virasoro-graded-unitarity-28
+[old]: https://github.com/ACACIA0047/research-task/blob/main/task/research-swarm/lean/review/partial-algebra.md#virasoro-graded-unitarity-28
