@@ -1,6 +1,6 @@
 # 从流模到 Atlas 两条量词
 
-本文补全[主证明](proof.md)的接口细节，并给出一种只取最低权向量的简化。对应 2026-12-12 的本机 zoo/lean/review/virasoro-update.md。这里是纸面等式，没有进行 Lean 实施。
+本文补全[主证明](proof.md)的接口细节，并给出一种只取最低权向量的简化。对应 2026-12-12 的本机 research-task/task/research-swarm/lean/review/virasoro-update.md。这里是纸面等式，没有进行 Lean 实施。
 
 ## 仿射端
 
